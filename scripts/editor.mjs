@@ -1,7 +1,7 @@
 import {editorFields} from './composition.mjs'
 
 // Keep v4 inbox declarations intact for accounts without a trusted writer.
-export function addWriter(page,translate) {
+export function addWriter(page,translate,provider) {
   const t=(key,en,zh)=>translate('writer.'+key,en,zh)
   const caption={
     from:['From','发件人'],to:['To','收件人'],cc:['Cc','抄送'],bcc:['Bcc','密送'],replyTo:['Reply-To','回复地址'],
@@ -21,7 +21,9 @@ export function addWriter(page,translate) {
     attach:['Review upload','复核上传'],send:['Review and send','复核并发送'],reconcile:['Check submission','核对发送结果']
   }
   const field=id=>t('field.'+id,...caption[id])
-  const label=id=>t('action.'+id,...titles[id])
+  const staged=provider==='outlook'
+  const label=id=>staged && id==='attach'
+    ? t('outlook.attach','Review file','复核文件') : t('action.'+id,...titles[id])
   const action=(id,input={},operation=id)=>({id,operation,input,name:label(id)})
   const button=action=>({type:'button',action,title:label(action)})
   const input=(id,type='input')=>({type,id,title:field(id)})
@@ -67,7 +69,10 @@ export function addWriter(page,translate) {
       '请先在「写信」中填写发件人地址。回复和转发都不会带入原件附件和密送地址。'),
     row(...replies.map(button)),button('reopen'))
   const attachments=group('files',
-    hint('grant','Choose a file or a small folder on the host and grant list and read access. Review each upload to the account separately. Up to five files, 8 MiB each.',
+    staged ? hint('outlook.grant',
+      'Grant list and read access to the selected files on this host. Review each file here. Saving a remote draft uploads the files to Outlook. Choose up to five files totaling 2 MiB or less.',
+      '请授权列出和读取主机上选定的文件，逐个复核。保存远端草稿时才会向 Outlook 上传附件。最多五件，合计不超过 2 MiB。')
+    : hint('grant','Choose a file or a small folder on the host and grant list and read access. Review each upload to the account separately. Up to five files, 8 MiB each.',
       '在工作区主机上选择文件或小文件夹，授权列出和读取文件。每次向账户上传前请单独复核，最多五件，每件不超过 8 MiB。'),
     list('filelist',['name','size'],[
       button('fileinspect'),result('fileinspect','name','size','digest'),button('attach')

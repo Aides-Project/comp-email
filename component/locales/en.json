@@ -112,6 +112,8 @@
   "widget.fastmail.name": "Fastmail · unread",
   "connector.outlook.name": "Outlook / Microsoft 365",
   "view.outlook.name": "Outlook / Microsoft 365",
+  "writer.outlook.attach": "Review file",
+  "writer.outlook.grant": "Grant list and read access to the selected files on this host. Review each file here. Saving a remote draft uploads the files to Outlook. Choose up to five files totaling 2 MiB or less.",
   "widget.outlook.name": "Outlook / Microsoft 365 · unread",
   "connector.gmail.name": "Gmail · manual",
   "view.gmail.name": "Gmail · manual",

@@ -98,7 +98,7 @@ for (const [id,domain,name,local] of providers) {
   if (receive) actions.push(...inbox.actions,...maintenance.actions)
   const sources = receive ? {state:{...inbox.state,...maintenance.state},dataSources:inbox.dataSources} : {}
   const definition={...defaults,title,accessibility:title,layout,actions,...sources}
-  write('component/'+page.entry,writing ? addWriter(structuredClone(definition),label) : definition)
+  write('component/'+page.entry,writing ? addWriter(structuredClone(definition),label,id) : definition)
   if (operations.some(op=>op.id==='snapshot')) {
     const widget={id,name:name+' · unread',entry:'widgets/'+id+'.json',requires:page.requires}
     manifest.widgets.push(widget)

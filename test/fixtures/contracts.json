@@ -4476,6 +4476,2334 @@
   },
   {
     "connector": "outlook",
+    "operation": "identities",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "identity": "selected",
+          "from": "writer@example.invalid",
+          "replyTo": "",
+          "bcc": ""
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "identities",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "identities",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "identities",
+    "caller": "automation",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "identities",
+    "caller": "script",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "identities",
+    "caller": "view",
+    "input": {
+      "account": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "identities",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "identity": "selected",
+          "from": "writer@example.invalid",
+          "replyTo": "",
+          "bcc": ""
+        }
+      ],
+      "credential": "unexpected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "compose",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "reply",
+      "from": "writer@example.invalid"
+    },
+    "output": {
+      "status": "ok",
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "original",
+      "sourceTitle": "Plan",
+      "attachments": ""
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "compose",
+    "caller": "agent",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "reply",
+      "from": "writer@example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "compose",
+    "caller": "widget",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "reply",
+      "from": "writer@example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "compose",
+    "caller": "automation",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "reply",
+      "from": "writer@example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "compose",
+    "caller": "script",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "reply",
+      "from": "writer@example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "compose",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "reply",
+      "from": "writer@example.invalid",
+      "account": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "compose",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "reply",
+      "from": "writer@example.invalid"
+    },
+    "output": {
+      "status": "ok",
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "original",
+      "sourceTitle": "Plan",
+      "attachments": "",
+      "credential": "unexpected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "compose",
+    "caller": "view",
+    "input": {
+      "version": "v2",
+      "mode": "reply",
+      "from": "writer@example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "compose",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "mode": "reply",
+      "from": "writer@example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "compose",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "from": "writer@example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "compose",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "reply"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localdrafts",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "local": "local",
+          "revision": "r2",
+          "subject": "Plan",
+          "modified": "2026-12-01T00:00:00Z"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localdrafts",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localdrafts",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localdrafts",
+    "caller": "automation",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localdrafts",
+    "caller": "script",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localdrafts",
+    "caller": "view",
+    "input": {
+      "account": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localdrafts",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "local": "local",
+          "revision": "r2",
+          "subject": "Plan",
+          "modified": "2026-12-01T00:00:00Z"
+        }
+      ],
+      "credential": "unexpected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localopen",
+    "caller": "view",
+    "input": {
+      "local": "local",
+      "revision": "r2"
+    },
+    "output": {
+      "status": "ok",
+      "local": "local",
+      "revision": "r2",
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localopen",
+    "caller": "agent",
+    "input": {
+      "local": "local",
+      "revision": "r2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localopen",
+    "caller": "widget",
+    "input": {
+      "local": "local",
+      "revision": "r2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localopen",
+    "caller": "automation",
+    "input": {
+      "local": "local",
+      "revision": "r2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localopen",
+    "caller": "script",
+    "input": {
+      "local": "local",
+      "revision": "r2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localopen",
+    "caller": "view",
+    "input": {
+      "local": "local",
+      "revision": "r2",
+      "account": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localopen",
+    "caller": "view",
+    "input": {
+      "local": "local",
+      "revision": "r2"
+    },
+    "output": {
+      "status": "ok",
+      "local": "local",
+      "revision": "r2",
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "credential": "unexpected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localopen",
+    "caller": "view",
+    "input": {
+      "revision": "r2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localopen",
+    "caller": "view",
+    "input": {
+      "local": "local"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "output": {
+      "status": "verified",
+      "local": "local",
+      "revision": "r2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localdraft",
+    "caller": "agent",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localdraft",
+    "caller": "widget",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localdraft",
+    "caller": "automation",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localdraft",
+    "caller": "script",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": "",
+      "account": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "output": {
+      "status": "verified",
+      "local": "local",
+      "revision": "r2",
+      "credential": "unexpected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "filelist",
+    "caller": "view",
+    "input": {
+      "resource": "attachments"
+    },
+    "output": {
+      "items": [
+        {
+          "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "name": "Plan.txt",
+          "size": 42,
+          "kind": "external",
+          "mediaType": "text/plain"
+        }
+      ],
+      "offset": 1,
+      "more": false
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "filelist",
+    "caller": "agent",
+    "input": {
+      "resource": "attachments"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "filelist",
+    "caller": "widget",
+    "input": {
+      "resource": "attachments"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "filelist",
+    "caller": "automation",
+    "input": {
+      "resource": "attachments"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "filelist",
+    "caller": "script",
+    "input": {
+      "resource": "attachments"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "filelist",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "account": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "filelist",
+    "caller": "view",
+    "input": {
+      "resource": "attachments"
+    },
+    "output": {
+      "items": [
+        {
+          "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "name": "Plan.txt",
+          "size": 42,
+          "kind": "external",
+          "mediaType": "text/plain"
+        }
+      ],
+      "offset": 1,
+      "more": false,
+      "credential": "unexpected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "filelist",
+    "caller": "view",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "fileinspect",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "size": 42,
+      "kind": "external",
+      "mediaType": "text/plain",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "fileinspect",
+    "caller": "agent",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "fileinspect",
+    "caller": "widget",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "fileinspect",
+    "caller": "automation",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "fileinspect",
+    "caller": "script",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "fileinspect",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "account": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "fileinspect",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "size": 42,
+      "kind": "external",
+      "mediaType": "text/plain",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "credential": "unexpected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "fileinspect",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "fileinspect",
+    "caller": "view",
+    "input": {
+      "resource": "attachments"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attach",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "status": "verified",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "attachment": "opaque"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attach",
+    "caller": "agent",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attach",
+    "caller": "widget",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attach",
+    "caller": "automation",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attach",
+    "caller": "script",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attach",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "account": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attach",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "status": "verified",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "attachment": "opaque",
+      "credential": "unexpected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attach",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attach",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attach",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attach",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "output": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "status": "verified"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "draft",
+    "caller": "agent",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "draft",
+    "caller": "widget",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "draft",
+    "caller": "automation",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "draft",
+    "caller": "script",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "account": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "output": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "status": "verified",
+      "credential": "unexpected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "reopen",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2"
+    },
+    "output": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "status": "ok"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "reopen",
+    "caller": "agent",
+    "input": {
+      "id": "remote",
+      "version": "v2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "reopen",
+    "caller": "widget",
+    "input": {
+      "id": "remote",
+      "version": "v2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "reopen",
+    "caller": "automation",
+    "input": {
+      "id": "remote",
+      "version": "v2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "reopen",
+    "caller": "script",
+    "input": {
+      "id": "remote",
+      "version": "v2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "reopen",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "account": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "reopen",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2"
+    },
+    "output": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "status": "ok",
+      "credential": "unexpected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "reopen",
+    "caller": "view",
+    "input": {
+      "version": "v2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "reopen",
+    "caller": "view",
+    "input": {
+      "id": "remote"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "send",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "identity": "selected"
+    },
+    "output": {
+      "operation": "synthetic",
+      "status": "accepted",
+      "filed": false
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "send",
+    "caller": "agent",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "identity": "selected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "send",
+    "caller": "widget",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "identity": "selected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "send",
+    "caller": "automation",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "identity": "selected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "send",
+    "caller": "script",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "identity": "selected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "send",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "identity": "selected",
+      "account": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "send",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "identity": "selected"
+    },
+    "output": {
+      "operation": "synthetic",
+      "status": "accepted",
+      "filed": false,
+      "credential": "unexpected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "send",
+    "caller": "view",
+    "input": {
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "identity": "selected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "send",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "identity": "selected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "send",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "identity": "selected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "send",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "identity": "selected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "send",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "identity": "selected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "send",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "identity": "selected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "send",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "identity": "selected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "send",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "identity": "selected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "send",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "identity": "selected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "send",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "id": "remote",
+      "version": "v2",
+      "identity": "selected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "send",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "version": "v2",
+      "identity": "selected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "send",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "identity": "selected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "send",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "reconcile",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "operation": "synthetic",
+      "status": "accepted",
+      "filed": false
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "reconcile",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "reconcile",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "reconcile",
+    "caller": "automation",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "reconcile",
+    "caller": "script",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "reconcile",
+    "caller": "view",
+    "input": {
+      "account": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "reconcile",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "operation": "synthetic",
+      "status": "accepted",
+      "filed": false,
+      "credential": "unexpected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attach",
+    "caller": "view",
+    "input": {
+      "resource": "another",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attach",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "fileinspect",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "transfer": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "filelist",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "path": "/private"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "compose",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "send",
+      "from": "writer@example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "identity": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "send",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "",
+      "identity": "selected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "send",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "identity": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "send",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "identity": "selected",
+      "auto": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "reconcile",
+    "caller": "view",
+    "input": {
+      "retry": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "reconcile",
+    "caller": "view",
+    "input": {
+      "operation": "synthetic"
+    },
+    "output": {
+      "operation": "synthetic",
+      "status": "verified",
+      "filed": false
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "reconcile",
+    "caller": "view",
+    "input": {
+      "operation": "synthetic"
+    },
+    "output": {
+      "operation": "synthetic",
+      "status": "accepted",
+      "filed": false
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "reconcile",
+    "caller": "view",
+    "input": {
+      "operation": "synthetic"
+    },
+    "output": {
+      "operation": "synthetic",
+      "status": "rejected",
+      "filed": false
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "reconcile",
+    "caller": "view",
+    "input": {
+      "operation": "synthetic"
+    },
+    "output": {
+      "operation": "synthetic",
+      "status": "unknown",
+      "filed": false
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "reconcile",
+    "caller": "view",
+    "input": {
+      "operation": "synthetic"
+    },
+    "output": {
+      "status": "empty"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "reconcile",
+    "caller": "view",
+    "input": {
+      "operation": "synthetic"
+    },
+    "output": {
+      "operation": "synthetic",
+      "status": "delivered",
+      "filed": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
     "operation": "status",
     "caller": "view",
     "input": {},

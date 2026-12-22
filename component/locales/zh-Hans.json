@@ -112,6 +112,8 @@
   "widget.fastmail.name": "Fastmail · 未读",
   "connector.outlook.name": "Outlook / Microsoft 365",
   "view.outlook.name": "Outlook / Microsoft 365",
+  "writer.outlook.attach": "复核文件",
+  "writer.outlook.grant": "请授权列出和读取主机上选定的文件，逐个复核。保存远端草稿时才会向 Outlook 上传附件。最多五件，合计不超过 2 MiB。",
   "widget.outlook.name": "Outlook / Microsoft 365 · 未读",
   "connector.gmail.name": "Gmail · 人工客户端",
   "view.gmail.name": "Gmail · 人工客户端",
