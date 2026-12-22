@@ -49,8 +49,8 @@ Choose the operation set and the narrowest business scopes on the host. A provid
 | mail.body | open | Open one selected version in the protected native reader |
 | mail.organize | change | Read or unread, star or unstar, archive, move to a folder or label, restore from Trash |
 | mail.trash | trash | Move a single message to Trash. Provider retention applies |
-| mail.folderRename | folderrename | Rename a selected custom Fastmail folder on the service after review |
-| mail.folderDelete | folderdelete | Delete one empty custom Fastmail folder without children. Requires independent approval |
+| mail.folderRename | folderrename | Rename a custom Fastmail folder or Gmail label after review |
+| mail.folderDelete | folderdelete | Delete one empty custom Fastmail folder or Gmail label without children. Requires independent approval |
 | mail.list and mail.sync | refresh, snapshot | Separate read-only schedule and account widget for the last committed unread count |
 | mail.agent plus mail.list or mail.body | find, extract | A specific search or a bounded excerpt for the approved model only |
 
@@ -77,7 +77,28 @@ The adapter requests `openid`, `User.Read` and `offline_access` to establish ide
 
 The broader provider permission never grants a separate action in Aides. Authorize each operation on the host. Only Chat search, excerpt and approved single-message changes can use the separate Agent path. The widget reads a saved count. The host tracks changes per folder and rechecks the message version after a move. If the selected version is stale, refresh the original folder and choose the message again. Outlook folder management and permanent message deletion are unavailable.
 
-## Write a message in Fastmail or Outlook
+## Use Gmail manually
+
+The host disables manual Gmail REST until an independent OAuth client and the human-only use case have passed review. No registration secrets or network settings belong in this package. Before enabling a public connection, review current Google terms, the consent screen, privacy disclosures, data flow, scope verification and security assessment requirements. A successful local test does not authorize public use.
+
+The manual client uses OpenID Connect and a separate account binding. Drafts and sending use the verified primary address returned for that same Google subject. Only the workspace host handles credentials. It requests the minimum provider scopes for the selected actions.
+
+| Manual grants | Gmail scopes used by the host |
+| --- | --- |
+| Read headers, check changes, read messages or review attachments | gmail.readonly |
+| Rename or delete custom labels | gmail.labels |
+| Drafts, including the saved draft needed for submission | gmail.compose |
+| Sending identity without draft access | gmail.send |
+| Organize or move to Trash | gmail.modify, which covers the above provider operations |
+
+Draft and send access also require email identity verification. Even where Google grants broader rights, each action still requires the corresponding host permissions. Selecting only send access cannot submit a saved draft. The local credential check remains a connector operation. Check the Gmail account in connection management.
+
+- Open **Mailbox changes** with list access. Leave the previous checkpoint empty for the first check. Copy the returned checkpoint for the next manual check on the same binding and device. Keep this value private and separate from search pagination. A new baseline means earlier changes were not counted. Refresh the current list after changes or a reset. If the host restarts or the binding changes, discard the old checkpoint and start again.
+- **Archive** removes Inbox. **Label and archive** also adds one custom label. Other labels remain. **Restore from Trash** removes the Trash status. Check the result in Gmail. Manage only user labels without children. Deleting requires a label with no messages or threads, separate permission and confirmation. A renamed label is visible to other clients.
+- Only reopen unchanged remote drafts saved through this binding. A Sent check additionally needs list access. After a lost submission response, proving the exact Sent copy also requires body and attachment access. If evidence is insufficient, keep the result unresolved and never submit it again.
+- No manual Gmail operation is available to Chat, models, scripts, widgets or scheduled sync. Never reuse search results, history, drafts or derived text as a substitute for the separate Gmail Chat authorization. To query mail in Chat, start a fresh search through that path. Stop if it is unavailable or denied.
+
+## Write a message in Fastmail, Outlook or manual Gmail
 
 Use a host and desktop with the v4 editor extension and the matching trusted writer. Other provider pages keep their separate capabilities. The account displayed above the editor is the destination for uploads, remote drafts and submissions. The original email stays at the provider.
 
@@ -87,15 +108,15 @@ Use a host and desktop with the v4 editor extension and the matching trusted wri
 | mail.draft | Save on this host, Local drafts | Up to 50 private drafts for this binding. Save a specific revision while the provider is offline. The workspace host and account authorization must remain available. |
 | mail.draft | Save new remote draft, Edit remote draft | Write a new provider copy or open the selected plain-text draft. Opening a message and loading attachments require their own grants. |
 | mail.attachment and host file access | Verify file, Review file or Review upload | Select a file or a small directory in the host binding. Grant list and read on the attachments resource. No transfer permission is required. |
-| mail.send | Sending identities, Review and send, Check submission | Check the precise identity and draft, submit once with fresh approval, or inspect an existing receipt. Outlook submission and reconciliation also require mail.draft. |
+| mail.send | Sending identities, Review and send, Check submission | Check the precise identity and draft, submit once with fresh approval, or inspect an existing receipt. Outlook and Gmail submission and reconciliation also require mail.draft. |
 
 1. Open Compose. Start a new message, or enter a sender address first and choose a reply action on the original row. For sending, turn on Choose a sending identity and select an address before saving the remote draft. Verify the From field. Type plain addresses separated by commas. Never put a line break in a header. Suggested Reply-To or Bcc entries require manual entry.
-2. Enter a plain-text message. For attachments, choose from the granted host files, verify each file and review it separately. The list shows the first 100 files. Select one file at a time, up to five files. Fastmail uploads each reviewed file immediately, with an 8 MiB limit per file. Outlook checks the file on the host and uploads it only when saving a remote draft. The combined Outlook limit is 2 MiB. Delete a comma-separated reference to detach it from this draft. Removing a reference cannot undo a completed upload.
+2. Enter a plain-text message. For attachments, choose from the granted host files, verify each file and review it separately. The list shows the first 100 files. Select one file at a time, up to five files. Fastmail uploads each reviewed file immediately, with an 8 MiB limit per file. Outlook and Gmail check the file on the host and upload it only when saving a remote draft. Each limits the combined attachments to 2 MiB. Delete a comma-separated reference to detach it from this draft. Removing a reference cannot undo a completed upload.
 3. Save on this host for a private local copy. Open Local drafts to edit it. Local saves are scoped to the current account, Area and binding generation. Keep any needed text before changing or revoking a binding. They never enter an automatic upload queue. The generic service contract conservatively labels these operations outbound even when the local handler performs no provider request.
-4. To write a remote copy, explicitly choose Save new remote draft. To resume one, use the folder filter to find Drafts and choose Edit remote draft on the selected message. Outlook requires a plain-text draft saved and verified through this binding. Save again after reopening or making any edit. This creates another copy and leaves the previous one intact. If a reference expires after a restart, select the original or file again. Never substitute a different message on a conflict.
+4. To write a remote copy, explicitly choose Save new remote draft. To resume one, use the folder filter to find Drafts and choose Edit remote draft on the selected message. Outlook and Gmail require a plain-text draft saved and verified through this binding. Save again after reopening or making any edit. This creates another copy and leaves the previous one intact. If a reference expires after a restart, select the original or file again. Never substitute a different message on a conflict.
 5. Review and send is a second approval. Confirm the account, original and Reply-To, identity, expanded To, Cc and Bcc lists, subject, final text and attachment names, sizes and digests. Refuse unexpected requests. A draft approval cannot submit mail. No Chat, widget, script or background route can perform these steps.
 6. Keep the submission ID. After a lost connection, reopen Submission history and check that ID or leave it blank for the latest submission in the same binding. Accepted means the service has accepted the submission, as with a Graph HTTP 202. Check by submission ID for Verified, which confirms the Sent copy. Neither proves delivery to recipients. A rejected operation was refused. An unknown or missing record requires independent verification. Never retry an uncertain submission.
 
 ### Development boundaries
 
-The declarations describe a shared host contract. They cannot implement a provider protocol or authorize a service. Only registered, verified host routes can execute. This revision does not provide recursive folder deletion, permanent deletion of messages or automatic attachment forwarding. Only Fastmail and Outlook use the shared editor in this revision. Before rolling back to a reader-only version, disable writer operations, retain local drafts and resolve pending receipts. Never treat a missing route or account as a fallback to a different provider. Update the authoring scripts and regenerate before changing shared controls. Keep all fixtures outside the ZIP.
+The declarations describe a shared host contract. They cannot implement a provider protocol or authorize a service. Only registered, verified host routes can execute. This revision does not provide recursive folder deletion, permanent deletion of messages or automatic attachment forwarding. Only Fastmail, Outlook and manual Gmail use the shared editor in this revision. Before rolling back to a reader-only version, disable writer operations, retain local drafts and resolve pending receipts. Never treat a missing route or account as a fallback to a different provider. Update the authoring scripts and regenerate before changing shared controls. Keep all fixtures outside the ZIP.
