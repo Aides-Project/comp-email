@@ -18,7 +18,7 @@ Missing OAuth registration, policy clearance or a trusted adapter means that pat
 
 ## Retention and revocation
 
-The provider holds the messages. This package owns no dataset. Removing a view does not revoke a connection. Disable the Area to pause work, remove a binding to withdraw its access, or disconnect the account to invalidate dependent bindings. Review remote revocation separately in your provider account. Rotation requires binding review. Keep independent copies you explicitly exported separate from service caches. There is no data migration in this first version. When rolling back, disable unrecognized operations and review the older version's required grants before reconnecting.
+The provider holds remote messages. The workspace host privately stores local drafts and submission evidence for the authorized account and binding. The package has no shared dataset or export of private drafts. Removing a view does not revoke a connection. Disable the Area to pause work, remove a binding to withdraw its access, or disconnect the account to invalidate dependent bindings. Review remote revocation separately in your provider account. Rotation requires binding review. Keep independent copies you explicitly exported separate from service caches. There is no data migration in this first version. When rolling back, disable unrecognized operations and review the older version's required grants before reconnecting.
 
 ## Development
 
@@ -60,6 +60,25 @@ For Chat, try “Find messages from the design group about the December review i
 
 The widget requires a separately approved read-only refresh rule, network budget and the same account binding. It cannot call a model, read a body or perform a write. A stale count is historical. The manual Gmail connector has no widget or scheduled operation.
 
+## Write a message in Fastmail
+
+Use a host and desktop with the v4 editor extension and the trusted Fastmail writer. Other provider pages keep their separate capabilities. The account displayed above the editor is the destination for uploads, remote drafts and submissions. The original email stays at the provider.
+
+| Grant | Human action | Boundary |
+| --- | --- | --- |
+| mail.body | Reply, Reply all, Forward | Prepare from a selected message version. Original attachments and blind copies are excluded. |
+| mail.draft | Save on this host, Local drafts | Up to 50 private drafts for this binding. Save a specific revision while the provider is offline. The workspace host and account authorization must remain available. |
+| mail.draft | Save new remote draft, Edit remote draft | Write a new provider copy or open the selected plain-text draft. Opening a message and loading attachments require their own grants. |
+| mail.attachment and host file access | Verify file, Review upload | Select a file or a small directory in the host binding. Grant list and read on the attachments resource. No transfer permission is required. |
+| mail.send | Sending identities, Review and send, Check submission | Check the precise identity and draft, submit once with fresh approval, or inspect an existing receipt. |
+
+1. Open Compose. Start a new message, or enter a sender address first and choose a reply action on the original row. For sending, turn on Choose a sending identity and select an address before saving the remote draft. Verify the From field. Type plain addresses separated by commas. Never put a line break in a header. Suggested Reply-To or Bcc entries require manual entry.
+2. Enter a plain-text message. For attachments, choose from the granted host files, verify a file and review its upload separately. The list shows the first 100 files. Select a single file to avoid ambiguity. Up to five files of at most 8 MiB each are supported. Delete a comma-separated reference to detach it from this draft. Removing a reference cannot undo a completed upload.
+3. Save on this host for a private local copy. Open Local drafts to edit it. Local saves are scoped to the current account, Area and binding generation. Keep any needed text before changing or revoking a binding. They never enter an automatic upload queue. The generic service contract conservatively labels these operations outbound even when the local handler performs no provider request.
+4. To write a remote copy, explicitly choose Save new remote draft. To resume one, use the folder filter to find Drafts and choose Edit remote draft on the selected message. Save again after reopening or making any edit. This creates another copy and leaves the previous one intact. If a reference expires after a restart, select the original or file again. Never substitute a different message on a conflict.
+5. Review and send is a second approval. Confirm the account, original and Reply-To, identity, expanded To, Cc and Bcc lists, subject, final text and attachment names, sizes and digests. Refuse unexpected requests. A draft approval cannot submit mail. No Chat, widget, script or background route can perform these steps.
+6. Keep the submission ID. After a lost connection, reopen Submission history and check that ID or leave it blank for the latest submission in the same binding. Accepted means submitted to the service. Verified additionally confirms the Sent copy. Neither proves delivery to recipients. A rejected operation was refused. An unknown or missing record requires independent verification. Never retry an uncertain submission.
+
 ### Development boundaries
 
-The declarations describe a shared host contract. They cannot implement a provider protocol or authorize a service. Only registered, verified host routes can execute. This revision does not provide composition, sending, attachment transfer, recursive folder deletion or permanent deletion of messages. Never treat a missing route or account as a fallback to a different provider. Update the authoring scripts and regenerate before changing shared controls. Keep all fixtures outside the ZIP.
+The declarations describe a shared host contract. They cannot implement a provider protocol or authorize a service. Only registered, verified host routes can execute. This revision does not provide recursive folder deletion, permanent deletion of messages or automatic attachment forwarding. The shared editor is enabled only for Fastmail. Never treat a missing route or account as a fallback to a different provider. Update the authoring scripts and regenerate before changing shared controls. Keep all fixtures outside the ZIP.

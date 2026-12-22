@@ -1,6 +1,7 @@
 // Authoring only. The archive contains no executable code.
 import { operationsFor, fixtures, folderManagers } from './mail.mjs'
 import { writers, composition, compositionExamples } from './composition.mjs'
+import { addWriter } from './editor.mjs'
 import { controls } from './inbox.mjs'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -96,7 +97,8 @@ for (const [id,domain,name,local] of providers) {
   const actions = [{id:'status',operation:'status',name:actionName,input:{}}]
   if (receive) actions.push(...inbox.actions,...maintenance.actions)
   const sources = receive ? {state:{...inbox.state,...maintenance.state},dataSources:inbox.dataSources} : {}
-  write('component/'+page.entry,{...defaults,title,accessibility:title,layout,actions,...sources})
+  const definition={...defaults,title,accessibility:title,layout,actions,...sources}
+  write('component/'+page.entry,writing ? addWriter(structuredClone(definition),label) : definition)
   if (operations.some(op=>op.id==='snapshot')) {
     const widget={id,name:name+' · unread',entry:'widgets/'+id+'.json',requires:page.requires}
     manifest.widgets.push(widget)

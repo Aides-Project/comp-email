@@ -1,0 +1,11 @@
+{
+  "identities": {"status":"ok","items":[
+    {"identity":"station","from":"studio@example.invalid","replyTo":"team@example.invalid","bcc":""},
+    {"identity":"support","from":"support@example.invalid","replyTo":"","bcc":""}
+  ]},
+  "localdrafts": {"status":"ok","items":[
+    {"local":"copyA","revision":"r4","subject":"Autumn opening hours","modified":"2026-12-02T08:00:00Z"},
+    {"local":"copyB","revision":"r7","subject":"冬季展览安排","modified":"2026-12-01T10:30:00Z"}
+  ]},
+  "filelist": {"items":[{"handle":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","name":"Invitation.pdf","size":1234,"mediaType":"application/pdf","kind":"external"}],"more":false,"offset":1}
+}

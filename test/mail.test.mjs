@@ -15,9 +15,13 @@ test('Same search contract and selected version for every account family',()=>{
   const preview=read('test/fixtures/preview.json')
   for(const id of readers) {
     const page=view(id)
-    assert.deepEqual(page.layout.find(n=>n.source==='inbox'),baseline.layout.find(n=>n.source==='inbox'))
-    assert.deepEqual(page.actions.filter(a=>!a.id.startsWith('folder')),baseline.actions)
-    assert.deepEqual(page.dataSources.map(s=>s.operation),['folders','inbox'])
+    const inbox=page.layout.find(n=>n.source==='inbox')
+    const expected=baseline.layout.find(n=>n.source==='inbox')
+    assert.deepEqual({...inbox,children:inbox.children.filter(n=>!n.text?.startsWith('@l10n:writer.') &&
+      !['reply','reopen'].includes(n.action??n.children?.[0]?.action))},expected)
+    const shared=page.actions.filter(a=>baseline.actions.some(b=>b.id===a.id))
+    assert.deepEqual(shared,baseline.actions)
+    assert.deepEqual(page.dataSources.slice(0,2).map(s=>s.operation),['folders','inbox'])
     const filters=page.dataSources[1].input
     assert.deepEqual(Object.keys(filters).sort(),['after','before','cursor','folder','keyword','sender','unread'])
     for(const [k,v] of Object.entries(filters)) {
@@ -25,7 +29,7 @@ test('Same search contract and selected version for every account family',()=>{
       assert.equal(page.state[k],k==='unread'?false:'')
     }
     const nodes=all(page.layout)
-    const list=nodes.find(n=>n.type==='list')
+    const list=nodes.find(n=>n.type==='list'&&n.source==='inbox')
     assert.equal(list.source,'inbox')
     assert.ok(list.fields.includes('account'))
     for (const item of preview.inbox.items) {
@@ -33,7 +37,7 @@ test('Same search contract and selected version for every account family',()=>{
       assert.ok(list.fields.every(k=>k in item))
     }
     assert.ok(nodes.every(n=>!n.reference))
-    for(const action of page.actions.filter(a=>a.id!=='status'&&!a.id.startsWith('folder'))) {
+    for(const action of shared.filter(a=>a.id!=='status')) {
       assert.ok(all(list.children).some(n=>n.action===action.id&&n.type==='button'))
       assert.equal(action.input.id,'$row.id')
       assert.equal(action.input.version,'$row.version')
