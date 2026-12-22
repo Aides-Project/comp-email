@@ -1,6 +1,7 @@
 // IMAP drafts never authorize an SMTP submission, even for an iCloud mailbox.
 export const imapWriters = new Set(['icloud','imap'])
-export const writers = new Set(['fastmail','outlook','gmail',...imapWriters])
+export const smtpWriters = new Set(['icloudsmtp','smtp'])
+export const writers = new Set(['fastmail','outlook','gmail',...imapWriters,...smtpWriters])
 const text = (maxLength=8192,minLength=0)=>({type:'string',minLength,maxLength})
 const values = (...options)=>({type:'string',enum:options})
 const object = (properties,required=Object.keys(properties))=>({type:'object',properties,required,additionalProperties:false})
@@ -11,9 +12,9 @@ const local={local:token,revision:token}
 const file={handle:hash,name:text(255,1),size:count,mediaType:text(512),kind:values('external','managed','staged')}
 const resource=values('attachments')
 const identity={identity:token,from:text(8192,1),replyTo:text(),bcc:text()}
-const fields={from:text(),to:text(),cc:text(),bcc:text(),replyTo:text(),subject:text(998),body:text(16384),
+const messageFields={from:text(),to:text(),cc:text(),bcc:text(),replyTo:text(),subject:text(998),body:text(16384),
   source:text(),sourceTitle:text(),attachments:text()}
-export const editorFields=Object.keys(fields)
+export const editorFields=Object.keys(messageFields)
 const ok = props=>object({status:values('ok'),...props})
 const verified = props=>object({status:values('verified'),...props})
 const receipt = {operation:token,filed:flag}
@@ -21,7 +22,10 @@ const outcomes = ['verified','accepted','rejected']
 
 export function composition(provider) {
   const imap=imapWriters.has(provider)
-  const staged=imap||provider==='outlook'||provider==='gmail'
+  const smtp=smtpWriters.has(provider)
+  // No original-message handle may enter a send-only binding, including a local draft.
+  const fields=smtp?{...messageFields,source:values(''),sourceTitle:values('')}:messageFields
+  const staged=imap||smtp||provider==='outlook'||provider==='gmail'
   const submission=staged?'mail.send and mail.draft':'mail.send'
   const operations=[]
   function add(id,name,alias,description,input,output,action='read',capability='service') {
@@ -36,7 +40,7 @@ export function composition(provider) {
   }
   if (!imap) add('identities','List sending identities','查看发件身份','mail.send · Check available sender addresses. Never apply suggested Bcc automatically.',
     object({}),ok({items:array(object(identity),500)}))
-  add('compose','Prepare reply or forward','准备回复或转发','mail.body · Prepare a plain text copy from one selected version, excluding Bcc and attachments.',
+  if (!smtp) add('compose','Prepare reply or forward','准备回复或转发','mail.body · Prepare a plain text copy from one selected version, excluding Bcc and attachments.',
     object({...remote,mode:values('reply','replyAll','forward'),from:text(8192,1)}),ok(fields))
   add('localdrafts','List local drafts','列出本地草稿','mail.draft · Read draft headings from this workspace binding only.',
     object({}),ok({items:array(object({...local,subject:fields.subject,modified:{type:'string',format:'date-time'}}),50)}))
@@ -49,26 +53,48 @@ export function composition(provider) {
   add('fileinspect','Verify original','核验原件','Read metadata and checksum only for this selection. No file transfer.',
     object({resource,handle:hash}),object({...file,digest:hash}),'read','file')
   add('attach',staged?'Prepare one attachment':'Upload one attachment',staged?'准备一个附件':'上传一个附件',
-    imap?'mail.attachment · Check a host file. Only an approved IMAP draft uploads files, up to 8 MiB total.'
+    smtp?'mail.attachment · Verify a file on the workspace host. Only sending transfers files, up to 8 MiB total.'
+    : imap?'mail.attachment · Check a host file. Only an approved IMAP draft uploads files, up to 8 MiB total.'
     : staged?'mail.attachment · Verify a file on this host. Upload copies only with an approved remote draft, up to 2 MiB total.'
       :'mail.attachment · Check the exact file and destination before uploading a copy to the selected account.',
     object({resource,handle:hash,name:file.name,digest:hash}),verified({attachment:token,name:file.name,digest:hash}),'create')
-  add('draft','Save as new remote draft','另存为远端草稿','mail.draft · Save a copy at the provider. Separate from sending. Requires original and attachment grants when used.',
+  if (smtp) add('draft','Review and stage on this host only','核对并暂存发件稿（仅本机）',
+    'mail.draft · Pin the exact SMTP message on this workspace host only. No remote draft or submission.',
     object(fields),verified({...remote,...fields}),'create')
-  add('reopen','Edit remote draft','编辑远端草稿',imap?'mail.draft · Read an unchanged IMAP draft saved through this binding.'
+  else add('draft','Save as new remote draft','另存为远端草稿','mail.draft · Save a copy at the provider. Separate from sending. Requires original and attachment grants when used.',
+    object(fields),verified({...remote,...fields}),'create')
+  if (!smtp) add('reopen','Edit remote draft','编辑远端草稿',imap?'mail.draft · Read an unchanged IMAP draft saved through this binding.'
       :'mail.draft · Read one remote draft revision. Save again before sending.',
     object(remote),ok({...remote,...fields}))
-  if (!imap) add('send','Review and submit message','复核并提交发送',submission+' · Review the exact draft, identity, recipients, Reply-To, Bcc, attachments and original. Never resubmit an uncertain delivery.',
+  if (smtp) {
+    const envelope={
+      ...receipt,filed:{type:'boolean',enum:[false]},
+      recipients:array({type:'integer',minimum:0,maximum:599},100),
+      code:{type:'integer',minimum:200,maximum:599}
+    }
+    add('send','Review and submit message','复核并提交发送',
+      'mail.send and mail.draft · Submit the exact staged message once. Review every recipient and the final SMTP code. Never resend an uncertain submission.',
+      object({...remote,identity:token,...fields}),
+      object({status:values('accepted','rejected'),...envelope},['status','operation','filed']),'send')
+    add('reconcile','Check submission record','核对发送记录',
+      'mail.send · Read the recorded SMTP result on this binding only. No delivery or Sent folder check.',
+      object({operation:text(4096)},[]),
+      object({status:values('accepted','rejected','unknown','empty'),...envelope},['status']))
+  } else if (!imap) {
+    add('send','Review and submit message','复核并提交发送',submission+' · Review the exact draft, identity, recipients, Reply-To, Bcc, attachments and original. Never resubmit an uncertain delivery.',
     object({...remote,identity:token,...fields}),object({status:values(...outcomes),...receipt}),'send')
-  if (!imap) add('reconcile','Check submission record','核对发送记录',submission+' · Check this submission or the latest one for this account. Never send mail.',
+    add('reconcile','Check submission record','核对发送记录',submission+' · Check this submission or the latest one for this account. Never send mail.',
     object({operation:text(4096)},[]),object({status:values(...outcomes,'unknown','empty'),...receipt},['status']))
+  }
   return {resources:[{id:'attachments',type:'directory'}],operations}
 }
 
 export function compositionExamples(connector,operations) {
   const draft={from:'writer@example.invalid',to:'reader@example.invalid',cc:'',bcc:'',replyTo:'',subject:'Plan',body:'A draft',
     source:'',sourceTitle:'',attachments:''}
-  const saved={id:'remote',version:'v2'}
+  const smtp=smtpWriters.has(connector)
+  if (smtp) Object.assign(draft,{cc:'cc@example.invalid',bcc:'private@example.invalid'})
+  const saved={id:smtp?'stage':'remote',version:'v2'}
   const revision={local:'local',revision:'r2'}
   const identity={identity:'selected',from:draft.from,replyTo:'',bcc:''}
   const input={...saved,mode:'reply',from:draft.from}
@@ -78,6 +104,7 @@ export function compositionExamples(connector,operations) {
   const attachment={...selection,handle:info.handle,name:info.name,digest}
   const send={...draft,...saved,identity:identity.identity}
   const receipt={operation:'synthetic',status:'accepted',filed:false}
+  if (smtp) Object.assign(receipt,{recipients:[250,550,251],code:250})
   const examples={
     identities:[{},{status:'ok',items:[identity]}],
     compose:[input,{status:'ok',...draft,source:'original',sourceTitle:'Plan'}],
@@ -119,6 +146,31 @@ export function compositionExamples(connector,operations) {
       ['reopen',{connection:'smtp'}],['localopen',{binding:'other'}],['draft',{endpoint:'imap.invalid'}],
       ['draft',{raw:'MIME'}],['draft',{send:true}],['attach',{account:'smtp'}]
     ]) cases.push({connector,operation,caller:'view',input:{...examples[operation][0],...overrides},expect:'deny'})
+    return cases
+  }
+  if(smtp) {
+    for(const [operation,overrides] of [
+      ['identities',{endpoint:'smtps://example.invalid:465'}],['localopen',{account:'imap'}],
+      ['attach',{connection:'imap'}],['draft',{upload:true}],['send',{id:''}],['send',{host:'other'}],
+      ['send',{credentials:'unexpected'}],['send',{raw:'MIME'}],['send',{recipients:['other@example.invalid']}],
+      ['send',{filed:true}],['reconcile',{binding:'other'}]
+    ]) cases.push({connector,operation,caller:'view',input:{...examples[operation][0],...overrides},expect:'deny'})
+    for(const operation of ['draft','localdraft','send']) {
+      for(const key of ['source','sourceTitle']) {
+        cases.push({connector,operation,caller:'view',input:{...examples[operation][0],[key]:'imap'},expect:'deny'})
+      }
+    }
+    for(const operation of ['send','reconcile']) {
+      const check={connector,operation,caller:'view',input:examples[operation][0]}
+      cases.push({...check,expect:'accept',output:{operation:'synthetic',status:'rejected',filed:false,recipients:[421,0,0],code:421}})
+      for(const invalid of [
+        {filed:true},{status:'delivered'},{status:'verified'},{recipients:['250']},{recipients:[-1]},
+        {recipients:Array(101).fill(250)},{code:600},{code:'250'},{transcript:'SMTP'}
+      ]) cases.push({...check,expect:'deny',output:{...receipt,...invalid}})
+    }
+    const check={connector,operation:'reconcile',caller:'view',input:{operation:'synthetic'},expect:'accept'}
+    cases.push({...check,output:{status:'empty'}},
+      {...check,output:{operation:'synthetic',status:'unknown',filed:false,recipients:[250,0,0]}})
     return cases
   }
   if(connector==='gmail') {

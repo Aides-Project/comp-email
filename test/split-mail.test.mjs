@@ -60,3 +60,53 @@ for(const [id,origin] of [['imap','https://imap.invalid'],['icloud','https://ima
     for(const lang of ['en','zh-Hans']) assert.match(read('locales/'+lang)['writer.imap.addresses'],/SMTP/)
   })
 }
+
+for(const [id,origin] of [['smtp','https://smtp.invalid'],['icloudsmtp','https://smtp.mail.me.com']]) {
+  test(id+' isolates a single SMTP identity, local staging and approval',()=>{
+    const {page,nodes,edit,op,action,connector}=editor(id)
+    assert.deepEqual(connector.connections,[{id,origin}])
+    assert.deepEqual(connector.operations.map(o=>o.id).sort(),[...common,'status','identities','send','reconcile'].sort())
+    for(const item of connector.operations) assert.deepEqual(item.availability,['view'])
+    assert.deepEqual(page.dataSources.map(s=>s.operation),['localdrafts','identities','filelist'])
+    assert.deepEqual(edit.fill,['localopen'])
+    assert.deepEqual(edit.select,{id:'identity',source:'identities',key:'identity',field:'from',target:'from'})
+    assert.deepEqual(edit.reset,['identity','attachmentNames'])
+    assert.ok(nodes.some(n=>n.type==='picker'&&n.id==='identity'&&n.required))
+    for(const key of ['source','sourceTitle']) {
+      assert.equal(page.state[key],'')
+      assert.ok(!nodes.some(n=>n.id===key))
+      for(const route of ['localdraft','draft','send']) assert.deepEqual(op(route).input.properties[key].enum,[''])
+      for(const route of ['localopen','draft']) assert.deepEqual(op(route).output.properties[key].enum,[''])
+    }
+    assert.equal(op('draft').execution.action,'create')
+    assert.equal(op('send').execution.action,'send')
+    assert.deepEqual(action('send').input,{id:'$result.id',version:'$result.version',identity:'$state.identity',...data})
+    assert.equal(action('draft').name,'@l10n:writer.smtp.stage')
+    assert.match(op('send').description,/mail.send and mail.draft/)
+    assert.deepEqual(op('send').output.required,['status','operation','filed'])
+    assert.deepEqual(op('send').output.properties.status.enum,['accepted','rejected'])
+    assert.ok(!read('component').skills[0].optionalRequires.includes('connector:'+id))
+    assert.ok(!read('component').widgets.some(w=>w.id===id))
+  })
+  test(id+' shows ordered SMTP codes on submission and read-only lookup without claiming delivery',()=>{
+    const {nodes,op,action}=editor(id)
+    assert.deepEqual(action('reconcile').input,{operation:'$state.operation'})
+    assert.deepEqual(op('reconcile').effects,['read','outbound'])
+    assert.deepEqual(op('reconcile').output.properties.status.enum,['accepted','rejected','unknown','empty'])
+    for(const route of ['send','reconcile']) {
+      const shape=op(route).output.properties
+      assert.equal(shape.recipients.maxItems,100)
+      assert.equal(shape.recipients.items.type,'integer')
+      assert.equal(shape.code.type,'integer')
+      assert.deepEqual(shape.filed.enum,[false])
+      const receipt=nodes.find(n=>n.type==='result'&&n.action===route)
+      assert.deepEqual(receipt.fields,['status','operation','filed','recipients','code'])
+      for(const lang of ['en','zh-Hans']) {
+        const strings=read('locales/'+lang)
+        assert.match(strings['writer.smtp.stage'],lang==='en'?/host only/:/仅本机/)
+        assert.match(strings['writer.smtp.statuses'],/250.*251.*4xx.*5xx.*0.*DATA|250.*251.*4xx.*5xx.*DATA.*250/)
+        for(const key of ['recipients','code']) assert.ok(strings[receipt.columns[key].label.slice(6)])
+      }
+    }
+  })
+}

@@ -101,7 +101,7 @@ test('No direct send from inbox, message deletion, credentials, endpoint or scri
       assert.ok(!op.availability.includes('script'))
       if(['compose','identities','draft','localdrafts','localdraft','localopen','reopen','filelist','fileinspect','attach','send','reconcile'].includes(op.id)) {
         assert.deepEqual(op.availability,['view'])
-        assert.ok(readers.includes(id))
+        assert.ok([...readers,'icloudsmtp','smtp'].includes(id))
         continue
       }
       assert.ok(op.effects.every(k=>['read','update','outbound'].includes(k)||k==='delete'&&op.id==='folderdelete'&&['fastmail','gmail'].includes(id)))

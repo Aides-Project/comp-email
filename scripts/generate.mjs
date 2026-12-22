@@ -1,6 +1,6 @@
 // Authoring only. The archive contains no executable code.
 import { operationsFor, fixtures, folderManagers } from './mail.mjs'
-import { writers, imapWriters, composition, compositionExamples } from './composition.mjs'
+import { writers, imapWriters, smtpWriters, composition, compositionExamples } from './composition.mjs'
 import { addWriter } from './editor.mjs'
 import { gmailControls } from './gmail.mjs'
 import { controls } from './inbox.mjs'
@@ -84,7 +84,7 @@ for (const [id,domain,name,local] of providers) {
   if (writing) {
     operations.push(...writing.operations)
     // The CLI accepts 1,000 cases per suite. Keep split mail transports separately testable.
-    const suite = imapWriters.has(id) ? transport : contracts
+    const suite = imapWriters.has(id) || smtpWriters.has(id) ? transport : contracts
     suite.push(...compositionExamples(id,writing.operations))
   }
   operations.unshift({...status,connection:id})
@@ -106,7 +106,7 @@ for (const [id,domain,name,local] of providers) {
   ] : [...accountControls]
   const actions = access.actions
   if (receive) actions.push(...inbox.actions,...maintenance.actions)
-  const sources = receive ? {state:{...inbox.state,...maintenance.state,...access.state},dataSources:inbox.dataSources} : {}
+  const sources = receive ? {state:{...inbox.state,...maintenance.state,...access.state},dataSources:inbox.dataSources} : {state:{},dataSources:[]}
   const definition={...defaults,title,accessibility:title,layout,actions,...sources}
   write('component/'+page.entry,writing ? addWriter(structuredClone(definition),label,id) : definition)
   if (operations.some(op=>op.id==='snapshot')) {

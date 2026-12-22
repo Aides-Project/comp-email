@@ -10,6 +10,369 @@
       "title": "@l10n:binding"
     },
     {
+      "type": "row",
+      "children": [
+        {
+          "type": "toggle",
+          "id": "writing",
+          "title": "@l10n:writer.field.writing"
+        },
+        {
+          "type": "toggle",
+          "id": "saved",
+          "title": "@l10n:writer.field.saved"
+        },
+        {
+          "type": "toggle",
+          "id": "receipts",
+          "title": "@l10n:writer.field.receipts"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "visibleWhen": "saved",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:writer.smtp.locations"
+        },
+        {
+          "type": "list",
+          "source": "localdrafts",
+          "title": "@l10n:writer.action.localdrafts",
+          "fields": [
+            "subject",
+            "modified"
+          ],
+          "columns": {
+            "subject": {
+              "label": "@l10n:writer.field.subject"
+            },
+            "modified": {
+              "label": "@l10n:writer.field.modified",
+              "format": "dateTime",
+              "timeZone": "local"
+            }
+          },
+          "children": [
+            {
+              "type": "button",
+              "action": "localopen",
+              "title": "@l10n:writer.action.localopen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "visibleWhen": "receipts",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:writer.lookup"
+        },
+        {
+          "type": "input",
+          "id": "operation",
+          "title": "@l10n:writer.field.operation"
+        },
+        {
+          "type": "button",
+          "action": "reconcile",
+          "title": "@l10n:writer.action.reconcile"
+        },
+        {
+          "type": "result",
+          "action": "reconcile",
+          "title": "@l10n:writer.action.reconcile",
+          "fields": [
+            "status",
+            "operation",
+            "filed",
+            "recipients",
+            "code"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:writer.field.status"
+            },
+            "operation": {
+              "label": "@l10n:writer.field.operation"
+            },
+            "filed": {
+              "label": "@l10n:writer.field.filed"
+            },
+            "recipients": {
+              "label": "@l10n:writer.field.recipients"
+            },
+            "code": {
+              "label": "@l10n:writer.field.code"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "@l10n:writer.smtp.statuses"
+        }
+      ]
+    },
+    {
+      "type": "form",
+      "id": "letter",
+      "visibleWhen": "writing",
+      "children": [
+        {
+          "type": "picker",
+          "id": "identity",
+          "title": "@l10n:writer.field.identity",
+          "source": "identities",
+          "fields": [
+            "identity",
+            "from"
+          ],
+          "required": true
+        },
+        {
+          "type": "input",
+          "id": "from",
+          "title": "@l10n:writer.field.from"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:writer.smtp.addresses"
+        },
+        {
+          "type": "input",
+          "id": "to",
+          "title": "@l10n:writer.field.to"
+        },
+        {
+          "type": "input",
+          "id": "cc",
+          "title": "@l10n:writer.field.cc"
+        },
+        {
+          "type": "input",
+          "id": "bcc",
+          "title": "@l10n:writer.field.bcc"
+        },
+        {
+          "type": "input",
+          "id": "replyTo",
+          "title": "@l10n:writer.field.replyTo"
+        },
+        {
+          "type": "input",
+          "id": "subject",
+          "title": "@l10n:writer.field.subject"
+        },
+        {
+          "type": "multiline",
+          "id": "body",
+          "title": "@l10n:writer.field.body"
+        },
+        {
+          "type": "toggle",
+          "id": "files",
+          "title": "@l10n:writer.field.files"
+        },
+        {
+          "type": "group",
+          "visibleWhen": "files",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:writer.smtp.grant"
+            },
+            {
+              "type": "list",
+              "source": "filelist",
+              "title": "@l10n:writer.action.filelist",
+              "fields": [
+                "name",
+                "size"
+              ],
+              "columns": {
+                "name": {
+                  "label": "@l10n:writer.field.name"
+                },
+                "size": {
+                  "label": "@l10n:writer.field.size"
+                }
+              },
+              "children": [
+                {
+                  "type": "button",
+                  "action": "fileinspect",
+                  "title": "@l10n:writer.action.fileinspect"
+                },
+                {
+                  "type": "result",
+                  "action": "fileinspect",
+                  "title": "@l10n:writer.action.fileinspect",
+                  "fields": [
+                    "name",
+                    "size",
+                    "digest"
+                  ],
+                  "columns": {
+                    "name": {
+                      "label": "@l10n:writer.field.name"
+                    },
+                    "size": {
+                      "label": "@l10n:writer.field.size"
+                    },
+                    "digest": {
+                      "label": "@l10n:writer.field.digest"
+                    }
+                  }
+                },
+                {
+                  "type": "button",
+                  "action": "attach",
+                  "title": "@l10n:writer.smtp.attach"
+                }
+              ]
+            },
+            {
+              "type": "result",
+              "action": "attach",
+              "title": "@l10n:writer.smtp.attach",
+              "fields": [
+                "status",
+                "name",
+                "digest"
+              ],
+              "columns": {
+                "status": {
+                  "label": "@l10n:writer.field.status"
+                },
+                "name": {
+                  "label": "@l10n:writer.field.name"
+                },
+                "digest": {
+                  "label": "@l10n:writer.field.digest"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "text": "@l10n:writer.selected",
+              "arguments": {
+                "names": "$state.attachmentNames"
+              }
+            },
+            {
+              "type": "text",
+              "text": "@l10n:writer.remove"
+            },
+            {
+              "type": "multiline",
+              "id": "attachments",
+              "title": "@l10n:writer.field.attachments"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "@l10n:writer.smtp.save"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "button",
+              "action": "localdraft",
+              "title": "@l10n:writer.action.localdraft"
+            },
+            {
+              "type": "button",
+              "action": "draft",
+              "title": "@l10n:writer.smtp.stage"
+            }
+          ]
+        },
+        {
+          "type": "result",
+          "action": "localdraft",
+          "title": "@l10n:writer.action.localdraft",
+          "fields": [
+            "status"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:writer.field.status"
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "draft",
+          "title": "@l10n:writer.smtp.stage",
+          "fields": [
+            "status",
+            "subject",
+            "from"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:writer.field.status"
+            },
+            "subject": {
+              "label": "@l10n:writer.field.subject"
+            },
+            "from": {
+              "label": "@l10n:writer.field.from"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "@l10n:writer.smtp.review"
+        },
+        {
+          "type": "button",
+          "action": "send",
+          "title": "@l10n:writer.action.send"
+        },
+        {
+          "type": "result",
+          "action": "send",
+          "title": "@l10n:writer.action.send",
+          "fields": [
+            "status",
+            "operation",
+            "filed",
+            "recipients",
+            "code"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:writer.field.status"
+            },
+            "operation": {
+              "label": "@l10n:writer.field.operation"
+            },
+            "filed": {
+              "label": "@l10n:writer.field.filed"
+            },
+            "recipients": {
+              "label": "@l10n:writer.field.recipients"
+            },
+            "code": {
+              "label": "@l10n:writer.field.code"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "@l10n:writer.smtp.statuses"
+        }
+      ]
+    },
+    {
       "type": "button",
       "action": "status",
       "title": "@l10n:check"
@@ -37,6 +400,189 @@
       "operation": "status",
       "name": "@l10n:check",
       "input": {}
+    },
+    {
+      "id": "localopen",
+      "operation": "localopen",
+      "input": {
+        "local": "$row.local",
+        "revision": "$row.revision"
+      },
+      "name": "@l10n:writer.action.localopen"
+    },
+    {
+      "id": "localdraft",
+      "operation": "localdraft",
+      "input": {
+        "from": "$state.from",
+        "to": "$state.to",
+        "cc": "$state.cc",
+        "bcc": "$state.bcc",
+        "replyTo": "$state.replyTo",
+        "subject": "$state.subject",
+        "body": "$state.body",
+        "source": "$state.source",
+        "sourceTitle": "$state.sourceTitle",
+        "attachments": "$state.attachments",
+        "local": "$state.local",
+        "revision": "$state.revision"
+      },
+      "name": "@l10n:writer.action.localdraft"
+    },
+    {
+      "id": "fileinspect",
+      "operation": "fileinspect",
+      "input": {
+        "resource": "attachments",
+        "handle": "$row.handle"
+      },
+      "name": "@l10n:writer.action.fileinspect"
+    },
+    {
+      "id": "attach",
+      "operation": "attach",
+      "input": {
+        "resource": "attachments",
+        "handle": "$result.handle",
+        "name": "$result.name",
+        "digest": "$result.digest"
+      },
+      "name": "@l10n:writer.smtp.attach"
+    },
+    {
+      "id": "draft",
+      "operation": "draft",
+      "input": {
+        "from": "$state.from",
+        "to": "$state.to",
+        "cc": "$state.cc",
+        "bcc": "$state.bcc",
+        "replyTo": "$state.replyTo",
+        "subject": "$state.subject",
+        "body": "$state.body",
+        "source": "$state.source",
+        "sourceTitle": "$state.sourceTitle",
+        "attachments": "$state.attachments"
+      },
+      "name": "@l10n:writer.smtp.stage"
+    },
+    {
+      "id": "send",
+      "operation": "send",
+      "input": {
+        "id": "$result.id",
+        "version": "$result.version",
+        "identity": "$state.identity",
+        "from": "$state.from",
+        "to": "$state.to",
+        "cc": "$state.cc",
+        "bcc": "$state.bcc",
+        "replyTo": "$state.replyTo",
+        "subject": "$state.subject",
+        "body": "$state.body",
+        "source": "$state.source",
+        "sourceTitle": "$state.sourceTitle",
+        "attachments": "$state.attachments"
+      },
+      "name": "@l10n:writer.action.send"
+    },
+    {
+      "id": "reconcile",
+      "operation": "reconcile",
+      "input": {
+        "operation": "$state.operation"
+      },
+      "name": "@l10n:writer.action.reconcile"
     }
-  ]
+  ],
+  "state": {
+    "from": "",
+    "to": "",
+    "cc": "",
+    "bcc": "",
+    "replyTo": "",
+    "subject": "",
+    "body": "",
+    "source": "",
+    "sourceTitle": "",
+    "attachments": "",
+    "local": "",
+    "revision": "",
+    "identity": "",
+    "attachmentNames": "",
+    "operation": "",
+    "writing": false,
+    "files": false,
+    "saved": false,
+    "receipts": false
+  },
+  "dataSources": [
+    {
+      "id": "localdrafts",
+      "operation": "localdrafts",
+      "input": {},
+      "name": "@l10n:writer.action.localdrafts"
+    },
+    {
+      "id": "identities",
+      "operation": "identities",
+      "input": {},
+      "name": "@l10n:writer.action.identities"
+    },
+    {
+      "id": "filelist",
+      "operation": "filelist",
+      "input": {
+        "resource": "attachments"
+      },
+      "name": "@l10n:writer.action.filelist"
+    }
+  ],
+  "navigation": {
+    "editor": {
+      "form": "letter",
+      "fields": [
+        "from",
+        "to",
+        "cc",
+        "bcc",
+        "replyTo",
+        "subject",
+        "body",
+        "source",
+        "sourceTitle",
+        "attachments"
+      ],
+      "fill": [
+        "localopen"
+      ],
+      "version": {
+        "action": "localdraft",
+        "open": "localopen",
+        "fields": [
+          "local",
+          "revision"
+        ]
+      },
+      "select": {
+        "id": "identity",
+        "source": "identities",
+        "key": "identity",
+        "field": "from",
+        "target": "from"
+      },
+      "append": {
+        "action": "attach",
+        "field": "attachment",
+        "target": "attachments",
+        "label": "name",
+        "labels": "attachmentNames"
+      },
+      "reset": [
+        "identity",
+        "attachmentNames"
+      ],
+      "show": "writing"
+    }
+  }
 }
