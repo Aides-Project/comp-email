@@ -1,5 +1,6 @@
 // Authoring only. The archive contains no executable code.
 import { operationsFor, fixtures, folderManagers } from './mail.mjs'
+import { writers, composition, compositionExamples } from './composition.mjs'
 import { controls } from './inbox.mjs'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -77,6 +78,11 @@ for (const [id,domain,name,local] of providers) {
     write('component/'+entry,{connections:[{id,origin:'https://'+domain}],operations})
     continue
   }
+  const writing = writers.has(id) ? composition(id) : undefined
+  if (writing) {
+    operations.push(...writing.operations)
+    contracts.push(...compositionExamples(id,writing.operations))
+  }
   operations.unshift({...status,connection:id})
   const page = {id,name,entry:'views/'+id+'.json',requires:['connector:'+id]}
   manifest.views.push(page)
@@ -97,7 +103,7 @@ for (const [id,domain,name,local] of providers) {
     const caption=label('widget.'+id+'.name',widget.name,local+' · 未读')
     write('component/'+widget.entry,{...defaults,title:caption,accessibility:caption,target:id,...inbox.widget})
   }
-  write('component/'+entry,{connections:[{id,origin:'https://'+domain}],operations})
+  write('component/'+entry,{connections:[{id,origin:'https://'+domain}],...(writing?{resources:writing.resources}:{}),operations})
   const check = {connector:id,operation:'status',caller:'view',input:{}}
   contracts.push({...check,expect:'accept',output:{status:'connected'}},
     {...check,expect:'deny',input:{account:'another'}},

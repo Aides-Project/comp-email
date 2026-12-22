@@ -29,7 +29,7 @@ test('One fixed origin per account and no credential access from Chat',()=>{
     assert.equal(connections[0].id,connector.id)
     assert.equal(new URL(connections[0].origin).origin,connections[0].origin)
     for (const operation of operations) {
-      assert.equal(operation.connection,connector.id)
+      assert.equal(operation.connection,operation.execution.capability==='file'?undefined:connector.id)
       assert.equal(operation.execution.adapter,'host')
       assert.equal(operation.input.additionalProperties,false)
       assert.equal(operation.output.additionalProperties,false)
