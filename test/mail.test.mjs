@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
+import {existsSync,readFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
 
 const read = path=>JSON.parse(readFileSync(path))
@@ -12,6 +12,9 @@ const readers=['fastmail','outlook','gmail','icloud','imap']
 
 test('Same search contract and selected version for every account family',()=>{
   const baseline = view('imap')
+  const stripEditor=list=>({...list,children:list.children.filter(n=>!n.text?.startsWith('@l10n:writer.') &&
+    !['reply','reopen'].includes(n.action??n.children?.[0]?.action))})
+  const mailboxActions=baseline.actions.filter(a=>['status','open','thread','change','trash'].includes(a.operation))
   const preview=read('test/fixtures/preview.json')
   for(const id of readers) {
     const page=view(id)
@@ -23,12 +26,11 @@ test('Same search contract and selected version for every account family',()=>{
       organize.children=organize.children.filter(n=>n.text!=='@l10n:gmail.archive')
       all(organize.children).find(n=>n.action==='move').title='@l10n:operation.move'
     }
-    assert.deepEqual({...common,children:common.children.filter(n=>!n.text?.startsWith('@l10n:writer.') &&
-      !['reply','reopen'].includes(n.action??n.children?.[0]?.action))},expected)
-    const shared=page.actions.filter(a=>baseline.actions.some(b=>b.id===a.id))
+    assert.deepEqual(stripEditor(common),stripEditor(expected))
+    const shared=page.actions.filter(a=>mailboxActions.some(b=>b.id===a.id))
     const expectedActions=id==='gmail'
-      ? baseline.actions.filter(a=>a.id!=='status').map(a=>a.id==='move'?{...a,name:'@l10n:gmail.move'}:a)
-      : baseline.actions
+      ? mailboxActions.filter(a=>a.id!=='status').map(a=>a.id==='move'?{...a,name:'@l10n:gmail.move'}:a)
+      : mailboxActions
     assert.deepEqual(shared,expectedActions)
     assert.deepEqual(page.dataSources.slice(0,2).map(s=>s.operation),['folders','inbox'])
     const filters=page.dataSources[1].input
@@ -99,7 +101,7 @@ test('No direct send from inbox, message deletion, credentials, endpoint or scri
       assert.ok(!op.availability.includes('script'))
       if(['compose','identities','draft','localdrafts','localdraft','localopen','reopen','filelist','fileinspect','attach','send','reconcile'].includes(op.id)) {
         assert.deepEqual(op.availability,['view'])
-        assert.ok(['fastmail','outlook','gmail'].includes(id))
+        assert.ok(readers.includes(id))
         continue
       }
       assert.ok(op.effects.every(k=>['read','update','outbound'].includes(k)||k==='delete'&&op.id==='folderdelete'&&['fastmail','gmail'].includes(id)))
@@ -145,11 +147,16 @@ test('Widget and refresh are independent, scoped to counts, never message lists'
   }
 })
 
-test('Host CLI verifies all declared operations and rejected callers',{skip:!process.env.AIDES_COMPONENT_CLI},()=>{
-  const checks=read('test/fixtures/contracts.json')
-  const actual=JSON.parse(execFileSync(process.execPath,
-    [process.env.AIDES_COMPONENT_CLI,'test','component','test/fixtures/contracts.json','--json'],{encoding:'utf8'}))
-  assert.equal(actual.cases,checks.length)
+const cli=process.env.AIDES_COMPONENT_CLI || '../tools/cli/index.mts'
+test('Host CLI verifies all declared operations and rejected callers',{skip:!process.env.AIDES_COMPONENT_CLI&&!existsSync(cli)},()=>{
+  const checks=['contracts','contracts-transport'].flatMap(name=>{
+    const file='test/fixtures/'+name+'.json'
+    const suite=read(file)
+    const actual=JSON.parse(execFileSync(process.execPath,
+      [cli,'test','component',file,'--json'],{encoding:'utf8'}))
+    assert.equal(actual.cases,suite.length)
+    return suite
+  })
   for(const {id} of manifest.connectors) {
     for(const {id:operation} of routes(id)) {
       const examples=checks.filter(c=>c.connector===id&&c.operation===operation)

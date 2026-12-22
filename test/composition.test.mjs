@@ -23,7 +23,7 @@ test('Only registered human clients have composition, file access or outbound cr
         assert.ok(!operation.effects.includes('create'))
         continue
       }
-      assert.ok(composing.includes(id))
+      assert.ok([...composing,'icloud','imap'].includes(id))
       const action=routes[operation.id]
       assert.deepEqual(operation.availability,['view'])
       const file=operation.id.startsWith('file')

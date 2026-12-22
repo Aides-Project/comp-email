@@ -1,6 +1,6 @@
 // Authoring only. The archive contains no executable code.
 import { operationsFor, fixtures, folderManagers } from './mail.mjs'
-import { writers, composition, compositionExamples } from './composition.mjs'
+import { writers, imapWriters, composition, compositionExamples } from './composition.mjs'
 import { addWriter } from './editor.mjs'
 import { gmailControls } from './gmail.mjs'
 import { controls } from './inbox.mjs'
@@ -23,7 +23,7 @@ const providers = [
   ['icloudsmtp','smtp.mail.me.com','iCloud · SMTP','iCloud · 发信'],
   ['smtp','smtp.invalid','Other SMTP','其他 SMTP']
 ]
-const en = {}, zh = {}, contracts = []
+const en = {}, zh = {}, contracts = [], transport = []
 function label(key, source, translation) {
   en[key] = source
   zh[key] = translation
@@ -83,7 +83,9 @@ for (const [id,domain,name,local] of providers) {
   const writing = writers.has(id) ? composition(id) : undefined
   if (writing) {
     operations.push(...writing.operations)
-    contracts.push(...compositionExamples(id,writing.operations))
+    // The CLI accepts 1,000 cases per suite. Keep split mail transports separately testable.
+    const suite = imapWriters.has(id) ? transport : contracts
+    suite.push(...compositionExamples(id,writing.operations))
   }
   operations.unshift({...status,connection:id})
   const page = {id,name,entry:'views/'+id+'.json',requires:['connector:'+id]}
@@ -124,3 +126,4 @@ write('component/component.json',manifest)
 write('component/locales/en.json',en)
 write('component/locales/zh-Hans.json',zh)
 write('test/fixtures/contracts.json',contracts)
+write('test/fixtures/contracts-transport.json',transport)

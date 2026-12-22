@@ -1,4 +1,4 @@
-import {editorFields} from './composition.mjs'
+import {editorFields, imapWriters} from './composition.mjs'
 
 // Keep v4 inbox declarations intact for accounts without a trusted writer.
 export function addWriter(page,translate,provider) {
@@ -22,9 +22,10 @@ export function addWriter(page,translate,provider) {
   }
   const field=id=>t('field.'+id,...caption[id])
   const gmail=provider==='gmail'
-  const staged=provider==='outlook'||gmail
+  const imap=imapWriters.has(provider)
+  const staged=imap||provider==='outlook'||gmail
   const label=id=>staged && id==='attach'
-    ? t(provider+'.attach','Review file','复核文件') : t('action.'+id,...titles[id])
+    ? t((imap?'imap':provider)+'.attach','Review file','复核文件') : t('action.'+id,...titles[id])
   const action=(id,input={},operation=id)=>({id,operation,input,name:label(id)})
   const button=action=>({type:'button',action,title:label(action)})
   const input=(id,type='input')=>({type,id,title:field(id)})
@@ -41,7 +42,7 @@ export function addWriter(page,translate,provider) {
   const body=Object.fromEntries(editorFields.map(k=>[k,'$state.'+k]))
   const files={resource:'attachments'}
   const replies=Object.keys(modes)
-  page.dataSources.push(action('localdrafts'),action('identities'),action('filelist',files))
+  page.dataSources.push(action('localdrafts'),...imap?[]:[action('identities')],action('filelist',files))
   page.actions.push(
     ...replies.map(id=>action(id,{...target,mode:modes[id],from:'$state.from'},'compose')),
     action('reopen',target),
@@ -50,19 +51,19 @@ export function addWriter(page,translate,provider) {
     action('fileinspect',{...files,handle:'$row.handle'}),
     action('attach',{...files,handle:'$result.handle',name:'$result.name',digest:'$result.digest'}),
     action('draft',body),
-    action('send',{id:'$result.id',version:'$result.version',identity:'$state.identity',...body}),
-    action('reconcile',{operation:'$state.operation'})
+    ...imap?[]:[action('send',{id:'$result.id',version:'$result.version',identity:'$state.identity',...body}),
+    action('reconcile',{operation:'$state.operation'})]
   )
   const editor={
     form:'letter',fields:editorFields,fill:[...replies,'reopen','localopen'],
     version:{action:'localdraft',open:'localopen',fields:['local','revision']},
-    select:{id:'identity',source:'identities',key:'identity',field:'from',target:'from'},
+    ...imap?{}:{select:{id:'identity',source:'identities',key:'identity',field:'from',target:'from'}},
     append:{action:'attach',field:'attachment',target:'attachments',label:'name',labels:'attachmentNames'},
-    reset:['identity','attachmentNames'],show:'writing'
+    reset:imap?['attachmentNames']:['identity','attachmentNames'],show:'writing'
   }
   page.navigation={editor}
-  for (const key of [...editorFields,...editor.version.fields,...editor.reset,'operation']) page.state[key]=''
-  for (const key of ['writing','sending','files','suggestions','saved','receipts']) page.state[key]=false
+  for (const key of [...editorFields,...editor.version.fields,...editor.reset,...imap?[]:['operation']]) page.state[key]=''
+  for (const key of imap?['writing','files','saved']:['writing','sending','files','suggestions','saved','receipts']) page.state[key]=false
 
   const message=page.layout.find(n=>n.type==='list'&&n.source==='inbox')
   message.children.splice(1,0,
@@ -70,7 +71,10 @@ export function addWriter(page,translate,provider) {
       '请先在「写信」中填写发件人地址。回复和转发都不会带入原件附件和密送地址。'),
     row(...replies.map(button)),button('reopen'))
   const attachments=group('files',
-    gmail ? hint('gmail.grant',
+    imap ? hint('imap.grant',
+      'Grant list and read access on the host. Review up to five files totaling 8 MiB or less. Saving a remote draft uploads these files to this IMAP account only.',
+      '请在工作区主机授权列出和读取文件，逐件复核，最多五件，合计不超过 8 MiB。保存远端草稿时才会向此 IMAP 账户上传附件。')
+    : gmail ? hint('gmail.grant',
       'Grant list and read access on this host. Review each file. Saving a remote draft uploads the files to Gmail. Choose up to five files totaling 2 MiB or less.',
       '请授权列出和读取主机上选定的文件，逐个复核。保存远端草稿时才会向 Gmail 上传附件。最多五件，合计不超过 2 MiB。')
     : staged ? hint('outlook.grant',
@@ -99,11 +103,14 @@ export function addWriter(page,translate,provider) {
     'accepted 表示服务已受理，verified 表示同时核实了已发送副本。两者均不代表收件人已收到。结果未知时重新打开本页并核对发送记录，请勿重发。')
   const letter={type:'form',id:editor.form,visibleWhen:editor.show,children:[
     hint('original','Original message (replies and forwards): {title}','原邮件（回复或转发时）：{title}',{title:'$state.sourceTitle'}),
-    toggle('sending'),group('sending',
+    ...imap?[]:[toggle('sending'),group('sending',
       {...input('identity','picker'),source:'identities',fields:['identity','from'],required:true},
-      toggle('suggestions'),suggestions),
+      toggle('suggestions'),suggestions)],
     input('from'),
-    gmail ? hint('gmail.addresses',
+    imap ? hint('imap.addresses',
+      'Enter your full email address. Separate addresses with commas. This IMAP account can save drafts only. To send, compose separately in the SMTP account. Drafts and files cannot carry over.',
+      '请填写完整发件地址，多个地址用英文逗号分隔。IMAP 只能存稿。要发信，请在独立的 SMTP 账户重新写信，草稿与附件不能跨账户使用。')
+    : gmail ? hint('gmail.addresses',
       'Use your verified primary Gmail address. Separate addresses with commas. Submission requires both draft and send access.',
       '请使用此账户已验证的主邮箱地址。多个地址用英文逗号分隔。提交发送须同时授权草稿和发信。')
     : hint('addresses','Use plain addresses separated by commas. A sending identity is required only to send.',
@@ -114,23 +121,26 @@ export function addWriter(page,translate,provider) {
       '本地草稿只保存在工作区主机。远端保存会新建副本。两种存稿操作都不会发信。'),
     row(button('localdraft'),button('draft')),
     result('localdraft','status'),result('draft','status','subject','from'),
-    hint('review','Choose your sending identity before saving a remote draft. After any change, save again. Check the account, original, sender, Reply-To, all recipients, subject, body and files before sending.',
+    ...imap?[]:[hint('review','Choose your sending identity before saving a remote draft. After any change, save again. Check the account, original, sender, Reply-To, all recipients, subject, body and files before sending.',
       '先选择发件身份，再存为远端草稿。更改后须重新存稿。发送前核对账户、原邮件、发件人、回复地址、所有收件人（含抄送和密送）、主题、正文和附件。'),
-    button('send'),outcome('send'),statuses()
+    button('send'),outcome('send'),statuses()]
   ]}
   page.layout.splice(1,0,
-    row(toggle('writing'),toggle('saved'),toggle('receipts')),
+    row(toggle('writing'),toggle('saved'),...imap?[]:[toggle('receipts')]),
     group('saved',
-      gmail ? hint('gmail.locations',
+      imap ? hint('imap.locations',
+        'These drafts stay on the host. To edit an unchanged draft saved with this binding, search the IMAP Drafts folder and choose Edit remote draft. Check that folder after an interruption. Do not repeat an uncertain save.',
+        '这里仅列出主机上的草稿。要重开当前绑定保存且未被改动的远端草稿，请搜索 IMAP 草稿文件夹并选择「编辑远端草稿」。中断后先核对该文件夹，结果未知时切勿重复存稿。')
+      : gmail ? hint('gmail.locations',
         'These drafts stay on this host. To reopen a remote draft, select Drafts in Filters and choose Edit remote draft. Only drafts created through this binding are supported.',
         '这里是工作区主机上的草稿。要重开远端草稿，请筛选草稿标签，选择「编辑远端草稿」。仅支持通过当前绑定创建的草稿。')
       : hint('locations','These drafts stay on the host. For remote drafts, select the provider’s Drafts folder in Filters, search and choose Edit remote draft on the message.',
         '这里是工作区主机上的草稿。远端草稿请在筛选中选择服务商的草稿文件夹，搜索后展开邮件，点「编辑远端草稿」。'),
       list('localdrafts',['subject','modified'],[button('localopen')])),
-    group('receipts',
+    ...imap?[]:[group('receipts',
       hint('lookup','Leave the ID blank for the latest submission in this binding. Rejected means the service declined it. Empty means no record. This check never sends.',
         '编号留空时核对当前绑定最近一次提交。rejected 表示拒绝，empty 表示没有记录。核对操作不会发信。'),
-      input('operation'),button('reconcile'),outcome('reconcile'),statuses()),
+      input('operation'),button('reconcile'),outcome('reconcile'),statuses())],
     letter)
   return page
 }

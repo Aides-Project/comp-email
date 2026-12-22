@@ -5,6 +5,12 @@
       "origin": "https://imap.mail.me.com"
     }
   ],
+  "resources": [
+    {
+      "id": "attachments",
+      "type": "directory"
+    }
+  ],
   "operations": [
     {
       "id": "status",
@@ -1210,6 +1216,1088 @@
       ],
       "availability": [
         "widget"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "icloud"
+        }
+      }
+    },
+    {
+      "id": "compose",
+      "name": "Prepare reply or forward",
+      "aliases": [
+        "准备回复或转发"
+      ],
+      "description": "mail.body · Prepare a plain text copy from one selected version, excluding Bcc and attachments.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "reply",
+              "replyAll",
+              "forward"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8192
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "mode",
+          "from"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "to": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "cc": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "bcc": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "replyTo": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 998
+          },
+          "body": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 16384
+          },
+          "source": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "sourceTitle": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "attachments": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          }
+        },
+        "required": [
+          "status",
+          "from",
+          "to",
+          "cc",
+          "bcc",
+          "replyTo",
+          "subject",
+          "body",
+          "source",
+          "sourceTitle",
+          "attachments"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "icloud",
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "icloud"
+        }
+      }
+    },
+    {
+      "id": "localdrafts",
+      "name": "List local drafts",
+      "aliases": [
+        "列出本地草稿"
+      ],
+      "description": "mail.draft · Read draft headings from this workspace binding only.",
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "local": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "revision": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "subject": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 998
+                },
+                "modified": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              },
+              "required": [
+                "local",
+                "revision",
+                "subject",
+                "modified"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 50
+          }
+        },
+        "required": [
+          "status",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "icloud",
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "icloud"
+        }
+      }
+    },
+    {
+      "id": "localopen",
+      "name": "Edit local draft",
+      "aliases": [
+        "编辑本地草稿"
+      ],
+      "description": "mail.draft · Reopen the selected local revision without contacting the provider.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "local": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "local",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok"
+            ]
+          },
+          "local": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "from": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "to": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "cc": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "bcc": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "replyTo": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 998
+          },
+          "body": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 16384
+          },
+          "source": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "sourceTitle": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "attachments": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          }
+        },
+        "required": [
+          "status",
+          "local",
+          "revision",
+          "from",
+          "to",
+          "cc",
+          "bcc",
+          "replyTo",
+          "subject",
+          "body",
+          "source",
+          "sourceTitle",
+          "attachments"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "icloud",
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "icloud"
+        }
+      }
+    },
+    {
+      "id": "localdraft",
+      "name": "Save local draft",
+      "aliases": [
+        "保存本地草稿"
+      ],
+      "description": "mail.draft · Save on the workspace host only. Do not upload or send.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "to": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "cc": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "bcc": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "replyTo": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 998
+          },
+          "body": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 16384
+          },
+          "source": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "sourceTitle": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "attachments": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "local": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 4096
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "cc",
+          "bcc",
+          "replyTo",
+          "subject",
+          "body",
+          "source",
+          "sourceTitle",
+          "attachments",
+          "local",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "verified"
+            ]
+          },
+          "local": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "status",
+          "local",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "icloud",
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "icloud"
+        }
+      }
+    },
+    {
+      "id": "filelist",
+      "name": "List attachment candidates",
+      "aliases": [
+        "列出可添加的文件"
+      ],
+      "description": "List files from the independently granted selection on the host.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "enum": [
+              "attachments"
+            ]
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "handle": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "mediaType": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 512
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "external",
+                    "managed",
+                    "staged"
+                  ]
+                }
+              },
+              "required": [
+                "handle",
+                "name",
+                "size",
+                "mediaType",
+                "kind"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 200
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "more": {
+            "type": "boolean"
+          },
+          "directory": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "items",
+          "offset",
+          "more"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "attachments"
+      ],
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "file",
+        "action": "list"
+      }
+    },
+    {
+      "id": "fileinspect",
+      "name": "Verify original",
+      "aliases": [
+        "核验原件"
+      ],
+      "description": "Read metadata and checksum only for this selection. No file transfer.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "enum": [
+              "attachments"
+            ]
+          },
+          "handle": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "resource",
+          "handle"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "handle": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "mediaType": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "external",
+              "managed",
+              "staged"
+            ]
+          },
+          "digest": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "handle",
+          "name",
+          "size",
+          "mediaType",
+          "kind",
+          "digest"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "attachments"
+      ],
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "file",
+        "action": "read"
+      }
+    },
+    {
+      "id": "attach",
+      "name": "Prepare one attachment",
+      "aliases": [
+        "准备一个附件"
+      ],
+      "description": "mail.attachment · Check a host file. Only an approved IMAP draft uploads files, up to 8 MiB total.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "enum": [
+              "attachments"
+            ]
+          },
+          "handle": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "digest": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "resource",
+          "handle",
+          "name",
+          "digest"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "verified"
+            ]
+          },
+          "attachment": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "digest": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "status",
+          "attachment",
+          "name",
+          "digest"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "icloud",
+      "resources": [
+        "attachments"
+      ],
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "icloud"
+        }
+      }
+    },
+    {
+      "id": "draft",
+      "name": "Save as new remote draft",
+      "aliases": [
+        "另存为远端草稿"
+      ],
+      "description": "mail.draft · Save a copy at the provider. Separate from sending. Requires original and attachment grants when used.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "to": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "cc": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "bcc": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "replyTo": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 998
+          },
+          "body": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 16384
+          },
+          "source": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "sourceTitle": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "attachments": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "cc",
+          "bcc",
+          "replyTo",
+          "subject",
+          "body",
+          "source",
+          "sourceTitle",
+          "attachments"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "verified"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "from": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "to": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "cc": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "bcc": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "replyTo": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 998
+          },
+          "body": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 16384
+          },
+          "source": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "sourceTitle": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "attachments": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          }
+        },
+        "required": [
+          "status",
+          "id",
+          "version",
+          "from",
+          "to",
+          "cc",
+          "bcc",
+          "replyTo",
+          "subject",
+          "body",
+          "source",
+          "sourceTitle",
+          "attachments"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "icloud",
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "icloud"
+        }
+      }
+    },
+    {
+      "id": "reopen",
+      "name": "Edit remote draft",
+      "aliases": [
+        "编辑远端草稿"
+      ],
+      "description": "mail.draft · Read an unchanged IMAP draft saved through this binding.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "id",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "from": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "to": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "cc": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "bcc": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "replyTo": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 998
+          },
+          "body": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 16384
+          },
+          "source": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "sourceTitle": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          },
+          "attachments": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 8192
+          }
+        },
+        "required": [
+          "status",
+          "id",
+          "version",
+          "from",
+          "to",
+          "cc",
+          "bcc",
+          "replyTo",
+          "subject",
+          "body",
+          "source",
+          "sourceTitle",
+          "attachments"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "icloud",
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
       ],
       "execution": {
         "adapter": "host",

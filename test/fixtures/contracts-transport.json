@@ -1,0 +1,3500 @@
+[
+  {
+    "connector": "icloud",
+    "operation": "compose",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "reply",
+      "from": "writer@example.invalid"
+    },
+    "output": {
+      "status": "ok",
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "original",
+      "sourceTitle": "Plan",
+      "attachments": ""
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "compose",
+    "caller": "agent",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "reply",
+      "from": "writer@example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "compose",
+    "caller": "widget",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "reply",
+      "from": "writer@example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "compose",
+    "caller": "automation",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "reply",
+      "from": "writer@example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "compose",
+    "caller": "script",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "reply",
+      "from": "writer@example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "compose",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "reply",
+      "from": "writer@example.invalid",
+      "account": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "compose",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "reply",
+      "from": "writer@example.invalid"
+    },
+    "output": {
+      "status": "ok",
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "original",
+      "sourceTitle": "Plan",
+      "attachments": "",
+      "credential": "unexpected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "compose",
+    "caller": "view",
+    "input": {
+      "version": "v2",
+      "mode": "reply",
+      "from": "writer@example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "compose",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "mode": "reply",
+      "from": "writer@example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "compose",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "from": "writer@example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "compose",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "reply"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localdrafts",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "local": "local",
+          "revision": "r2",
+          "subject": "Plan",
+          "modified": "2026-12-01T00:00:00Z"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localdrafts",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localdrafts",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localdrafts",
+    "caller": "automation",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localdrafts",
+    "caller": "script",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localdrafts",
+    "caller": "view",
+    "input": {
+      "account": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localdrafts",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "local": "local",
+          "revision": "r2",
+          "subject": "Plan",
+          "modified": "2026-12-01T00:00:00Z"
+        }
+      ],
+      "credential": "unexpected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localopen",
+    "caller": "view",
+    "input": {
+      "local": "local",
+      "revision": "r2"
+    },
+    "output": {
+      "status": "ok",
+      "local": "local",
+      "revision": "r2",
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localopen",
+    "caller": "agent",
+    "input": {
+      "local": "local",
+      "revision": "r2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localopen",
+    "caller": "widget",
+    "input": {
+      "local": "local",
+      "revision": "r2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localopen",
+    "caller": "automation",
+    "input": {
+      "local": "local",
+      "revision": "r2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localopen",
+    "caller": "script",
+    "input": {
+      "local": "local",
+      "revision": "r2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localopen",
+    "caller": "view",
+    "input": {
+      "local": "local",
+      "revision": "r2",
+      "account": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localopen",
+    "caller": "view",
+    "input": {
+      "local": "local",
+      "revision": "r2"
+    },
+    "output": {
+      "status": "ok",
+      "local": "local",
+      "revision": "r2",
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "credential": "unexpected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localopen",
+    "caller": "view",
+    "input": {
+      "revision": "r2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localopen",
+    "caller": "view",
+    "input": {
+      "local": "local"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "output": {
+      "status": "verified",
+      "local": "local",
+      "revision": "r2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localdraft",
+    "caller": "agent",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localdraft",
+    "caller": "widget",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localdraft",
+    "caller": "automation",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localdraft",
+    "caller": "script",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": "",
+      "account": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "output": {
+      "status": "verified",
+      "local": "local",
+      "revision": "r2",
+      "credential": "unexpected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "filelist",
+    "caller": "view",
+    "input": {
+      "resource": "attachments"
+    },
+    "output": {
+      "items": [
+        {
+          "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "name": "Plan.txt",
+          "size": 42,
+          "kind": "external",
+          "mediaType": "text/plain"
+        }
+      ],
+      "offset": 1,
+      "more": false
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "filelist",
+    "caller": "agent",
+    "input": {
+      "resource": "attachments"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "filelist",
+    "caller": "widget",
+    "input": {
+      "resource": "attachments"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "filelist",
+    "caller": "automation",
+    "input": {
+      "resource": "attachments"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "filelist",
+    "caller": "script",
+    "input": {
+      "resource": "attachments"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "filelist",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "account": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "filelist",
+    "caller": "view",
+    "input": {
+      "resource": "attachments"
+    },
+    "output": {
+      "items": [
+        {
+          "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "name": "Plan.txt",
+          "size": 42,
+          "kind": "external",
+          "mediaType": "text/plain"
+        }
+      ],
+      "offset": 1,
+      "more": false,
+      "credential": "unexpected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "filelist",
+    "caller": "view",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "fileinspect",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "size": 42,
+      "kind": "external",
+      "mediaType": "text/plain",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "fileinspect",
+    "caller": "agent",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "fileinspect",
+    "caller": "widget",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "fileinspect",
+    "caller": "automation",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "fileinspect",
+    "caller": "script",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "fileinspect",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "account": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "fileinspect",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "size": 42,
+      "kind": "external",
+      "mediaType": "text/plain",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "credential": "unexpected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "fileinspect",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "fileinspect",
+    "caller": "view",
+    "input": {
+      "resource": "attachments"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attach",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "status": "verified",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "attachment": "opaque"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attach",
+    "caller": "agent",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attach",
+    "caller": "widget",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attach",
+    "caller": "automation",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attach",
+    "caller": "script",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attach",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "account": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attach",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "status": "verified",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "attachment": "opaque",
+      "credential": "unexpected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attach",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attach",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attach",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attach",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "output": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "status": "verified"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "draft",
+    "caller": "agent",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "draft",
+    "caller": "widget",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "draft",
+    "caller": "automation",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "draft",
+    "caller": "script",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "account": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "output": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "status": "verified",
+      "credential": "unexpected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "reopen",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2"
+    },
+    "output": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "status": "ok"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "reopen",
+    "caller": "agent",
+    "input": {
+      "id": "remote",
+      "version": "v2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "reopen",
+    "caller": "widget",
+    "input": {
+      "id": "remote",
+      "version": "v2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "reopen",
+    "caller": "automation",
+    "input": {
+      "id": "remote",
+      "version": "v2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "reopen",
+    "caller": "script",
+    "input": {
+      "id": "remote",
+      "version": "v2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "reopen",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "account": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "reopen",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2"
+    },
+    "output": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "status": "ok",
+      "credential": "unexpected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "reopen",
+    "caller": "view",
+    "input": {
+      "version": "v2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "reopen",
+    "caller": "view",
+    "input": {
+      "id": "remote"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attach",
+    "caller": "view",
+    "input": {
+      "resource": "another",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attach",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "fileinspect",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "transfer": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "filelist",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "path": "/private"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "compose",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "send",
+      "from": "writer@example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "identity": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "compose",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "reply",
+      "from": "writer@example.invalid",
+      "uid": 4
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "compose",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "reply",
+      "from": "writer@example.invalid",
+      "uidValidity": 2
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "compose",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "reply",
+      "from": "writer@example.invalid",
+      "folder": "INBOX"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "reopen",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "connection": "smtp"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "localopen",
+    "caller": "view",
+    "input": {
+      "local": "local",
+      "revision": "r2",
+      "binding": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "endpoint": "imap.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "raw": "MIME"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "send": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attach",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "account": "smtp"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "compose",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "reply",
+      "from": "writer@example.invalid"
+    },
+    "output": {
+      "status": "ok",
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "original",
+      "sourceTitle": "Plan",
+      "attachments": ""
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "compose",
+    "caller": "agent",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "reply",
+      "from": "writer@example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "compose",
+    "caller": "widget",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "reply",
+      "from": "writer@example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "compose",
+    "caller": "automation",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "reply",
+      "from": "writer@example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "compose",
+    "caller": "script",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "reply",
+      "from": "writer@example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "compose",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "reply",
+      "from": "writer@example.invalid",
+      "account": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "compose",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "reply",
+      "from": "writer@example.invalid"
+    },
+    "output": {
+      "status": "ok",
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "original",
+      "sourceTitle": "Plan",
+      "attachments": "",
+      "credential": "unexpected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "compose",
+    "caller": "view",
+    "input": {
+      "version": "v2",
+      "mode": "reply",
+      "from": "writer@example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "compose",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "mode": "reply",
+      "from": "writer@example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "compose",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "from": "writer@example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "compose",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "reply"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localdrafts",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "local": "local",
+          "revision": "r2",
+          "subject": "Plan",
+          "modified": "2026-12-01T00:00:00Z"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "localdrafts",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localdrafts",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localdrafts",
+    "caller": "automation",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localdrafts",
+    "caller": "script",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localdrafts",
+    "caller": "view",
+    "input": {
+      "account": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localdrafts",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "local": "local",
+          "revision": "r2",
+          "subject": "Plan",
+          "modified": "2026-12-01T00:00:00Z"
+        }
+      ],
+      "credential": "unexpected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localopen",
+    "caller": "view",
+    "input": {
+      "local": "local",
+      "revision": "r2"
+    },
+    "output": {
+      "status": "ok",
+      "local": "local",
+      "revision": "r2",
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "localopen",
+    "caller": "agent",
+    "input": {
+      "local": "local",
+      "revision": "r2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localopen",
+    "caller": "widget",
+    "input": {
+      "local": "local",
+      "revision": "r2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localopen",
+    "caller": "automation",
+    "input": {
+      "local": "local",
+      "revision": "r2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localopen",
+    "caller": "script",
+    "input": {
+      "local": "local",
+      "revision": "r2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localopen",
+    "caller": "view",
+    "input": {
+      "local": "local",
+      "revision": "r2",
+      "account": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localopen",
+    "caller": "view",
+    "input": {
+      "local": "local",
+      "revision": "r2"
+    },
+    "output": {
+      "status": "ok",
+      "local": "local",
+      "revision": "r2",
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "credential": "unexpected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localopen",
+    "caller": "view",
+    "input": {
+      "revision": "r2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localopen",
+    "caller": "view",
+    "input": {
+      "local": "local"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "output": {
+      "status": "verified",
+      "local": "local",
+      "revision": "r2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "localdraft",
+    "caller": "agent",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localdraft",
+    "caller": "widget",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localdraft",
+    "caller": "automation",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localdraft",
+    "caller": "script",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": "",
+      "account": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "output": {
+      "status": "verified",
+      "local": "local",
+      "revision": "r2",
+      "credential": "unexpected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "local": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "revision": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "local": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "filelist",
+    "caller": "view",
+    "input": {
+      "resource": "attachments"
+    },
+    "output": {
+      "items": [
+        {
+          "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "name": "Plan.txt",
+          "size": 42,
+          "kind": "external",
+          "mediaType": "text/plain"
+        }
+      ],
+      "offset": 1,
+      "more": false
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "filelist",
+    "caller": "agent",
+    "input": {
+      "resource": "attachments"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "filelist",
+    "caller": "widget",
+    "input": {
+      "resource": "attachments"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "filelist",
+    "caller": "automation",
+    "input": {
+      "resource": "attachments"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "filelist",
+    "caller": "script",
+    "input": {
+      "resource": "attachments"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "filelist",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "account": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "filelist",
+    "caller": "view",
+    "input": {
+      "resource": "attachments"
+    },
+    "output": {
+      "items": [
+        {
+          "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "name": "Plan.txt",
+          "size": 42,
+          "kind": "external",
+          "mediaType": "text/plain"
+        }
+      ],
+      "offset": 1,
+      "more": false,
+      "credential": "unexpected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "filelist",
+    "caller": "view",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "fileinspect",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "size": 42,
+      "kind": "external",
+      "mediaType": "text/plain",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "fileinspect",
+    "caller": "agent",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "fileinspect",
+    "caller": "widget",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "fileinspect",
+    "caller": "automation",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "fileinspect",
+    "caller": "script",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "fileinspect",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "account": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "fileinspect",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "size": 42,
+      "kind": "external",
+      "mediaType": "text/plain",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "credential": "unexpected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "fileinspect",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "fileinspect",
+    "caller": "view",
+    "input": {
+      "resource": "attachments"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attach",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "status": "verified",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "attachment": "opaque"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "attach",
+    "caller": "agent",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attach",
+    "caller": "widget",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attach",
+    "caller": "automation",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attach",
+    "caller": "script",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attach",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "account": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attach",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "status": "verified",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "attachment": "opaque",
+      "credential": "unexpected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attach",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attach",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attach",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attach",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "output": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "status": "verified"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "draft",
+    "caller": "agent",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "draft",
+    "caller": "widget",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "draft",
+    "caller": "automation",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "draft",
+    "caller": "script",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "account": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "output": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "status": "verified",
+      "credential": "unexpected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "reopen",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2"
+    },
+    "output": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "status": "ok"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "reopen",
+    "caller": "agent",
+    "input": {
+      "id": "remote",
+      "version": "v2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "reopen",
+    "caller": "widget",
+    "input": {
+      "id": "remote",
+      "version": "v2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "reopen",
+    "caller": "automation",
+    "input": {
+      "id": "remote",
+      "version": "v2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "reopen",
+    "caller": "script",
+    "input": {
+      "id": "remote",
+      "version": "v2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "reopen",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "account": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "reopen",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2"
+    },
+    "output": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "status": "ok",
+      "credential": "unexpected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "reopen",
+    "caller": "view",
+    "input": {
+      "version": "v2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "reopen",
+    "caller": "view",
+    "input": {
+      "id": "remote"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attach",
+    "caller": "view",
+    "input": {
+      "resource": "another",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attach",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "fileinspect",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "transfer": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "filelist",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "path": "/private"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "compose",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "send",
+      "from": "writer@example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "identity": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "compose",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "reply",
+      "from": "writer@example.invalid",
+      "uid": 4
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "compose",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "reply",
+      "from": "writer@example.invalid",
+      "uidValidity": 2
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "compose",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "reply",
+      "from": "writer@example.invalid",
+      "folder": "INBOX"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "reopen",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "connection": "smtp"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "localopen",
+    "caller": "view",
+    "input": {
+      "local": "local",
+      "revision": "r2",
+      "binding": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "endpoint": "imap.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "raw": "MIME"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "send": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attach",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "account": "smtp"
+    },
+    "expect": "deny"
+  }
+]

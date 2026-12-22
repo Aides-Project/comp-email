@@ -31,7 +31,7 @@ for command in inspect validate locales test
 do
   node "$AIDES_COMPONENT_CLI" "$command" component || exit 1
 done
-node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
+for suite in test/fixtures/contracts*.json; do node "$AIDES_COMPONENT_CLI" test component "$suite" || exit 1; done
 node "$AIDES_COMPONENT_CLI" package component dist
 node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 ~~~

@@ -1,5 +1,6 @@
-// Only register providers that implement the whole human-client workflow.
-export const writers = new Set(['fastmail','outlook','gmail'])
+// IMAP drafts never authorize an SMTP submission, even for an iCloud mailbox.
+export const imapWriters = new Set(['icloud','imap'])
+export const writers = new Set(['fastmail','outlook','gmail',...imapWriters])
 const text = (maxLength=8192,minLength=0)=>({type:'string',minLength,maxLength})
 const values = (...options)=>({type:'string',enum:options})
 const object = (properties,required=Object.keys(properties))=>({type:'object',properties,required,additionalProperties:false})
@@ -19,7 +20,8 @@ const receipt = {operation:token,filed:flag}
 const outcomes = ['verified','accepted','rejected']
 
 export function composition(provider) {
-  const staged=provider==='outlook'||provider==='gmail'
+  const imap=imapWriters.has(provider)
+  const staged=imap||provider==='outlook'||provider==='gmail'
   const submission=staged?'mail.send and mail.draft':'mail.send'
   const operations=[]
   function add(id,name,alias,description,input,output,action='read',capability='service') {
@@ -32,7 +34,7 @@ export function composition(provider) {
       availability:['view'],execution:{adapter:'host',version:1,capability,action,...(service?{profile:{id:provider}}:{})}
     })
   }
-  add('identities','List sending identities','查看发件身份','mail.send · Check available sender addresses. Never apply suggested Bcc automatically.',
+  if (!imap) add('identities','List sending identities','查看发件身份','mail.send · Check available sender addresses. Never apply suggested Bcc automatically.',
     object({}),ok({items:array(object(identity),500)}))
   add('compose','Prepare reply or forward','准备回复或转发','mail.body · Prepare a plain text copy from one selected version, excluding Bcc and attachments.',
     object({...remote,mode:values('reply','replyAll','forward'),from:text(8192,1)}),ok(fields))
@@ -47,16 +49,18 @@ export function composition(provider) {
   add('fileinspect','Verify original','核验原件','Read metadata and checksum only for this selection. No file transfer.',
     object({resource,handle:hash}),object({...file,digest:hash}),'read','file')
   add('attach',staged?'Prepare one attachment':'Upload one attachment',staged?'准备一个附件':'上传一个附件',
-    staged?'mail.attachment · Verify a file on this host. Upload copies only with an approved remote draft, up to 2 MiB total.'
+    imap?'mail.attachment · Check a host file. Only an approved IMAP draft uploads files, up to 8 MiB total.'
+    : staged?'mail.attachment · Verify a file on this host. Upload copies only with an approved remote draft, up to 2 MiB total.'
       :'mail.attachment · Check the exact file and destination before uploading a copy to the selected account.',
     object({resource,handle:hash,name:file.name,digest:hash}),verified({attachment:token,name:file.name,digest:hash}),'create')
   add('draft','Save as new remote draft','另存为远端草稿','mail.draft · Save a copy at the provider. Separate from sending. Requires original and attachment grants when used.',
     object(fields),verified({...remote,...fields}),'create')
-  add('reopen','Edit remote draft','编辑远端草稿','mail.draft · Read one remote draft revision. Save again before sending.',
+  add('reopen','Edit remote draft','编辑远端草稿',imap?'mail.draft · Read an unchanged IMAP draft saved through this binding.'
+      :'mail.draft · Read one remote draft revision. Save again before sending.',
     object(remote),ok({...remote,...fields}))
-  add('send','Review and submit message','复核并提交发送',submission+' · Review the exact draft, identity, recipients, Reply-To, Bcc, attachments and original. Never resubmit an uncertain delivery.',
+  if (!imap) add('send','Review and submit message','复核并提交发送',submission+' · Review the exact draft, identity, recipients, Reply-To, Bcc, attachments and original. Never resubmit an uncertain delivery.',
     object({...remote,identity:token,...fields}),object({status:values(...outcomes),...receipt}),'send')
-  add('reconcile','Check submission record','核对发送记录',submission+' · Check this submission or the latest one for this account. Never send mail.',
+  if (!imap) add('reconcile','Check submission record','核对发送记录',submission+' · Check this submission or the latest one for this account. Never send mail.',
     object({operation:text(4096)},[]),object({status:values(...outcomes,'unknown','empty'),...receipt},['status']))
   return {resources:[{id:'attachments',type:'directory'}],operations}
 }
@@ -106,7 +110,17 @@ export function compositionExamples(connector,operations) {
     ['attach',{resource:'another'}],['attach',{digest:''}],['fileinspect',{transfer:true}],['filelist',{path:'/private'}],
     ['compose',{mode:'send'}],['draft',{identity:'other'}],['draft',{subject:'a'.repeat(999)}],
     ['send',{version:''}],['send',{identity:''}],['send',{auto:true}],['reconcile',{retry:true}]
-  ]) cases.push({connector,operation,caller:'view',input:{...examples[operation][0],...delta},expect:'deny'})
+  ]) if(operations.some(op=>op.id===operation)) {
+    cases.push({connector,operation,caller:'view',input:{...examples[operation][0],...delta},expect:'deny'})
+  }
+  if(imapWriters.has(connector)) {
+    for(const [operation,overrides] of [
+      ['compose',{uid:4}],['compose',{uidValidity:2}],['compose',{folder:'INBOX'}],
+      ['reopen',{connection:'smtp'}],['localopen',{binding:'other'}],['draft',{endpoint:'imap.invalid'}],
+      ['draft',{raw:'MIME'}],['draft',{send:true}],['attach',{account:'smtp'}]
+    ]) cases.push({connector,operation,caller:'view',input:{...examples[operation][0],...overrides},expect:'deny'})
+    return cases
+  }
   if(connector==='gmail') {
     for(const [operation,overrides] of [
       ['identities',{userId:'other'}],['compose',{threadId:'unverified'}],['draft',{raw:'AAAA'}],

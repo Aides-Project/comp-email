@@ -10,6 +10,265 @@
       "title": "@l10n:binding"
     },
     {
+      "type": "row",
+      "children": [
+        {
+          "type": "toggle",
+          "id": "writing",
+          "title": "@l10n:writer.field.writing"
+        },
+        {
+          "type": "toggle",
+          "id": "saved",
+          "title": "@l10n:writer.field.saved"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "visibleWhen": "saved",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:writer.imap.locations"
+        },
+        {
+          "type": "list",
+          "source": "localdrafts",
+          "title": "@l10n:writer.action.localdrafts",
+          "fields": [
+            "subject",
+            "modified"
+          ],
+          "columns": {
+            "subject": {
+              "label": "@l10n:writer.field.subject"
+            },
+            "modified": {
+              "label": "@l10n:writer.field.modified",
+              "format": "dateTime",
+              "timeZone": "local"
+            }
+          },
+          "children": [
+            {
+              "type": "button",
+              "action": "localopen",
+              "title": "@l10n:writer.action.localopen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "form",
+      "id": "letter",
+      "visibleWhen": "writing",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:writer.original",
+          "arguments": {
+            "title": "$state.sourceTitle"
+          }
+        },
+        {
+          "type": "input",
+          "id": "from",
+          "title": "@l10n:writer.field.from"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:writer.imap.addresses"
+        },
+        {
+          "type": "input",
+          "id": "to",
+          "title": "@l10n:writer.field.to"
+        },
+        {
+          "type": "input",
+          "id": "cc",
+          "title": "@l10n:writer.field.cc"
+        },
+        {
+          "type": "input",
+          "id": "bcc",
+          "title": "@l10n:writer.field.bcc"
+        },
+        {
+          "type": "input",
+          "id": "replyTo",
+          "title": "@l10n:writer.field.replyTo"
+        },
+        {
+          "type": "input",
+          "id": "subject",
+          "title": "@l10n:writer.field.subject"
+        },
+        {
+          "type": "multiline",
+          "id": "body",
+          "title": "@l10n:writer.field.body"
+        },
+        {
+          "type": "toggle",
+          "id": "files",
+          "title": "@l10n:writer.field.files"
+        },
+        {
+          "type": "group",
+          "visibleWhen": "files",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:writer.imap.grant"
+            },
+            {
+              "type": "list",
+              "source": "filelist",
+              "title": "@l10n:writer.action.filelist",
+              "fields": [
+                "name",
+                "size"
+              ],
+              "columns": {
+                "name": {
+                  "label": "@l10n:writer.field.name"
+                },
+                "size": {
+                  "label": "@l10n:writer.field.size"
+                }
+              },
+              "children": [
+                {
+                  "type": "button",
+                  "action": "fileinspect",
+                  "title": "@l10n:writer.action.fileinspect"
+                },
+                {
+                  "type": "result",
+                  "action": "fileinspect",
+                  "title": "@l10n:writer.action.fileinspect",
+                  "fields": [
+                    "name",
+                    "size",
+                    "digest"
+                  ],
+                  "columns": {
+                    "name": {
+                      "label": "@l10n:writer.field.name"
+                    },
+                    "size": {
+                      "label": "@l10n:writer.field.size"
+                    },
+                    "digest": {
+                      "label": "@l10n:writer.field.digest"
+                    }
+                  }
+                },
+                {
+                  "type": "button",
+                  "action": "attach",
+                  "title": "@l10n:writer.imap.attach"
+                }
+              ]
+            },
+            {
+              "type": "result",
+              "action": "attach",
+              "title": "@l10n:writer.imap.attach",
+              "fields": [
+                "status",
+                "name",
+                "digest"
+              ],
+              "columns": {
+                "status": {
+                  "label": "@l10n:writer.field.status"
+                },
+                "name": {
+                  "label": "@l10n:writer.field.name"
+                },
+                "digest": {
+                  "label": "@l10n:writer.field.digest"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "text": "@l10n:writer.selected",
+              "arguments": {
+                "names": "$state.attachmentNames"
+              }
+            },
+            {
+              "type": "text",
+              "text": "@l10n:writer.remove"
+            },
+            {
+              "type": "multiline",
+              "id": "attachments",
+              "title": "@l10n:writer.field.attachments"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "@l10n:writer.save"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "button",
+              "action": "localdraft",
+              "title": "@l10n:writer.action.localdraft"
+            },
+            {
+              "type": "button",
+              "action": "draft",
+              "title": "@l10n:writer.action.draft"
+            }
+          ]
+        },
+        {
+          "type": "result",
+          "action": "localdraft",
+          "title": "@l10n:writer.action.localdraft",
+          "fields": [
+            "status"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:writer.field.status"
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "draft",
+          "title": "@l10n:writer.action.draft",
+          "fields": [
+            "status",
+            "subject",
+            "from"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:writer.field.status"
+            },
+            "subject": {
+              "label": "@l10n:writer.field.subject"
+            },
+            "from": {
+              "label": "@l10n:writer.field.from"
+            }
+          }
+        }
+      ]
+    },
+    {
       "type": "search",
       "id": "keyword",
       "title": "@l10n:field.keyword"
@@ -198,6 +457,35 @@
               "title": "@l10n:operation.thread"
             }
           ]
+        },
+        {
+          "type": "text",
+          "text": "@l10n:writer.response"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "button",
+              "action": "reply",
+              "title": "@l10n:writer.action.reply"
+            },
+            {
+              "type": "button",
+              "action": "replyall",
+              "title": "@l10n:writer.action.replyall"
+            },
+            {
+              "type": "button",
+              "action": "forward",
+              "title": "@l10n:writer.action.forward"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "action": "reopen",
+          "title": "@l10n:writer.action.reopen"
         },
         {
           "type": "result",
@@ -658,6 +946,113 @@
         "id": "$row.id",
         "version": "$row.version"
       }
+    },
+    {
+      "id": "reply",
+      "operation": "compose",
+      "input": {
+        "id": "$row.id",
+        "version": "$row.version",
+        "mode": "reply",
+        "from": "$state.from"
+      },
+      "name": "@l10n:writer.action.reply"
+    },
+    {
+      "id": "replyall",
+      "operation": "compose",
+      "input": {
+        "id": "$row.id",
+        "version": "$row.version",
+        "mode": "replyAll",
+        "from": "$state.from"
+      },
+      "name": "@l10n:writer.action.replyall"
+    },
+    {
+      "id": "forward",
+      "operation": "compose",
+      "input": {
+        "id": "$row.id",
+        "version": "$row.version",
+        "mode": "forward",
+        "from": "$state.from"
+      },
+      "name": "@l10n:writer.action.forward"
+    },
+    {
+      "id": "reopen",
+      "operation": "reopen",
+      "input": {
+        "id": "$row.id",
+        "version": "$row.version"
+      },
+      "name": "@l10n:writer.action.reopen"
+    },
+    {
+      "id": "localopen",
+      "operation": "localopen",
+      "input": {
+        "local": "$row.local",
+        "revision": "$row.revision"
+      },
+      "name": "@l10n:writer.action.localopen"
+    },
+    {
+      "id": "localdraft",
+      "operation": "localdraft",
+      "input": {
+        "from": "$state.from",
+        "to": "$state.to",
+        "cc": "$state.cc",
+        "bcc": "$state.bcc",
+        "replyTo": "$state.replyTo",
+        "subject": "$state.subject",
+        "body": "$state.body",
+        "source": "$state.source",
+        "sourceTitle": "$state.sourceTitle",
+        "attachments": "$state.attachments",
+        "local": "$state.local",
+        "revision": "$state.revision"
+      },
+      "name": "@l10n:writer.action.localdraft"
+    },
+    {
+      "id": "fileinspect",
+      "operation": "fileinspect",
+      "input": {
+        "resource": "attachments",
+        "handle": "$row.handle"
+      },
+      "name": "@l10n:writer.action.fileinspect"
+    },
+    {
+      "id": "attach",
+      "operation": "attach",
+      "input": {
+        "resource": "attachments",
+        "handle": "$result.handle",
+        "name": "$result.name",
+        "digest": "$result.digest"
+      },
+      "name": "@l10n:writer.imap.attach"
+    },
+    {
+      "id": "draft",
+      "operation": "draft",
+      "input": {
+        "from": "$state.from",
+        "to": "$state.to",
+        "cc": "$state.cc",
+        "bcc": "$state.bcc",
+        "replyTo": "$state.replyTo",
+        "subject": "$state.subject",
+        "body": "$state.body",
+        "source": "$state.source",
+        "sourceTitle": "$state.sourceTitle",
+        "attachments": "$state.attachments"
+      },
+      "name": "@l10n:writer.action.draft"
     }
   ],
   "state": {
@@ -670,7 +1065,23 @@
     "cursor": "",
     "filters": false,
     "organize": false,
-    "destination": ""
+    "destination": "",
+    "from": "",
+    "to": "",
+    "cc": "",
+    "bcc": "",
+    "replyTo": "",
+    "subject": "",
+    "body": "",
+    "source": "",
+    "sourceTitle": "",
+    "attachments": "",
+    "local": "",
+    "revision": "",
+    "attachmentNames": "",
+    "writing": false,
+    "files": false,
+    "saved": false
   },
   "dataSources": [
     {
@@ -692,6 +1103,63 @@
         "unread": "$state.unread",
         "cursor": "$state.cursor"
       }
+    },
+    {
+      "id": "localdrafts",
+      "operation": "localdrafts",
+      "input": {},
+      "name": "@l10n:writer.action.localdrafts"
+    },
+    {
+      "id": "filelist",
+      "operation": "filelist",
+      "input": {
+        "resource": "attachments"
+      },
+      "name": "@l10n:writer.action.filelist"
     }
-  ]
+  ],
+  "navigation": {
+    "editor": {
+      "form": "letter",
+      "fields": [
+        "from",
+        "to",
+        "cc",
+        "bcc",
+        "replyTo",
+        "subject",
+        "body",
+        "source",
+        "sourceTitle",
+        "attachments"
+      ],
+      "fill": [
+        "reply",
+        "replyall",
+        "forward",
+        "reopen",
+        "localopen"
+      ],
+      "version": {
+        "action": "localdraft",
+        "open": "localopen",
+        "fields": [
+          "local",
+          "revision"
+        ]
+      },
+      "append": {
+        "action": "attach",
+        "field": "attachment",
+        "target": "attachments",
+        "label": "name",
+        "labels": "attachmentNames"
+      },
+      "reset": [
+        "attachmentNames"
+      ],
+      "show": "writing"
+    }
+  }
 }
