@@ -1,0 +1,5437 @@
+[
+  {
+    "connector": "fastmail",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "attachment": "temporary",
+          "name": "Plan.pdf",
+          "size": 42,
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachments",
+    "caller": "agent",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachments",
+    "caller": "script",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachments",
+    "caller": "widget",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachments",
+    "caller": "automation",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "account": "another"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "endpoint": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "path": "/tmp"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "transfer": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "name": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "attachment": "temporary",
+          "name": "Plan.pdf",
+          "size": 42,
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "empty",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "attachment": "temporary",
+          "name": "Plan.pdf",
+          "size": -1,
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "attachment": "",
+          "name": "Plan.pdf",
+          "size": 42,
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "attachment": "temporary",
+          "name": "Plan.pdf",
+          "size": 42,
+          "digest": "short"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "attachment": "temporary",
+          "name": "Plan.pdf",
+          "size": 42,
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "url": "https://example.invalid"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "output": {
+      "name": "Plan.pdf",
+      "size": 42,
+      "kind": "staged",
+      "mediaType": "application/pdf",
+      "preview": {}
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentpreview",
+    "caller": "agent",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentpreview",
+    "caller": "script",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentpreview",
+    "caller": "widget",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentpreview",
+    "caller": "automation",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "account": "another"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "endpoint": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "path": "/tmp"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "transfer": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "name": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "output": {
+      "name": "Plan.pdf",
+      "size": 42,
+      "kind": "staged",
+      "mediaType": "application/pdf",
+      "preview": {},
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "page": 2
+    },
+    "output": {
+      "name": "Plan.pdf",
+      "size": 42,
+      "kind": "staged",
+      "mediaType": "application/pdf",
+      "preview": {}
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "page": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "page": -1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "page": "1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "page": 1.5
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "output": {
+      "name": "Plan.pdf",
+      "size": 42,
+      "kind": "staged",
+      "mediaType": "application/pdf",
+      "preview": "bytes"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "output": {
+      "name": "Plan.pdf",
+      "size": 42,
+      "kind": "external",
+      "mediaType": "application/pdf",
+      "preview": {}
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "ok",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentsave",
+    "caller": "agent",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentsave",
+    "caller": "script",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentsave",
+    "caller": "widget",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentsave",
+    "caller": "automation",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "account": "another"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "endpoint": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "path": "/tmp"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "transfer": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "ok",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "another",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "short"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "overwrite": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "retry": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "page": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "pending"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "unknown"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": []
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "ok",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "ok",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 1,
+          "name": "Plan.pdf",
+          "status": "ok",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "ok",
+          "digest": "short"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "attachment": "temporary",
+          "name": "Plan.pdf",
+          "size": 42,
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachments",
+    "caller": "agent",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachments",
+    "caller": "script",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachments",
+    "caller": "widget",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachments",
+    "caller": "automation",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "account": "another"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "endpoint": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "path": "/tmp"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "transfer": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "name": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "attachment": "temporary",
+          "name": "Plan.pdf",
+          "size": 42,
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "empty",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "attachment": "temporary",
+          "name": "Plan.pdf",
+          "size": -1,
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "attachment": "",
+          "name": "Plan.pdf",
+          "size": 42,
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "attachment": "temporary",
+          "name": "Plan.pdf",
+          "size": 42,
+          "digest": "short"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "attachment": "temporary",
+          "name": "Plan.pdf",
+          "size": 42,
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "url": "https://example.invalid"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "output": {
+      "name": "Plan.pdf",
+      "size": 42,
+      "kind": "staged",
+      "mediaType": "application/pdf",
+      "preview": {}
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentpreview",
+    "caller": "agent",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentpreview",
+    "caller": "script",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentpreview",
+    "caller": "widget",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentpreview",
+    "caller": "automation",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "account": "another"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "endpoint": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "path": "/tmp"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "transfer": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "name": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "output": {
+      "name": "Plan.pdf",
+      "size": 42,
+      "kind": "staged",
+      "mediaType": "application/pdf",
+      "preview": {},
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "page": 2
+    },
+    "output": {
+      "name": "Plan.pdf",
+      "size": 42,
+      "kind": "staged",
+      "mediaType": "application/pdf",
+      "preview": {}
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "page": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "page": -1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "page": "1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "page": 1.5
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "output": {
+      "name": "Plan.pdf",
+      "size": 42,
+      "kind": "staged",
+      "mediaType": "application/pdf",
+      "preview": "bytes"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "output": {
+      "name": "Plan.pdf",
+      "size": 42,
+      "kind": "external",
+      "mediaType": "application/pdf",
+      "preview": {}
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "ok",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentsave",
+    "caller": "agent",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentsave",
+    "caller": "script",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentsave",
+    "caller": "widget",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentsave",
+    "caller": "automation",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "account": "another"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "endpoint": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "path": "/tmp"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "transfer": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "ok",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "another",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "short"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "overwrite": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "retry": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "page": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "pending"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "unknown"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": []
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "ok",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "ok",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 1,
+          "name": "Plan.pdf",
+          "status": "ok",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "ok",
+          "digest": "short"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "attachment": "temporary",
+          "name": "Plan.pdf",
+          "size": 42,
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachments",
+    "caller": "agent",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachments",
+    "caller": "script",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachments",
+    "caller": "widget",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachments",
+    "caller": "automation",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "account": "another"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "endpoint": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "path": "/tmp"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "transfer": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "name": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "attachment": "temporary",
+          "name": "Plan.pdf",
+          "size": 42,
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "empty",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "attachment": "temporary",
+          "name": "Plan.pdf",
+          "size": -1,
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "attachment": "",
+          "name": "Plan.pdf",
+          "size": 42,
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "attachment": "temporary",
+          "name": "Plan.pdf",
+          "size": 42,
+          "digest": "short"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "attachment": "temporary",
+          "name": "Plan.pdf",
+          "size": 42,
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "url": "https://example.invalid"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "output": {
+      "name": "Plan.pdf",
+      "size": 42,
+      "kind": "staged",
+      "mediaType": "application/pdf",
+      "preview": {}
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentpreview",
+    "caller": "agent",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentpreview",
+    "caller": "script",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentpreview",
+    "caller": "widget",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentpreview",
+    "caller": "automation",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "account": "another"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "endpoint": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "path": "/tmp"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "transfer": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "name": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "output": {
+      "name": "Plan.pdf",
+      "size": 42,
+      "kind": "staged",
+      "mediaType": "application/pdf",
+      "preview": {},
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "page": 2
+    },
+    "output": {
+      "name": "Plan.pdf",
+      "size": 42,
+      "kind": "staged",
+      "mediaType": "application/pdf",
+      "preview": {}
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "page": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "page": -1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "page": "1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "page": 1.5
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "output": {
+      "name": "Plan.pdf",
+      "size": 42,
+      "kind": "staged",
+      "mediaType": "application/pdf",
+      "preview": "bytes"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "output": {
+      "name": "Plan.pdf",
+      "size": 42,
+      "kind": "external",
+      "mediaType": "application/pdf",
+      "preview": {}
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "ok",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentsave",
+    "caller": "agent",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentsave",
+    "caller": "script",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentsave",
+    "caller": "widget",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentsave",
+    "caller": "automation",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "account": "another"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "endpoint": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "path": "/tmp"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "transfer": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "ok",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "another",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "short"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "overwrite": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "retry": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "page": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "pending"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "unknown"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": []
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "ok",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "ok",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 1,
+          "name": "Plan.pdf",
+          "status": "ok",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "ok",
+          "digest": "short"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "attachment": "temporary",
+          "name": "Plan.pdf",
+          "size": 42,
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachments",
+    "caller": "agent",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachments",
+    "caller": "script",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachments",
+    "caller": "widget",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachments",
+    "caller": "automation",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "account": "another"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "endpoint": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "path": "/tmp"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "transfer": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "name": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "attachment": "temporary",
+          "name": "Plan.pdf",
+          "size": 42,
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "empty",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "attachment": "temporary",
+          "name": "Plan.pdf",
+          "size": -1,
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "attachment": "",
+          "name": "Plan.pdf",
+          "size": 42,
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "attachment": "temporary",
+          "name": "Plan.pdf",
+          "size": 42,
+          "digest": "short"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "attachment": "temporary",
+          "name": "Plan.pdf",
+          "size": 42,
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "url": "https://example.invalid"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "output": {
+      "name": "Plan.pdf",
+      "size": 42,
+      "kind": "staged",
+      "mediaType": "application/pdf",
+      "preview": {}
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentpreview",
+    "caller": "agent",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentpreview",
+    "caller": "script",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentpreview",
+    "caller": "widget",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentpreview",
+    "caller": "automation",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "account": "another"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "endpoint": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "path": "/tmp"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "transfer": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "name": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "output": {
+      "name": "Plan.pdf",
+      "size": 42,
+      "kind": "staged",
+      "mediaType": "application/pdf",
+      "preview": {},
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "page": 2
+    },
+    "output": {
+      "name": "Plan.pdf",
+      "size": 42,
+      "kind": "staged",
+      "mediaType": "application/pdf",
+      "preview": {}
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "page": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "page": -1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "page": "1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "page": 1.5
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "output": {
+      "name": "Plan.pdf",
+      "size": 42,
+      "kind": "staged",
+      "mediaType": "application/pdf",
+      "preview": "bytes"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "output": {
+      "name": "Plan.pdf",
+      "size": 42,
+      "kind": "external",
+      "mediaType": "application/pdf",
+      "preview": {}
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "ok",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentsave",
+    "caller": "agent",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentsave",
+    "caller": "script",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentsave",
+    "caller": "widget",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentsave",
+    "caller": "automation",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "account": "another"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "endpoint": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "path": "/tmp"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "transfer": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "ok",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "another",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "short"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "overwrite": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "retry": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "page": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "pending"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "unknown"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": []
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "ok",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "ok",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 1,
+          "name": "Plan.pdf",
+          "status": "ok",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "ok",
+          "digest": "short"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "attachment": "temporary",
+          "name": "Plan.pdf",
+          "size": 42,
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachments",
+    "caller": "agent",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachments",
+    "caller": "script",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachments",
+    "caller": "widget",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachments",
+    "caller": "automation",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "account": "another"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "endpoint": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "path": "/tmp"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "transfer": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "name": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "attachment": "temporary",
+          "name": "Plan.pdf",
+          "size": 42,
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "empty",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "attachment": "temporary",
+          "name": "Plan.pdf",
+          "size": -1,
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "attachment": "",
+          "name": "Plan.pdf",
+          "size": 42,
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "attachment": "temporary",
+          "name": "Plan.pdf",
+          "size": 42,
+          "digest": "short"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachments",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "attachment": "temporary",
+          "name": "Plan.pdf",
+          "size": 42,
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "url": "https://example.invalid"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "output": {
+      "name": "Plan.pdf",
+      "size": 42,
+      "kind": "staged",
+      "mediaType": "application/pdf",
+      "preview": {}
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentpreview",
+    "caller": "agent",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentpreview",
+    "caller": "script",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentpreview",
+    "caller": "widget",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentpreview",
+    "caller": "automation",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "",
+      "attachment": "temporary"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "account": "another"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "endpoint": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "path": "/tmp"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "transfer": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "name": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "output": {
+      "name": "Plan.pdf",
+      "size": 42,
+      "kind": "staged",
+      "mediaType": "application/pdf",
+      "preview": {},
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "page": 2
+    },
+    "output": {
+      "name": "Plan.pdf",
+      "size": 42,
+      "kind": "staged",
+      "mediaType": "application/pdf",
+      "preview": {}
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "page": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "page": -1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "page": "1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "page": 1.5
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "output": {
+      "name": "Plan.pdf",
+      "size": 42,
+      "kind": "staged",
+      "mediaType": "application/pdf",
+      "preview": "bytes"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentpreview",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary"
+    },
+    "output": {
+      "name": "Plan.pdf",
+      "size": 42,
+      "kind": "external",
+      "mediaType": "application/pdf",
+      "preview": {}
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "ok",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentsave",
+    "caller": "agent",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentsave",
+    "caller": "script",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentsave",
+    "caller": "widget",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentsave",
+    "caller": "automation",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "account": "another"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "endpoint": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "path": "/tmp"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "transfer": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "ok",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "another",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "short"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "overwrite": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "retry": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "page": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "pending"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "unknown"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": []
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "ok",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "ok",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 1,
+          "name": "Plan.pdf",
+          "status": "ok",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "attachmentsave",
+    "caller": "view",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "attachment": "temporary",
+      "resource": "attachments",
+      "directory": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "receipt": "synthetic",
+      "items": [
+        {
+          "index": 0,
+          "name": "Plan.pdf",
+          "status": "ok",
+          "digest": "short"
+        }
+      ]
+    },
+    "expect": "deny"
+  }
+]

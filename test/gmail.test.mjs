@@ -51,7 +51,7 @@ test('The editor stays on Gmail REST with host-only file review and no model, sy
   assert.deepEqual(page.dataSources.map(s=>s.operation),['folders','inbox','localdrafts','identities','filelist'])
   assert.deepEqual(operations.filter(o=>o.execution.capability==='service').map(o=>o.id).sort(),[
     'folders','inbox','history','thread','open','change','trash','folderrename','folderdelete',
-    'identities','compose','localdrafts','localopen','localdraft','attach','draft','reopen','send','reconcile'
+    'attachments','attachmentpreview','attachmentsave','identities','compose','localdrafts','localopen','localdraft','attach','draft','reopen','send','reconcile'
   ].sort())
   for(const operation of operations) {
     assert.deepEqual(operation.availability,['view'])

@@ -104,6 +104,11 @@ test('No direct send from inbox, message deletion, credentials, endpoint or scri
         assert.ok([...readers,'icloudsmtp','smtp'].includes(id))
         continue
       }
+      if(op.id==='attachmentsave') {
+        assert.deepEqual(op.effects,['create','outbound'])
+        assert.deepEqual(op.availability,['view'])
+        continue
+      }
       assert.ok(op.effects.every(k=>['read','update','outbound'].includes(k)||k==='delete'&&op.id==='folderdelete'&&['fastmail','gmail'].includes(id)))
       assert.ok(Object.keys(op.input.properties).every(k=>!['subject','url','token','account','secret','endpoint','method'].includes(k)))
       if(op.id==='status') continue
@@ -149,7 +154,7 @@ test('Widget and refresh are independent, scoped to counts, never message lists'
 
 const cli=process.env.AIDES_COMPONENT_CLI || '../tools/cli/index.mts'
 test('Host CLI verifies all declared operations and rejected callers',{skip:!process.env.AIDES_COMPONENT_CLI&&!existsSync(cli)},()=>{
-  const checks=['contracts','contracts-transport'].flatMap(name=>{
+  const checks=['contracts','contracts-transport','contracts-received'].flatMap(name=>{
     const file='test/fixtures/'+name+'.json'
     const suite=read(file)
     const actual=JSON.parse(execFileSync(process.execPath,

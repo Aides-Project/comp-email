@@ -12,7 +12,7 @@ test('Generated entries are current and no obsolete generated files remain', t=>
   const dir = mkdtempSync(join(tmpdir(),'email-'))
   t.after(()=>rmSync(dir,{force:true,recursive:true}))
   execFileSync(process.execPath,['scripts/generate.mjs',dir])
-  for (const path of ['component/component.json','test/fixtures/contracts.json','test/fixtures/contracts-transport.json',
+  for (const path of ['component/component.json','test/fixtures/contracts.json','test/fixtures/contracts-transport.json','test/fixtures/contracts-received.json',
     ...['connector','views','widgets','locales'].flatMap(group=>readdirSync('component/'+group).map(name=>'component/'+group+'/'+name))]) {
     assert.deepEqual(readFileSync(path),readFileSync(join(dir,path)),path)
   }

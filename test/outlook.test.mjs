@@ -18,7 +18,7 @@ test('Graph uses the selected mailbox and exposes only reviewed scopes and calle
     'mail.body':['open','extract','compose'],
     'mail.organize':['change'],
     'mail.trash':['trash'],
-    'mail.attachment':['attach'],
+    'mail.attachment':['attach','attachments','attachmentpreview','attachmentsave'],
     'mail.send':['identities','send','reconcile'],
     'mail.draft':['localdraft','localopen','localdrafts','draft','reopen','send','reconcile']
   }

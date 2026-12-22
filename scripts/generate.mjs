@@ -3,6 +3,7 @@ import { operationsFor, fixtures, folderManagers } from './mail.mjs'
 import { writers, imapWriters, smtpWriters, composition, compositionExamples } from './composition.mjs'
 import { addWriter } from './editor.mjs'
 import { gmailControls } from './gmail.mjs'
+import { receivedOperations, receivedExamples } from './received.mjs'
 import { controls } from './inbox.mjs'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -23,7 +24,7 @@ const providers = [
   ['icloudsmtp','smtp.mail.me.com','iCloud · SMTP','iCloud · 发信'],
   ['smtp','smtp.invalid','Other SMTP','其他 SMTP']
 ]
-const en = {}, zh = {}, contracts = [], transport = []
+const en = {}, zh = {}, contracts = [], transport = [], received = []
 function label(key, source, translation) {
   en[key] = source
   zh[key] = translation
@@ -87,6 +88,10 @@ for (const [id,domain,name,local] of providers) {
     const suite = imapWriters.has(id) || smtpWriters.has(id) ? transport : contracts
     suite.push(...compositionExamples(id,writing.operations))
   }
+  if (receive) {
+    operations.push(...receivedOperations(id))
+    received.push(...receivedExamples(id))
+  }
   operations.unshift({...status,connection:id})
   const page = {id,name,entry:'views/'+id+'.json',requires:['connector:'+id]}
   manifest.views.push(page)
@@ -127,3 +132,4 @@ write('component/locales/en.json',en)
 write('component/locales/zh-Hans.json',zh)
 write('test/fixtures/contracts.json',contracts)
 write('test/fixtures/contracts-transport.json',transport)
+write('test/fixtures/contracts-received.json',received)

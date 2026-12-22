@@ -20,7 +20,7 @@ test('Only registered human clients have composition, file access or outbound cr
     const candidate=read(entry)
     for(const operation of candidate.operations) {
       if(!(operation.id in routes)) {
-        assert.ok(!operation.effects.includes('create'))
+        assert.equal(operation.effects.includes('create'),operation.id==='attachmentsave')
         continue
       }
       assert.ok([...composing,'icloud','imap','icloudsmtp','smtp'].includes(id))
