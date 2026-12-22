@@ -8,3 +8,5 @@
 - Add a shared bilingual native writer for Fastmail with separate host and remote drafts, replies, forwarding, identity selection, independently approved attachment uploads, submission review and read-only reconciliation.
 - Enable the same editor for Outlook.com and Microsoft 365. Require explicit file review before uploading up to 2 MiB with a remote draft. Require both draft and send access for submission and receipt checks. Live consent depends on host registration.
 - Add manual Gmail label management, on-demand mailbox change checks and the shared native writer. Keep attachments on the host until remote draft approval. Require independent submission approval. Live Gmail REST remains unavailable pending review.
+- Add bilingual IMAP drafting for iCloud and other encrypted accounts. Keep local saves, approved remote appends and attachment review independent from sending.
+- Add separate SMTP accounts with explicit identity selection, host-only staging, fresh submission approval and read-only receipt checks. Show individual recipient codes and the final SMTP response without claiming delivery.
