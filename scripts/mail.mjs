@@ -23,6 +23,7 @@ const page = {next:token,...metadata}
 const list = result({items:items(record({...message.properties,...page},message.required),50),next:token},['items'])
 const context = result({items:items(message,50),next:token},['items'])
 const receipt = result({...target,folder:text(4096),unread:flag,starred:flag})
+export const folderManagers = new Set(['fastmail'])
 export const changes = ['read','unread','star','unstar','archive','restore','move']
 export function operationsFor(provider) {
   const manual = provider==='gmail', agent = provider==='gmailagent'
@@ -34,7 +35,7 @@ export function operationsFor(provider) {
     operations.push({
       id,name,aliases:[alias],description:scope,
       input,output,connection:provider,
-      effects:[action==='update'?'update':'read','outbound'],availability:callers,
+      effects:[action==='refresh'?'read':action,'outbound'],availability:callers,
       execution:{adapter:'host',version:1,capability,action,profile:{id:provider}}
     })
   }
@@ -55,6 +56,13 @@ export function operationsFor(provider) {
     record({...target,change:oneOf(...changes),destination:token},['id','version','change']),receipt,['view','agent'],'update')
   operation('trash','Move one message to Trash','单封邮件移入废纸篓','mail.trash · Review the account and message. Provider retention rules apply. Never permanently delete.',
     record(target),receipt,['view','agent'],'update')
+  if (folderManagers.has(provider)) {
+    const changed = result({...target,name:text(1024,1)})
+    operation('folderrename','Rename a folder','重命名文件夹','mail.folderRename · Check the current version and new name. Built-in folders are protected.',
+      record({...target,name:text(255,1)}),changed,['view'],'update')
+    operation('folderdelete','Delete an empty folder','删除空文件夹','mail.folderDelete · Only an empty custom folder without children. Never removes messages.',
+      record(target),changed,['view'],'delete')
+  }
   const snapshot = {unread:number,updated:text(64,1)}
   operation('refresh','Refresh unread count','后台刷新未读数','mail.sync and mail.list · Read-only refresh under a separate schedule.',
     record({}),result(snapshot,['unread','updated']),['automation'],'refresh')
@@ -78,6 +86,7 @@ export function fixtures(connector,operations) {
     open:[pin,{status:'ok',title:'Agenda',contentPreview:{}}],
     extract:[pin,{status:'ok',...pin,text:'Schedule'}],
     change:[{...pin,change:'move',destination:'archive'},receipt],trash:[pin,receipt],
+    folderrename:[{...pin,name:'Reports'},{...receipt,name:'Reports'}],folderdelete:[pin,{status:'verified'}],
     snapshot:[{},{...snapshot,stale:true}],refresh:[{},snapshot]
   }
   for (const op of operations) {
@@ -91,6 +100,8 @@ export function fixtures(connector,operations) {
     cases.push({...deny,input:{...input,endpoint:'https://example.invalid'}},
       {...deny,output:{...output,body:'unexpected'}})
     if (input.id) cases.push({...deny,input:{...input,version:''}})
+    if (op.id==='folderdelete') cases.push({...deny,input:{...pin,recursive:true}})
+    if (op.id==='folderrename') cases.push({...deny,input:{...pin,name:''}})
     if (op.id==='change') cases.push({...deny,input:{...pin,change:'delete'}})
   }
   return cases

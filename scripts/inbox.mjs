@@ -2,6 +2,7 @@ import {changes} from './mail.mjs'
 
 export function controls(t) {
   const fields={
+    name:['Name','名称'],role:['Role','用途'],kind:['Kind','类别'],
     account:['Account','账户'],subject:['Subject','主题'],sender:['Sender','发件人'],date:['Received','收信时间'],
     folder:['Folder or label','文件夹或标签'],unread:['Unread','未读'],starred:['Starred','星标'],
     attachments:['Attachments','附件数'],reason:['Details','说明'],retryAfter:['Retry after (seconds)','等待秒数'],
@@ -12,6 +13,7 @@ export function controls(t) {
     updated:['Updated','更新时间'],stale:['Stale snapshot','快照已过期']
   }
   const verbs={
+    folderrename:['Rename folder','重命名文件夹'],folderdelete:['Delete empty folder','删除空文件夹'],
     folders:['Folders and labels','文件夹与标签'],inbox:['Messages','邮件'],
     open:['Read message','阅读邮件'],thread:['Conversation','查看会话'],
     read:['Mark read','标为已读'],unread:['Mark unread','标为未读'],
@@ -77,7 +79,27 @@ export function controls(t) {
     ]},
     ...[...changes,'trash'].map(feedback)
   ]
-  return {layout,actions,dataSources,state:{...state,filters:false,organize:false,destination:''},
+  const maintenance = {
+    actions:[named('folderrename',{...target,name:'$state.newname'}),named('folderdelete',target)],
+    state:{maintenance:false,newname:''},
+    layout:[
+      {type:'toggle',id:'maintenance',title:t('manage','Manage folders','管理文件夹')},
+      {type:'group',visibleWhen:'maintenance',children:[
+        {type:'text',text:t('folder.scope','Built-in folders are protected. Each change needs its own permission and confirmation.',
+          '内置文件夹受保护。请分别授权并确认每项变更。')},
+        {type:'list',source:'folders',title:verb('folders'),...columns(['name','kind','role','unread']),children:[
+          {type:'text',text:t('folder.name','Rename “{name}” for all clients of this account.','更名会在此账户的所有客户端生效。所选文件夹为「{name}」。'),arguments:{name:'$row.name'}},
+          {type:'input',id:'newname',title:t('newname','New name','新名称'),required:true},
+          button('folderrename'),
+          {type:'text',text:t('folder.empty','Deleting “{name}” removes this folder from the service. It must contain no messages or subfolders.',
+            '删除会从原服务移除「{name}」。文件夹内不得有邮件或子文件夹。'),arguments:{name:'$row.name'}},
+          button('folderdelete')
+        ]},
+        feedback('folderrename'),feedback('folderdelete')
+      ]}
+    ]
+  }
+  return {layout,actions,dataSources,maintenance,state:{...state,filters:false,organize:false,destination:''},
     widget:{dataSources:[named('snapshot')],layout:[
       {type:'binding',title:'@l10n:binding'},
       {type:'stat',title:field('unread'),source:'snapshot',fields:['unread']},

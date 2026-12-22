@@ -11,12 +11,12 @@ const all=nodes=>nodes.flatMap(n=>[n,...all(n.children??[])])
 const readers=['fastmail','outlook','gmail','icloud','imap']
 
 test('Same search contract and selected version for every account family',()=>{
-  const baseline = view('fastmail')
+  const baseline = view('imap')
   const preview=read('test/fixtures/preview.json')
   for(const id of readers) {
     const page=view(id)
-    assert.deepEqual(page.layout,baseline.layout)
-    assert.deepEqual(page.actions,baseline.actions)
+    assert.deepEqual(page.layout.find(n=>n.source==='inbox'),baseline.layout.find(n=>n.source==='inbox'))
+    assert.deepEqual(page.actions.filter(a=>!a.id.startsWith('folder')),baseline.actions)
     assert.deepEqual(page.dataSources.map(s=>s.operation),['folders','inbox'])
     const filters=page.dataSources[1].input
     assert.deepEqual(Object.keys(filters).sort(),['after','before','cursor','folder','keyword','sender','unread'])
@@ -33,7 +33,7 @@ test('Same search contract and selected version for every account family',()=>{
       assert.ok(list.fields.every(k=>k in item))
     }
     assert.ok(nodes.every(n=>!n.reference))
-    for(const action of page.actions.filter(a=>a.id!=='status')) {
+    for(const action of page.actions.filter(a=>a.id!=='status'&&!a.id.startsWith('folder'))) {
       assert.ok(all(list.children).some(n=>n.action===action.id&&n.type==='button'))
       assert.equal(action.input.id,'$row.id')
       assert.equal(action.input.version,'$row.version')
@@ -41,7 +41,7 @@ test('Same search contract and selected version for every account family',()=>{
       if (action.id==='move') assert.equal(action.input.destination,'$state.destination')
       else assert.ok(!action.input.destination)
     }
-    const writes=routes(id).filter(op=>op.effects.includes('update'))
+    const writes=routes(id).filter(op=>op.effects.includes('update')&&!op.id.startsWith('folder'))
     assert.deepEqual(writes.map(op=>op.id),['change','trash'])
     assert.deepEqual(writes[0].input.properties.change.enum,['read','unread','star','unstar','archive','restore','move'])
     assert.ok(writes[1].description.includes('mail.trash'))
@@ -49,15 +49,47 @@ test('Same search contract and selected version for every account family',()=>{
   }
 })
 
-test('No direct send, destructive delete, credentials, endpoint or scripted caller',()=>{
+test('Only supported folders have explicit independent View-only maintenance operations',()=>{
+  for(const id of readers) {
+    const actions=view(id).actions.filter(a=>a.id.startsWith('folder'))
+    const operations=routes(id).filter(op=>['folderdelete','folderrename'].includes(op.id))
+    if(id!=='fastmail') {
+      assert.deepEqual(actions,[])
+      assert.deepEqual(operations,[])
+      continue
+    }
+    assert.equal(actions.length,2)
+    assert.equal(operations.length,2)
+    const list=all(view(id).layout).find(n=>n.type==='list'&&n.source==='folders')
+    const target={id:'$row.id',version:'$row.version'}
+    for(const op of operations) {
+      assert.deepEqual(op.availability,['view'])
+      const action=actions.find(a=>a.id===op.id)
+      assert.equal(action.operation,op.id)
+      assert.ok(all(list.children).some(n=>n.type==='button'&&n.action===op.id))
+      if (op.id==='folderdelete') {
+        assert.ok(op.description.includes('mail.folderDelete'))
+        assert.deepEqual(action.input,target)
+        assert.deepEqual(op.effects,['delete','outbound'])
+      } else {
+        assert.ok(op.description.includes('mail.folderRename'))
+        assert.deepEqual(action.input,{...target,name:'$state.newname'})
+        assert.deepEqual(op.effects,['update','outbound'])
+      }
+    }
+  }
+})
+
+test('No direct send, message deletion, credentials, endpoint or scripted caller',()=>{
   for(const {id} of manifest.connectors) {
     for(const op of routes(id)) {
       assert.ok(!op.availability.includes('script'))
-      assert.ok(op.effects.every(k=>['read','update','outbound'].includes(k)))
+      assert.ok(op.effects.every(k=>['read','update','outbound'].includes(k)||k==='delete'&&op.id==='folderdelete'&&id==='fastmail'))
       assert.ok(Object.keys(op.input.properties).every(k=>!['subject','url','token','account','secret','endpoint','method'].includes(k)))
       if(op.id==='status') continue
       assert.equal(op.execution.profile.id,id)
-      assert.deepEqual(op.effects,[['change','trash'].includes(op.id)?'update':'read','outbound'])
+      const effect=op.id==='folderdelete'?'delete':['change','trash','folderrename'].includes(op.id)?'update':'read'
+      assert.deepEqual(op.effects,[effect,'outbound'])
       if(op.output.properties.contentPreview) {
         assert.equal(op.id,'open')
         assert.deepEqual(op.availability,['view'])

@@ -824,6 +824,218 @@
   },
   {
     "connector": "fastmail",
+    "operation": "folderrename",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "name": "Reports"
+    },
+    "caller": "view",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2",
+      "name": "Reports"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "folderrename",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "name": "Reports"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "folderrename",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "name": "Reports"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "folderrename",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "name": "Reports"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "folderrename",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "name": "Reports"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "folderrename",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "name": "Reports",
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "folderrename",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "name": "Reports"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2",
+      "name": "Reports",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "folderrename",
+    "input": {
+      "id": "selected",
+      "version": "",
+      "name": "Reports"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "folderrename",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "name": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "folderdelete",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "verified"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "folderdelete",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "folderdelete",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "folderdelete",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "folderdelete",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "folderdelete",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "folderdelete",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "verified",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "folderdelete",
+    "input": {
+      "id": "selected",
+      "version": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "folderdelete",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "recursive": true
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
     "operation": "refresh",
     "input": {},
     "caller": "view",

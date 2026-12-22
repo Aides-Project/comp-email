@@ -527,6 +527,120 @@
       }
     },
     {
+      "type": "toggle",
+      "id": "maintenance",
+      "title": "@l10n:manage"
+    },
+    {
+      "type": "group",
+      "visibleWhen": "maintenance",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:folder.scope"
+        },
+        {
+          "type": "list",
+          "source": "folders",
+          "title": "@l10n:operation.folders",
+          "fields": [
+            "name",
+            "kind",
+            "role",
+            "unread"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:field.name"
+            },
+            "kind": {
+              "label": "@l10n:field.kind"
+            },
+            "role": {
+              "label": "@l10n:field.role"
+            },
+            "unread": {
+              "label": "@l10n:field.unread"
+            }
+          },
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:folder.name",
+              "arguments": {
+                "name": "$row.name"
+              }
+            },
+            {
+              "type": "input",
+              "id": "newname",
+              "title": "@l10n:newname",
+              "required": true
+            },
+            {
+              "type": "button",
+              "action": "folderrename",
+              "title": "@l10n:operation.folderrename"
+            },
+            {
+              "type": "text",
+              "text": "@l10n:folder.empty",
+              "arguments": {
+                "name": "$row.name"
+              }
+            },
+            {
+              "type": "button",
+              "action": "folderdelete",
+              "title": "@l10n:operation.folderdelete"
+            }
+          ]
+        },
+        {
+          "type": "result",
+          "action": "folderrename",
+          "title": "@l10n:operation.folderrename",
+          "fields": [
+            "status",
+            "reason",
+            "retryAfter"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:field.status"
+            },
+            "reason": {
+              "label": "@l10n:field.reason"
+            },
+            "retryAfter": {
+              "label": "@l10n:field.retryAfter"
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "folderdelete",
+          "title": "@l10n:operation.folderdelete",
+          "fields": [
+            "status",
+            "reason",
+            "retryAfter"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:field.status"
+            },
+            "reason": {
+              "label": "@l10n:field.reason"
+            },
+            "retryAfter": {
+              "label": "@l10n:field.retryAfter"
+            }
+          }
+        }
+      ]
+    },
+    {
       "type": "group",
       "title": "@l10n:account",
       "children": [
@@ -658,6 +772,25 @@
         "id": "$row.id",
         "version": "$row.version"
       }
+    },
+    {
+      "id": "folderrename",
+      "name": "@l10n:operation.folderrename",
+      "operation": "folderrename",
+      "input": {
+        "id": "$row.id",
+        "version": "$row.version",
+        "name": "$state.newname"
+      }
+    },
+    {
+      "id": "folderdelete",
+      "name": "@l10n:operation.folderdelete",
+      "operation": "folderdelete",
+      "input": {
+        "id": "$row.id",
+        "version": "$row.version"
+      }
     }
   ],
   "state": {
@@ -670,7 +803,9 @@
     "cursor": "",
     "filters": false,
     "organize": false,
-    "destination": ""
+    "destination": "",
+    "maintenance": false,
+    "newname": ""
   },
   "dataSources": [
     {

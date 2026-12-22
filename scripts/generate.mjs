@@ -1,5 +1,5 @@
 // Authoring only. The archive contains no executable code.
-import { operationsFor, fixtures } from './mail.mjs'
+import { operationsFor, fixtures, folderManagers } from './mail.mjs'
 import { controls } from './inbox.mjs'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -81,14 +81,15 @@ for (const [id,domain,name,local] of providers) {
   const page = {id,name,entry:'views/'+id+'.json',requires:['connector:'+id]}
   manifest.views.push(page)
   const title = label('view.'+id+'.name',name,local)
+  const maintenance = folderManagers.has(id) ? inbox.maintenance : {layout:[],state:{},actions:[]}
   const layout = receive ? [
     accountControls[0],
-    ...inbox.layout,
+    ...inbox.layout,...maintenance.layout,
     {type:'group',title:label('account','Account access','账户授权'),children:accountControls.slice(1)}
   ] : [...accountControls]
   const actions = [{id:'status',operation:'status',name:actionName,input:{}}]
-  if (receive) actions.push(...inbox.actions)
-  const sources = receive ? {state:inbox.state,dataSources:inbox.dataSources} : {}
+  if (receive) actions.push(...inbox.actions,...maintenance.actions)
+  const sources = receive ? {state:{...inbox.state,...maintenance.state},dataSources:inbox.dataSources} : {}
   write('component/'+page.entry,{...defaults,title,accessibility:title,layout,actions,...sources})
   if (operations.some(op=>op.id==='snapshot')) {
     const widget={id,name:name+' · unread',entry:'widgets/'+id+'.json',requires:page.requires}

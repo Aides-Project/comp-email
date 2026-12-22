@@ -49,6 +49,8 @@ Choose the operation set and the narrowest business scopes on the host. A provid
 | mail.body | open | Open one selected version in the protected native reader |
 | mail.organize | change | Read or unread, star or unstar, archive, move to a folder or label, restore from Trash |
 | mail.trash | trash | Move a single message to Trash. Provider retention applies |
+| mail.folderRename | folderrename | Rename a selected custom Fastmail folder on the service after review |
+| mail.folderDelete | folderdelete | Delete one empty custom Fastmail folder without children. Requires independent approval |
 | mail.list and mail.sync | refresh, snapshot | Separate read-only schedule and account widget for the last committed unread count |
 | mail.agent plus mail.list or mail.body | find, extract | A specific search or a bounded excerpt for the approved model only |
 
@@ -60,4 +62,4 @@ The widget requires a separately approved read-only refresh rule, network budget
 
 ### Development boundaries
 
-The declarations describe a shared host contract. They cannot implement a provider protocol or authorize a service. Only registered, verified host routes can execute. This revision does not provide composition, sending, attachment transfer, folder deletion or permanent deletion. Never treat a missing route or account as a fallback to a different provider. Update the authoring scripts and regenerate before changing shared controls. Keep all fixtures outside the ZIP.
+The declarations describe a shared host contract. They cannot implement a provider protocol or authorize a service. Only registered, verified host routes can execute. This revision does not provide composition, sending, attachment transfer, recursive folder deletion or permanent deletion of messages. Never treat a missing route or account as a fallback to a different provider. Update the authoring scripts and regenerate before changing shared controls. Keep all fixtures outside the ZIP.
