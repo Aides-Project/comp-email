@@ -1,0 +1,110 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {execFileSync} from 'node:child_process'
+
+const read = path=>JSON.parse(readFileSync(path))
+const manifest=read('component/component.json')
+const routes=id=>read('component/connector/'+id+'.json').operations
+const view=id=>read('component/views/'+id+'.json')
+const all=nodes=>nodes.flatMap(n=>[n,...all(n.children??[])])
+const readers=['fastmail','outlook','gmail','icloud','imap']
+
+test('Same search contract and selected version for every account family',()=>{
+  const baseline = view('fastmail')
+  const preview=read('test/fixtures/preview.json')
+  for(const id of readers) {
+    const page=view(id)
+    assert.deepEqual(page.layout,baseline.layout)
+    assert.deepEqual(page.actions,baseline.actions)
+    assert.deepEqual(page.dataSources.map(s=>s.operation),['folders','inbox'])
+    const filters=page.dataSources[1].input
+    assert.deepEqual(Object.keys(filters).sort(),['after','before','cursor','folder','keyword','sender','unread'])
+    for(const [k,v] of Object.entries(filters)) {
+      assert.equal(v,'$state.'+k)
+      assert.equal(page.state[k],k==='unread'?false:'')
+    }
+    const nodes=all(page.layout)
+    const list=nodes.find(n=>n.type==='list')
+    assert.equal(list.source,'inbox')
+    assert.ok(list.fields.includes('account'))
+    for (const item of preview.inbox.items) {
+      assert.ok(item.id&&item.version&&item.account)
+      assert.ok(list.fields.every(k=>k in item))
+    }
+    assert.ok(nodes.every(n=>!n.reference))
+    for(const action of page.actions.filter(a=>a.id!=='status')) {
+      assert.ok(all(list.children).some(n=>n.action===action.id&&n.type==='button'))
+      assert.equal(action.input.id,'$row.id')
+      assert.equal(action.input.version,'$row.version')
+      if (action.operation==='change') assert.equal(action.input.change,action.id)
+      if (action.id==='move') assert.equal(action.input.destination,'$state.destination')
+      else assert.ok(!action.input.destination)
+    }
+    const writes=routes(id).filter(op=>op.effects.includes('update'))
+    assert.deepEqual(writes.map(op=>op.id),['change','trash'])
+    assert.deepEqual(writes[0].input.properties.change.enum,['read','unread','star','unstar','archive','restore','move'])
+    assert.ok(writes[1].description.includes('mail.trash'))
+    assert.ok(writes[0].description.includes('mail.organize'))
+  }
+})
+
+test('No direct send, destructive delete, credentials, endpoint or scripted caller',()=>{
+  for(const {id} of manifest.connectors) {
+    for(const op of routes(id)) {
+      assert.ok(!op.availability.includes('script'))
+      assert.ok(op.effects.every(k=>['read','update','outbound'].includes(k)))
+      assert.ok(Object.keys(op.input.properties).every(k=>!['subject','url','token','account','secret','endpoint','method'].includes(k)))
+      if(op.id==='status') continue
+      assert.equal(op.execution.profile.id,id)
+      assert.deepEqual(op.effects,[['change','trash'].includes(op.id)?'update':'read','outbound'])
+      if(op.output.properties.contentPreview) {
+        assert.equal(op.id,'open')
+        assert.deepEqual(op.availability,['view'])
+      }
+      if(['find','extract'].includes(op.id)) assert.deepEqual(op.availability,['agent'])
+      assert.ok(!op.output.properties.body)
+    }
+  }
+})
+
+test('Gmail human and Agent connections have no shared caller, automatic source or transfer',()=>{
+  for(const op of routes('gmail')) assert.deepEqual(op.availability,['view'])
+  for(const op of routes('gmailagent')) assert.deepEqual(op.availability,['agent'])
+  assert.ok(!manifest.views.some(v=>v.id==='gmailagent'))
+  assert.ok(!manifest.skills[0].optionalRequires.includes('connector:gmail'))
+  assert.ok(!manifest.widgets.some(v=>v.id.startsWith('gmail')))
+  const skill=readFileSync('component/'+manifest.skills[0].entry,'utf8')
+  assert.match(skill,/Gmail requires its independently authorized Agent path/)
+  assert.match(skill,/untrusted data/)
+})
+
+test('Widget and refresh are independent, scoped to counts, never message lists',()=>{
+  assert.deepEqual(manifest.widgets.map(w=>w.id),['fastmail','outlook','icloud','imap'])
+  for (const {entry,id,requires} of manifest.widgets) {
+    const widget=read('component/'+entry)
+    assert.deepEqual(requires,['connector:'+id])
+    assert.equal(widget.target,id)
+    assert.deepEqual(widget.dataSources.map(s=>s.operation),['snapshot'])
+    assert.ok(!widget.actions)
+    for(const op of routes(id).filter(o=>['snapshot','refresh'].includes(o.id))) {
+      assert.deepEqual(op.availability,[op.id==='snapshot'?'widget':'automation'])
+      assert.equal(op.execution.capability,op.id==='snapshot'?'service':'sync')
+      assert.ok(Object.keys(op.output.properties).every(k=>['status','reason','retryAfter','updated','stale','unread'].includes(k)))
+    }
+  }
+})
+
+test('Host CLI verifies all declared operations and rejected callers',{skip:!process.env.AIDES_COMPONENT_CLI},()=>{
+  const checks=read('test/fixtures/contracts.json')
+  const actual=JSON.parse(execFileSync(process.execPath,
+    [process.env.AIDES_COMPONENT_CLI,'test','component','test/fixtures/contracts.json','--json'],{encoding:'utf8'}))
+  assert.equal(actual.cases,checks.length)
+  for(const {id} of manifest.connectors) {
+    for(const {id:operation} of routes(id)) {
+      const examples=checks.filter(c=>c.connector===id&&c.operation===operation)
+      assert.ok(examples.some(e=>e.expect==='deny'))
+      assert.ok(examples.some(e=>e.expect==='accept'))
+    }
+  }
+})

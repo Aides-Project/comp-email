@@ -1,6 +1,955 @@
 [
   {
     "connector": "fastmail",
+    "operation": "folders",
+    "input": {},
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "inbox",
+          "name": "Inbox",
+          "role": "inbox",
+          "kind": "folder"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "folders",
+    "input": {},
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "folders",
+    "input": {},
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "folders",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "folders",
+    "input": {},
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "folders",
+    "input": {
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "folders",
+    "input": {},
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "inbox",
+          "name": "Inbox",
+          "role": "inbox",
+          "kind": "folder"
+        }
+      ],
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        }
+      ],
+      "next": "more"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true,
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        }
+      ],
+      "next": "more",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        }
+      ],
+      "next": "more"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        }
+      ],
+      "next": "more",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "title": "Agenda",
+      "contentPreview": {}
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "title": "Agenda",
+      "contentPreview": {},
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "agent",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        }
+      ],
+      "next": "more"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true,
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        }
+      ],
+      "next": "more",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "output": {
+      "status": "ok",
+      "id": "selected",
+      "version": "v1",
+      "text": "Schedule"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "id": "selected",
+      "version": "v1",
+      "text": "Schedule",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": ""
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "view",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "agent",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive",
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "delete"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "refresh",
+    "input": {},
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "refresh",
+    "input": {},
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "refresh",
+    "input": {},
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "refresh",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "refresh",
+    "input": {},
+    "caller": "automation",
+    "output": {
+      "status": "ok",
+      "unread": 1,
+      "updated": "2026-01-01T12:00:00Z"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "refresh",
+    "input": {
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "refresh",
+    "input": {},
+    "caller": "automation",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "unread": 1,
+      "updated": "2026-01-01T12:00:00Z",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "snapshot",
+    "input": {},
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "snapshot",
+    "input": {},
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "snapshot",
+    "input": {},
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "snapshot",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "ok",
+      "unread": 1,
+      "updated": "2026-01-01T12:00:00Z",
+      "stale": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "snapshot",
+    "input": {},
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "snapshot",
+    "input": {
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "snapshot",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "unread": 1,
+      "updated": "2026-01-01T12:00:00Z",
+      "stale": true,
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "fastmail",
     "operation": "status",
     "caller": "view",
     "input": {},
@@ -38,6 +987,955 @@
   },
   {
     "connector": "outlook",
+    "operation": "folders",
+    "input": {},
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "inbox",
+          "name": "Inbox",
+          "role": "inbox",
+          "kind": "folder"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "folders",
+    "input": {},
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "folders",
+    "input": {},
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "folders",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "folders",
+    "input": {},
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "folders",
+    "input": {
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "folders",
+    "input": {},
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "inbox",
+          "name": "Inbox",
+          "role": "inbox",
+          "kind": "folder"
+        }
+      ],
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        }
+      ],
+      "next": "more"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true,
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        }
+      ],
+      "next": "more",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        }
+      ],
+      "next": "more"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        }
+      ],
+      "next": "more",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "title": "Agenda",
+      "contentPreview": {}
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "title": "Agenda",
+      "contentPreview": {},
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "agent",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        }
+      ],
+      "next": "more"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true,
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        }
+      ],
+      "next": "more",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "output": {
+      "status": "ok",
+      "id": "selected",
+      "version": "v1",
+      "text": "Schedule"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "id": "selected",
+      "version": "v1",
+      "text": "Schedule",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": ""
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "view",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "agent",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive",
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "delete"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "refresh",
+    "input": {},
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "refresh",
+    "input": {},
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "refresh",
+    "input": {},
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "refresh",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "refresh",
+    "input": {},
+    "caller": "automation",
+    "output": {
+      "status": "ok",
+      "unread": 1,
+      "updated": "2026-01-01T12:00:00Z"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "refresh",
+    "input": {
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "refresh",
+    "input": {},
+    "caller": "automation",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "unread": 1,
+      "updated": "2026-01-01T12:00:00Z",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "snapshot",
+    "input": {},
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "snapshot",
+    "input": {},
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "snapshot",
+    "input": {},
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "snapshot",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "ok",
+      "unread": 1,
+      "updated": "2026-01-01T12:00:00Z",
+      "stale": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "snapshot",
+    "input": {},
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "snapshot",
+    "input": {
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "snapshot",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "unread": 1,
+      "updated": "2026-01-01T12:00:00Z",
+      "stale": true,
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "outlook",
     "operation": "status",
     "caller": "view",
     "input": {},
@@ -75,6 +1973,612 @@
   },
   {
     "connector": "gmail",
+    "operation": "folders",
+    "input": {},
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "inbox",
+          "name": "Inbox",
+          "role": "inbox",
+          "kind": "folder"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "folders",
+    "input": {},
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "folders",
+    "input": {},
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "folders",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "folders",
+    "input": {},
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "folders",
+    "input": {
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "folders",
+    "input": {},
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "inbox",
+          "name": "Inbox",
+          "role": "inbox",
+          "kind": "folder"
+        }
+      ],
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "gmail",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        }
+      ],
+      "next": "more"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true,
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        }
+      ],
+      "next": "more",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "gmail",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        }
+      ],
+      "next": "more"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        }
+      ],
+      "next": "more",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "gmail",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "title": "Agenda",
+      "contentPreview": {}
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "title": "Agenda",
+      "contentPreview": {},
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "gmail",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "view",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive",
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "gmail",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "delete"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "gmail",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
     "operation": "status",
     "caller": "view",
     "input": {},
@@ -111,6 +2615,1373 @@
     "expect": "deny"
   },
   {
+    "connector": "gmailagent",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "agent",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        }
+      ],
+      "next": "more"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true,
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        }
+      ],
+      "next": "more",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "output": {
+      "status": "ok",
+      "id": "selected",
+      "version": "v1",
+      "text": "Schedule"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "id": "selected",
+      "version": "v1",
+      "text": "Schedule",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": ""
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "agent",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive",
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "delete"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": ""
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "folders",
+    "input": {},
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "inbox",
+          "name": "Inbox",
+          "role": "inbox",
+          "kind": "folder"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "folders",
+    "input": {},
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "folders",
+    "input": {},
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "folders",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "folders",
+    "input": {},
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "folders",
+    "input": {
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "folders",
+    "input": {},
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "inbox",
+          "name": "Inbox",
+          "role": "inbox",
+          "kind": "folder"
+        }
+      ],
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        }
+      ],
+      "next": "more"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true,
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        }
+      ],
+      "next": "more",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        }
+      ],
+      "next": "more"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        }
+      ],
+      "next": "more",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "title": "Agenda",
+      "contentPreview": {}
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "title": "Agenda",
+      "contentPreview": {},
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "agent",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        }
+      ],
+      "next": "more"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true,
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        }
+      ],
+      "next": "more",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "output": {
+      "status": "ok",
+      "id": "selected",
+      "version": "v1",
+      "text": "Schedule"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "id": "selected",
+      "version": "v1",
+      "text": "Schedule",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": ""
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "view",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "agent",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive",
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "delete"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "refresh",
+    "input": {},
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "refresh",
+    "input": {},
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "refresh",
+    "input": {},
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "refresh",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "refresh",
+    "input": {},
+    "caller": "automation",
+    "output": {
+      "status": "ok",
+      "unread": 1,
+      "updated": "2026-01-01T12:00:00Z"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "refresh",
+    "input": {
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "refresh",
+    "input": {},
+    "caller": "automation",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "unread": 1,
+      "updated": "2026-01-01T12:00:00Z",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "snapshot",
+    "input": {},
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "snapshot",
+    "input": {},
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "snapshot",
+    "input": {},
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "snapshot",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "ok",
+      "unread": 1,
+      "updated": "2026-01-01T12:00:00Z",
+      "stale": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "snapshot",
+    "input": {},
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "snapshot",
+    "input": {
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "snapshot",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "unread": 1,
+      "updated": "2026-01-01T12:00:00Z",
+      "stale": true,
+      "body": "unexpected"
+    }
+  },
+  {
     "connector": "icloud",
     "operation": "status",
     "caller": "view",
@@ -146,6 +4017,955 @@
     "caller": "agent",
     "input": {},
     "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "folders",
+    "input": {},
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "inbox",
+          "name": "Inbox",
+          "role": "inbox",
+          "kind": "folder"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "folders",
+    "input": {},
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "folders",
+    "input": {},
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "folders",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "folders",
+    "input": {},
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "folders",
+    "input": {
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "folders",
+    "input": {},
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "inbox",
+          "name": "Inbox",
+          "role": "inbox",
+          "kind": "folder"
+        }
+      ],
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        }
+      ],
+      "next": "more"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true,
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        }
+      ],
+      "next": "more",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        }
+      ],
+      "next": "more"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        }
+      ],
+      "next": "more",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "title": "Agenda",
+      "contentPreview": {}
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "title": "Agenda",
+      "contentPreview": {},
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "agent",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        }
+      ],
+      "next": "more"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true,
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        }
+      ],
+      "next": "more",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "output": {
+      "status": "ok",
+      "id": "selected",
+      "version": "v1",
+      "text": "Schedule"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "id": "selected",
+      "version": "v1",
+      "text": "Schedule",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": ""
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "view",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "agent",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive",
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "delete"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "refresh",
+    "input": {},
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "refresh",
+    "input": {},
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "refresh",
+    "input": {},
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "refresh",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "refresh",
+    "input": {},
+    "caller": "automation",
+    "output": {
+      "status": "ok",
+      "unread": 1,
+      "updated": "2026-01-01T12:00:00Z"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "refresh",
+    "input": {
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "refresh",
+    "input": {},
+    "caller": "automation",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "unread": 1,
+      "updated": "2026-01-01T12:00:00Z",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "snapshot",
+    "input": {},
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "snapshot",
+    "input": {},
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "snapshot",
+    "input": {},
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "snapshot",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "ok",
+      "unread": 1,
+      "updated": "2026-01-01T12:00:00Z",
+      "stale": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "snapshot",
+    "input": {},
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "snapshot",
+    "input": {
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "snapshot",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "unread": 1,
+      "updated": "2026-01-01T12:00:00Z",
+      "stale": true,
+      "body": "unexpected"
+    }
   },
   {
     "connector": "imap",

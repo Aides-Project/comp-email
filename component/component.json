@@ -4,7 +4,7 @@
   "name": "Email",
   "version": "1.0.0",
   "minAidesVersion": "0.8.0",
-  "description": "Check separate mail accounts and their permissions.",
+  "description": "Search email, read a conversation and review changes in one account at a time.",
   "license": "MIT",
   "keywords": [
     "mail",
@@ -28,6 +28,11 @@
       "id": "gmail",
       "name": "Gmail · manual",
       "entry": "connector/gmail.json"
+    },
+    {
+      "id": "gmailagent",
+      "name": "Gmail · Chat",
+      "entry": "connector/gmailagent.json"
     },
     {
       "id": "icloud",
@@ -105,6 +110,59 @@
       "entry": "views/smtp.json",
       "requires": [
         "connector:smtp"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "fastmail",
+      "name": "Fastmail · unread",
+      "entry": "widgets/fastmail.json",
+      "requires": [
+        "connector:fastmail"
+      ]
+    },
+    {
+      "id": "outlook",
+      "name": "Outlook / Microsoft 365 · unread",
+      "entry": "widgets/outlook.json",
+      "requires": [
+        "connector:outlook"
+      ]
+    },
+    {
+      "id": "icloud",
+      "name": "iCloud · IMAP · unread",
+      "entry": "widgets/icloud.json",
+      "requires": [
+        "connector:icloud"
+      ]
+    },
+    {
+      "id": "imap",
+      "name": "Other IMAP · unread",
+      "entry": "widgets/imap.json",
+      "requires": [
+        "connector:imap"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "review",
+      "name": "Review email",
+      "entry": "skills/review/SKILL.md",
+      "aliases": [
+        "找邮件",
+        "摘要选中邮件",
+        "整理邮件"
+      ],
+      "optionalRequires": [
+        "connector:fastmail",
+        "connector:outlook",
+        "connector:gmailagent",
+        "connector:icloud",
+        "connector:imap"
       ]
     }
   ]

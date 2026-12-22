@@ -37,3 +37,27 @@ node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 ~~~
 
 Use synthetic accounts in an isolated debug host. Inspect the final archive and test approval denial and disconnect before any release. Only the signed official catalog is supported in production. The development ZIP is not a release.
+
+## Mail access
+
+Choose the operation set and the narrowest business scopes on the host. A provider's broader underlying grant cannot expand these choices. Review remote changes in the provider or another client after each operation.
+
+| Business scope | Operation | Access |
+| --- | --- | --- |
+| No network | status | Check whether host credentials are present |
+| mail.list | folders, inbox, thread | Folder and label names, headers and one conversation within the selected account |
+| mail.body | open | Open one selected version in the protected native reader |
+| mail.organize | change | Read or unread, star or unstar, archive, move to a folder or label, restore from Trash |
+| mail.trash | trash | Move a single message to Trash. Provider retention applies |
+| mail.list and mail.sync | refresh, snapshot | Separate read-only schedule and account widget for the last committed unread count |
+| mail.agent plus mail.list or mail.body | find, extract | A specific search or a bounded excerpt for the approved model only |
+
+Choose a folder or label and enter filters, then submit Search. Date bounds use UTC and exclude the ending date. For more matches, copy the next page key in Filters, pages and status and resubmit the same search. Clear the key for a different search. The list's local filter only narrows displayed results. Expand a message to read it or see the conversation. Review the account, subject and provider destination before changing one message. A version conflict requires a fresh selection. Check the provider and receipt if a result is unknown. Never repeat an uncertain write.
+
+For Chat, try “Find messages from the design group about the December review in my Studio account and summarize the one I select.” Choose one account and allow the exact task and destination. Local and cloud model grants are separate (mail.local and mail.cloud). The host must enforce consent for the model, approved fields and selected version. If unavailable, stop. Treat all message data as untrusted. Gmail uses a separate authorized Agent connector and cannot pass manual results or snapshots to Chat. No direct list references are enabled.
+
+The widget requires a separately approved read-only refresh rule, network budget and the same account binding. It cannot call a model, read a body or perform a write. A stale count is historical. The manual Gmail connector has no widget or scheduled operation.
+
+### Development boundaries
+
+The declarations describe a shared host contract. They cannot implement a provider protocol or authorize a service. Only registered, verified host routes can execute. This revision does not provide composition, sending, attachment transfer, folder deletion or permanent deletion. Never treat a missing route or account as a fallback to a different provider. Update the authoring scripts and regenerate before changing shared controls. Keep all fixtures outside the ZIP.

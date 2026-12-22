@@ -1,0 +1,86 @@
+import {changes} from './mail.mjs'
+
+export function controls(t) {
+  const fields={
+    account:['Account','账户'],subject:['Subject','主题'],sender:['Sender','发件人'],date:['Received','收信时间'],
+    folder:['Folder or label','文件夹或标签'],unread:['Unread','未读'],starred:['Starred','星标'],
+    attachments:['Attachments','附件数'],reason:['Details','说明'],retryAfter:['Retry after (seconds)','等待秒数'],
+    next:['Next page key','下一页页码'],keyword:['Search email','搜索邮件'],
+    after:['From (UTC, YYYY-MM-DD)','开始日期（UTC，YYYY-MM-DD）'],
+    before:['Before (UTC, YYYY-MM-DD)','截止日期（不含当天，UTC，YYYY-MM-DD）'],
+    cursor:['Page key','页码'],destination:['Destination folder or label','目标文件夹或标签'],
+    updated:['Updated','更新时间'],stale:['Stale snapshot','快照已过期']
+  }
+  const verbs={
+    folders:['Folders and labels','文件夹与标签'],inbox:['Messages','邮件'],
+    open:['Read message','阅读邮件'],thread:['Conversation','查看会话'],
+    read:['Mark read','标为已读'],unread:['Mark unread','标为未读'],
+    star:['Star','加星标'],unstar:['Remove star','取消星标'],archive:['Archive','归档'],
+    restore:['Restore from Trash','从废纸篓恢复'],move:['Move message','移动邮件'],trash:['Move to Trash','移入废纸篓'],
+    snapshot:['Saved count','已保存的未读数']
+  }
+  const field = id=>id==='status'?'@l10n:field.status':t('field.'+id,...fields[id])
+  const verb = id=>t('operation.'+id,...verbs[id])
+  const row = (...children)=>({type:'row',children})
+  const button = action=>({type:'button',action,title:verb(action)})
+  const named = (id,input={},operation=id)=>({id,name:verb(id),operation,input})
+  function columns(fields) {
+    const specs=fields.map(k=>{
+      const value={label:field(k)}
+      if (['folder','attachments','starred'].includes(k)) value.detail=true
+      if (['date','updated'].includes(k)) Object.assign(value,{format:'dateTime',timeZone:'local'})
+      return [k,value]
+    })
+    return {fields,columns:Object.fromEntries(specs)}
+  }
+  const editor = (id,type='input')=>({type,id,title:field(id)})
+  const picker = id=>({...editor(id,'picker'),source:'folders',fields:['id','name']})
+  const state={folder:'',sender:'',after:'',before:'',keyword:'',unread:false,cursor:''}
+  const query=Object.fromEntries(Object.keys(state).map(k=>[k,'$state.'+k]))
+  const dataSources=[named('folders'),named('inbox',query)]
+  const target={id:'$row.id',version:'$row.version'}
+  const actions=[
+    named('open',target), named('thread',target),
+    ...changes.map(change=>named(change,{...target,change,...(change==='move'?{destination:'$state.destination'}:{})},'change')),
+    named('trash',target)
+  ]
+  const messageFields=['subject','account','sender','date','unread','starred','folder','attachments']
+  const feedback = action=>({type:'result',action,title:verb(action),...columns(['status','reason','retryAfter'])})
+  const layout=[
+    editor('keyword','search'),
+    {type:'toggle',id:'filters',title:t('filters','Filters, pages and status','筛选、翻页和状态')},
+    {type:'group',visibleWhen:'filters',children:[
+      row(picker('folder'),{...editor('unread','toggle'),title:t('only','Unread only','仅未读')}),
+      editor('sender'),row(editor('after'),editor('before')),
+      {type:'text',text:t('page.hint','Leave folder empty for Inbox. Copy the next page key below to continue. Clear it after changing filters, then search.',
+        '文件夹留空时查收件箱。继续查看请复制下方页码，更改筛选后清空页码，再点搜索。')},
+      row({type:'text',text:field('next')},{type:'text',source:'inbox',fields:['next']}),
+      editor('cursor','search'),
+      ...['status','reason','retryAfter'].map(key=>row(
+        {type:'text',text:field(key)}, {type:'text',source:'inbox',fields:[key]}))
+    ]},
+    {type:'list',source:'inbox',title:verb('inbox'),...columns(messageFields),children:[
+      row(button('open'),button('thread')),
+      feedback('open'),
+      {type:'result',action:'thread',itemsKey:'items',title:verb('thread'),...columns(messageFields)},
+      {type:'toggle',id:'organize',title:t('organize','Organize this message','整理这封邮件')},
+      {type:'group',visibleWhen:'organize',children:[
+        {type:'text',text:t('scope','Only “{subject}” in {account} will change. Check the account and selected version before approving.',
+          '仅变更 {account} 中的「{subject}」。批准前请核对账户和所选版本。'),arguments:{subject:'$row.subject',account:'$row.account'}},
+        row(button('read'),button('unread'),button('star'),button('unstar')),
+        row(button('archive'),button('restore')),
+        row({...picker('destination'),required:true},button('move')),
+        {type:'text',text:t('retention','Messages in Trash may expire under your provider’s rules. Restore them before expiry.',
+          '服务商可能定期清空废纸篓，请在到期前恢复需要的邮件。')},
+        button('trash')
+      ]}
+    ]},
+    ...[...changes,'trash'].map(feedback)
+  ]
+  return {layout,actions,dataSources,state:{...state,filters:false,organize:false,destination:''},
+    widget:{dataSources:[named('snapshot')],layout:[
+      {type:'binding',title:'@l10n:binding'},
+      {type:'stat',title:field('unread'),source:'snapshot',fields:['unread']},
+      ...['updated','stale','status','reason'].map(k=>row({type:'text',text:field(k)},{type:'text',source:'snapshot',...columns([k])}))
+    ]}}
+}

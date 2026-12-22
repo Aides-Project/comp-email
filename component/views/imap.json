@@ -10,25 +10,548 @@
       "title": "@l10n:binding"
     },
     {
-      "type": "button",
-      "action": "status",
-      "title": "@l10n:check"
+      "type": "search",
+      "id": "keyword",
+      "title": "@l10n:field.keyword"
+    },
+    {
+      "type": "toggle",
+      "id": "filters",
+      "title": "@l10n:filters"
+    },
+    {
+      "type": "group",
+      "visibleWhen": "filters",
+      "children": [
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "picker",
+              "id": "folder",
+              "title": "@l10n:field.folder",
+              "source": "folders",
+              "fields": [
+                "id",
+                "name"
+              ]
+            },
+            {
+              "type": "toggle",
+              "id": "unread",
+              "title": "@l10n:only"
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "id": "sender",
+          "title": "@l10n:field.sender"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "input",
+              "id": "after",
+              "title": "@l10n:field.after"
+            },
+            {
+              "type": "input",
+              "id": "before",
+              "title": "@l10n:field.before"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "@l10n:page.hint"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.next"
+            },
+            {
+              "type": "text",
+              "source": "inbox",
+              "fields": [
+                "next"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "search",
+          "id": "cursor",
+          "title": "@l10n:field.cursor"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.status"
+            },
+            {
+              "type": "text",
+              "source": "inbox",
+              "fields": [
+                "status"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.reason"
+            },
+            {
+              "type": "text",
+              "source": "inbox",
+              "fields": [
+                "reason"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.retryAfter"
+            },
+            {
+              "type": "text",
+              "source": "inbox",
+              "fields": [
+                "retryAfter"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "source": "inbox",
+      "title": "@l10n:operation.inbox",
+      "fields": [
+        "subject",
+        "account",
+        "sender",
+        "date",
+        "unread",
+        "starred",
+        "folder",
+        "attachments"
+      ],
+      "columns": {
+        "subject": {
+          "label": "@l10n:field.subject"
+        },
+        "account": {
+          "label": "@l10n:field.account"
+        },
+        "sender": {
+          "label": "@l10n:field.sender"
+        },
+        "date": {
+          "label": "@l10n:field.date",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "unread": {
+          "label": "@l10n:field.unread"
+        },
+        "starred": {
+          "label": "@l10n:field.starred",
+          "detail": true
+        },
+        "folder": {
+          "label": "@l10n:field.folder",
+          "detail": true
+        },
+        "attachments": {
+          "label": "@l10n:field.attachments",
+          "detail": true
+        }
+      },
+      "children": [
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "button",
+              "action": "open",
+              "title": "@l10n:operation.open"
+            },
+            {
+              "type": "button",
+              "action": "thread",
+              "title": "@l10n:operation.thread"
+            }
+          ]
+        },
+        {
+          "type": "result",
+          "action": "open",
+          "title": "@l10n:operation.open",
+          "fields": [
+            "status",
+            "reason",
+            "retryAfter"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:field.status"
+            },
+            "reason": {
+              "label": "@l10n:field.reason"
+            },
+            "retryAfter": {
+              "label": "@l10n:field.retryAfter"
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "thread",
+          "itemsKey": "items",
+          "title": "@l10n:operation.thread",
+          "fields": [
+            "subject",
+            "account",
+            "sender",
+            "date",
+            "unread",
+            "starred",
+            "folder",
+            "attachments"
+          ],
+          "columns": {
+            "subject": {
+              "label": "@l10n:field.subject"
+            },
+            "account": {
+              "label": "@l10n:field.account"
+            },
+            "sender": {
+              "label": "@l10n:field.sender"
+            },
+            "date": {
+              "label": "@l10n:field.date",
+              "format": "dateTime",
+              "timeZone": "local"
+            },
+            "unread": {
+              "label": "@l10n:field.unread"
+            },
+            "starred": {
+              "label": "@l10n:field.starred",
+              "detail": true
+            },
+            "folder": {
+              "label": "@l10n:field.folder",
+              "detail": true
+            },
+            "attachments": {
+              "label": "@l10n:field.attachments",
+              "detail": true
+            }
+          }
+        },
+        {
+          "type": "toggle",
+          "id": "organize",
+          "title": "@l10n:organize"
+        },
+        {
+          "type": "group",
+          "visibleWhen": "organize",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:scope",
+              "arguments": {
+                "subject": "$row.subject",
+                "account": "$row.account"
+              }
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "button",
+                  "action": "read",
+                  "title": "@l10n:operation.read"
+                },
+                {
+                  "type": "button",
+                  "action": "unread",
+                  "title": "@l10n:operation.unread"
+                },
+                {
+                  "type": "button",
+                  "action": "star",
+                  "title": "@l10n:operation.star"
+                },
+                {
+                  "type": "button",
+                  "action": "unstar",
+                  "title": "@l10n:operation.unstar"
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "button",
+                  "action": "archive",
+                  "title": "@l10n:operation.archive"
+                },
+                {
+                  "type": "button",
+                  "action": "restore",
+                  "title": "@l10n:operation.restore"
+                }
+              ]
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "picker",
+                  "id": "destination",
+                  "title": "@l10n:field.destination",
+                  "source": "folders",
+                  "fields": [
+                    "id",
+                    "name"
+                  ],
+                  "required": true
+                },
+                {
+                  "type": "button",
+                  "action": "move",
+                  "title": "@l10n:operation.move"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "@l10n:retention"
+            },
+            {
+              "type": "button",
+              "action": "trash",
+              "title": "@l10n:operation.trash"
+            }
+          ]
+        }
+      ]
     },
     {
       "type": "result",
-      "action": "status",
+      "action": "read",
+      "title": "@l10n:operation.read",
       "fields": [
-        "status"
+        "status",
+        "reason",
+        "retryAfter"
       ],
       "columns": {
         "status": {
           "label": "@l10n:field.status"
+        },
+        "reason": {
+          "label": "@l10n:field.reason"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
         }
       }
     },
     {
-      "type": "text",
-      "text": "@l10n:credential.hint"
+      "type": "result",
+      "action": "unread",
+      "title": "@l10n:operation.unread",
+      "fields": [
+        "status",
+        "reason",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "reason": {
+          "label": "@l10n:field.reason"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "star",
+      "title": "@l10n:operation.star",
+      "fields": [
+        "status",
+        "reason",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "reason": {
+          "label": "@l10n:field.reason"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "unstar",
+      "title": "@l10n:operation.unstar",
+      "fields": [
+        "status",
+        "reason",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "reason": {
+          "label": "@l10n:field.reason"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "archive",
+      "title": "@l10n:operation.archive",
+      "fields": [
+        "status",
+        "reason",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "reason": {
+          "label": "@l10n:field.reason"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "restore",
+      "title": "@l10n:operation.restore",
+      "fields": [
+        "status",
+        "reason",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "reason": {
+          "label": "@l10n:field.reason"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "move",
+      "title": "@l10n:operation.move",
+      "fields": [
+        "status",
+        "reason",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "reason": {
+          "label": "@l10n:field.reason"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "trash",
+      "title": "@l10n:operation.trash",
+      "fields": [
+        "status",
+        "reason",
+        "retryAfter"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "reason": {
+          "label": "@l10n:field.reason"
+        },
+        "retryAfter": {
+          "label": "@l10n:field.retryAfter"
+        }
+      }
+    },
+    {
+      "type": "group",
+      "title": "@l10n:account",
+      "children": [
+        {
+          "type": "button",
+          "action": "status",
+          "title": "@l10n:check"
+        },
+        {
+          "type": "result",
+          "action": "status",
+          "fields": [
+            "status"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:field.status"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "@l10n:credential.hint"
+        }
+      ]
     }
   ],
   "actions": [
@@ -37,6 +560,138 @@
       "operation": "status",
       "name": "@l10n:check",
       "input": {}
+    },
+    {
+      "id": "open",
+      "name": "@l10n:operation.open",
+      "operation": "open",
+      "input": {
+        "id": "$row.id",
+        "version": "$row.version"
+      }
+    },
+    {
+      "id": "thread",
+      "name": "@l10n:operation.thread",
+      "operation": "thread",
+      "input": {
+        "id": "$row.id",
+        "version": "$row.version"
+      }
+    },
+    {
+      "id": "read",
+      "name": "@l10n:operation.read",
+      "operation": "change",
+      "input": {
+        "id": "$row.id",
+        "version": "$row.version",
+        "change": "read"
+      }
+    },
+    {
+      "id": "unread",
+      "name": "@l10n:operation.unread",
+      "operation": "change",
+      "input": {
+        "id": "$row.id",
+        "version": "$row.version",
+        "change": "unread"
+      }
+    },
+    {
+      "id": "star",
+      "name": "@l10n:operation.star",
+      "operation": "change",
+      "input": {
+        "id": "$row.id",
+        "version": "$row.version",
+        "change": "star"
+      }
+    },
+    {
+      "id": "unstar",
+      "name": "@l10n:operation.unstar",
+      "operation": "change",
+      "input": {
+        "id": "$row.id",
+        "version": "$row.version",
+        "change": "unstar"
+      }
+    },
+    {
+      "id": "archive",
+      "name": "@l10n:operation.archive",
+      "operation": "change",
+      "input": {
+        "id": "$row.id",
+        "version": "$row.version",
+        "change": "archive"
+      }
+    },
+    {
+      "id": "restore",
+      "name": "@l10n:operation.restore",
+      "operation": "change",
+      "input": {
+        "id": "$row.id",
+        "version": "$row.version",
+        "change": "restore"
+      }
+    },
+    {
+      "id": "move",
+      "name": "@l10n:operation.move",
+      "operation": "change",
+      "input": {
+        "id": "$row.id",
+        "version": "$row.version",
+        "change": "move",
+        "destination": "$state.destination"
+      }
+    },
+    {
+      "id": "trash",
+      "name": "@l10n:operation.trash",
+      "operation": "trash",
+      "input": {
+        "id": "$row.id",
+        "version": "$row.version"
+      }
+    }
+  ],
+  "state": {
+    "folder": "",
+    "sender": "",
+    "after": "",
+    "before": "",
+    "keyword": "",
+    "unread": false,
+    "cursor": "",
+    "filters": false,
+    "organize": false,
+    "destination": ""
+  },
+  "dataSources": [
+    {
+      "id": "folders",
+      "name": "@l10n:operation.folders",
+      "operation": "folders",
+      "input": {}
+    },
+    {
+      "id": "inbox",
+      "name": "@l10n:operation.inbox",
+      "operation": "inbox",
+      "input": {
+        "folder": "$state.folder",
+        "sender": "$state.sender",
+        "after": "$state.after",
+        "before": "$state.before",
+        "keyword": "$state.keyword",
+        "unread": "$state.unread",
+        "cursor": "$state.cursor"
+      }
     }
   ]
 }

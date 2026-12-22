@@ -13,10 +13,10 @@ test('Generated entries are current and no obsolete generated files remain', t=>
   t.after(()=>rmSync(dir,{force:true,recursive:true}))
   execFileSync(process.execPath,['scripts/generate.mjs',dir])
   for (const path of ['component/component.json','test/fixtures/contracts.json',
-    ...['connector','views','locales'].flatMap(group=>readdirSync('component/'+group).map(name=>'component/'+group+'/'+name))]) {
+    ...['connector','views','widgets','locales'].flatMap(group=>readdirSync('component/'+group).map(name=>'component/'+group+'/'+name))]) {
     assert.deepEqual(readFileSync(path),readFileSync(join(dir,path)),path)
   }
-  for (const group of ['connector','views','locales']) {
+  for (const group of ['connector','views','widgets','locales']) {
     assert.deepEqual(readdirSync(join(dir,'component',group)).sort(),readdirSync('component/'+group).sort())
   }
 })

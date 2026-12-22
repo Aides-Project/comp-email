@@ -1,4 +1,6 @@
 // Authoring only. The archive contains no executable code.
+import { operationsFor, fixtures } from './mail.mjs'
+import { controls } from './inbox.mjs'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 
@@ -12,6 +14,7 @@ const providers = [
   ['fastmail','api.fastmail.com','Fastmail','Fastmail'],
   ['outlook','graph.microsoft.com','Outlook / Microsoft 365','Outlook / Microsoft 365'],
   ['gmail','gmail.googleapis.com','Gmail · manual','Gmail · 人工客户端'],
+  ['gmailagent','gmailmcp.googleapis.com','Gmail · Chat','Gmail · 对话'],
   ['icloud','imap.mail.me.com','iCloud · IMAP','iCloud · 收信'],
   ['imap','imap.invalid','Other IMAP','其他 IMAP'],
   ['icloudsmtp','smtp.mail.me.com','iCloud · SMTP','iCloud · 发信'],
@@ -25,11 +28,11 @@ function label(key, source, translation) {
 }
 const manifest = {
   schemaVersion:1, id:'email', name:'Email', version:'1.0.0', minAidesVersion:'0.8.0',
-  description:'Check separate mail accounts and their permissions.', license:'MIT',
-  keywords:['mail','inbox','邮箱','邮件','收件箱'], connectors:[], views:[]
+  description:'Search email, read a conversation and review changes in one account at a time.', license:'MIT',
+  keywords:['mail','inbox','邮箱','邮件','收件箱'], connectors:[], views:[], widgets:[]
 }
 label('component.name',manifest.name,'电子邮件')
-label('component.description',manifest.description,'查看不同邮件账户和各自的授权。')
+label('component.description',manifest.description,'分别检索不同账户中的邮件、阅读会话并复核变更。')
 const object = (properties={},required=Object.keys(properties)) =>
   ({type:'object',properties,required,additionalProperties:false})
 const choice = (...values) => ({type:'string',enum:values})
@@ -55,17 +58,44 @@ const defaults = {
     '请检查授权和网络。版本冲突时刷新，结果未知时请先核对回执和原件，避免重复操作。')
 }
 
+const inbox = controls(label)
+manifest.skills=[{id:'review',name:'Review email',entry:'skills/review/SKILL.md',
+  aliases:['找邮件','摘要选中邮件','整理邮件'],optionalRequires:providers
+    .filter(([id])=>id!=='gmail' && !id.endsWith('smtp')).map(([id])=>'connector:'+id)}]
+label('ui.filter','Filter this page','在本页筛选')
+label('ui.no_results','No matching messages','没有匹配的邮件')
+label('ui.no_visible_entries','No messages in this folder','此文件夹中没有邮件')
+label('skill.review.name','Review email','查阅邮件')
 for (const [id,domain,name,local] of providers) {
   const entry = 'connector/'+id+'.json'
   manifest.connectors.push({id,name,entry})
   label('connector.'+id+'.name',name,local)
-  const operations = [{...status,connection:id}]
+  const receive = !id.endsWith('smtp')
+  const operations = receive ? operationsFor(id) : []
+  contracts.push(...fixtures(id,operations))
+  if (id==='gmailagent') {
+    write('component/'+entry,{connections:[{id,origin:'https://'+domain}],operations})
+    continue
+  }
+  operations.unshift({...status,connection:id})
   const page = {id,name,entry:'views/'+id+'.json',requires:['connector:'+id]}
   manifest.views.push(page)
   const title = label('view.'+id+'.name',name,local)
-  const layout = [...accountControls]
+  const layout = receive ? [
+    accountControls[0],
+    ...inbox.layout,
+    {type:'group',title:label('account','Account access','账户授权'),children:accountControls.slice(1)}
+  ] : [...accountControls]
   const actions = [{id:'status',operation:'status',name:actionName,input:{}}]
-  write('component/'+page.entry,{...defaults,title,accessibility:title,layout,actions})
+  if (receive) actions.push(...inbox.actions)
+  const sources = receive ? {state:inbox.state,dataSources:inbox.dataSources} : {}
+  write('component/'+page.entry,{...defaults,title,accessibility:title,layout,actions,...sources})
+  if (operations.some(op=>op.id==='snapshot')) {
+    const widget={id,name:name+' · unread',entry:'widgets/'+id+'.json',requires:page.requires}
+    manifest.widgets.push(widget)
+    const caption=label('widget.'+id+'.name',widget.name,local+' · 未读')
+    write('component/'+widget.entry,{...defaults,title:caption,accessibility:caption,target:id,...inbox.widget})
+  }
   write('component/'+entry,{connections:[{id,origin:'https://'+domain}],operations})
   const check = {connector:id,operation:'status',caller:'view',input:{}}
   contracts.push({...check,expect:'accept',output:{status:'connected'}},
