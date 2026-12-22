@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 
 const read=path=>JSON.parse(readFileSync('component/'+path))
-const composing=['fastmail','outlook']
+const composing=['fastmail','outlook','gmail']
 const fields=['from','to','cc','bcc','replyTo','subject','body','source','sourceTitle','attachments']
 const routes={
   compose:'read',identities:'read',localdrafts:'read',localopen:'read',localdraft:'create',

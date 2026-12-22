@@ -21,9 +21,10 @@ export function addWriter(page,translate,provider) {
     attach:['Review upload','复核上传'],send:['Review and send','复核并发送'],reconcile:['Check submission','核对发送结果']
   }
   const field=id=>t('field.'+id,...caption[id])
-  const staged=provider==='outlook'
+  const gmail=provider==='gmail'
+  const staged=provider==='outlook'||gmail
   const label=id=>staged && id==='attach'
-    ? t('outlook.attach','Review file','复核文件') : t('action.'+id,...titles[id])
+    ? t(provider+'.attach','Review file','复核文件') : t('action.'+id,...titles[id])
   const action=(id,input={},operation=id)=>({id,operation,input,name:label(id)})
   const button=action=>({type:'button',action,title:label(action)})
   const input=(id,type='input')=>({type,id,title:field(id)})
@@ -69,7 +70,10 @@ export function addWriter(page,translate,provider) {
       '请先在「写信」中填写发件人地址。回复和转发都不会带入原件附件和密送地址。'),
     row(...replies.map(button)),button('reopen'))
   const attachments=group('files',
-    staged ? hint('outlook.grant',
+    gmail ? hint('gmail.grant',
+      'Grant list and read access on this host. Review each file. Saving a remote draft uploads the files to Gmail. Choose up to five files totaling 2 MiB or less.',
+      '请授权列出和读取主机上选定的文件，逐个复核。保存远端草稿时才会向 Gmail 上传附件。最多五件，合计不超过 2 MiB。')
+    : staged ? hint('outlook.grant',
       'Grant list and read access to the selected files on this host. Review each file here. Saving a remote draft uploads the files to Outlook. Choose up to five files totaling 2 MiB or less.',
       '请授权列出和读取主机上选定的文件，逐个复核。保存远端草稿时才会向 Outlook 上传附件。最多五件，合计不超过 2 MiB。')
     : hint('grant','Choose a file or a small folder on the host and grant list and read access. Review each upload to the account separately. Up to five files, 8 MiB each.',
@@ -87,7 +91,10 @@ export function addWriter(page,translate,provider) {
       '下列回复地址和密送建议不会自动添加。如需使用，请自行填写。'),
     list('identities',['from','replyTo','bcc']))
   const outcome=action=>result(action,'status','operation','filed')
-  const statuses=()=>hint('statuses',
+  const statuses=()=>gmail ? hint('gmail.statuses',
+    'Accepted confirms submission. Verified also confirms the Sent copy and requires list access. Neither confirms delivery. Check unknown submissions by ID. Never resend them.',
+    'accepted 表示服务已受理。verified 还核实了已发送副本，需授权读取列表。两者均不代表已送达。结果未知时请按发送操作编号核对，切勿重发。')
+    : hint('statuses',
     'Accepted means the service accepted a submission. Verified also confirms the Sent copy. Neither confirms delivery. For unknown results, reopen this page and check the submission. Never resend an uncertain submission.',
     'accepted 表示服务已受理，verified 表示同时核实了已发送副本。两者均不代表收件人已收到。结果未知时重新打开本页并核对发送记录，请勿重发。')
   const letter={type:'form',id:editor.form,visibleWhen:editor.show,children:[
@@ -96,7 +103,10 @@ export function addWriter(page,translate,provider) {
       {...input('identity','picker'),source:'identities',fields:['identity','from'],required:true},
       toggle('suggestions'),suggestions),
     input('from'),
-    hint('addresses','Use plain addresses separated by commas. A sending identity is required only to send.',
+    gmail ? hint('gmail.addresses',
+      'Use your verified primary Gmail address. Separate addresses with commas. Submission requires both draft and send access.',
+      '请使用此账户已验证的主邮箱地址。多个地址用英文逗号分隔。提交发送须同时授权草稿和发信。')
+    : hint('addresses','Use plain addresses separated by commas. A sending identity is required only to send.',
       '只填邮箱地址，多个地址用英文逗号分隔。仅在发送时必须选择发件身份。'),
     input('to'),input('cc'),input('bcc'),input('replyTo'),input('subject'),input('body','multiline'),
     toggle('files'),attachments,
@@ -111,7 +121,10 @@ export function addWriter(page,translate,provider) {
   page.layout.splice(1,0,
     row(toggle('writing'),toggle('saved'),toggle('receipts')),
     group('saved',
-      hint('locations','These drafts stay on the host. For remote drafts, select the provider’s Drafts folder in Filters, search and choose Edit remote draft on the message.',
+      gmail ? hint('gmail.locations',
+        'These drafts stay on this host. To reopen a remote draft, select Drafts in Filters and choose Edit remote draft. Only drafts created through this binding are supported.',
+        '这里是工作区主机上的草稿。要重开远端草稿，请筛选草稿标签，选择「编辑远端草稿」。仅支持通过当前绑定创建的草稿。')
+      : hint('locations','These drafts stay on the host. For remote drafts, select the provider’s Drafts folder in Filters, search and choose Edit remote draft on the message.',
         '这里是工作区主机上的草稿。远端草稿请在筛选中选择服务商的草稿文件夹，搜索后展开邮件，点「编辑远端草稿」。'),
       list('localdrafts',['subject','modified'],[button('localopen')])),
     group('receipts',

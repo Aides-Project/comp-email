@@ -1,5 +1,5 @@
 // Only register providers that implement the whole human-client workflow.
-export const writers = new Set(['fastmail','outlook'])
+export const writers = new Set(['fastmail','outlook','gmail'])
 const text = (maxLength=8192,minLength=0)=>({type:'string',minLength,maxLength})
 const values = (...options)=>({type:'string',enum:options})
 const object = (properties,required=Object.keys(properties))=>({type:'object',properties,required,additionalProperties:false})
@@ -19,7 +19,7 @@ const receipt = {operation:token,filed:flag}
 const outcomes = ['verified','accepted','rejected']
 
 export function composition(provider) {
-  const staged=provider==='outlook'
+  const staged=provider==='outlook'||provider==='gmail'
   const submission=staged?'mail.send and mail.draft':'mail.send'
   const operations=[]
   function add(id,name,alias,description,input,output,action='read',capability='service') {
@@ -107,6 +107,14 @@ export function compositionExamples(connector,operations) {
     ['compose',{mode:'send'}],['draft',{identity:'other'}],['draft',{subject:'a'.repeat(999)}],
     ['send',{version:''}],['send',{identity:''}],['send',{auto:true}],['reconcile',{retry:true}]
   ]) cases.push({connector,operation,caller:'view',input:{...examples[operation][0],...delta},expect:'deny'})
+  if(connector==='gmail') {
+    for(const [operation,overrides] of [
+      ['identities',{userId:'other'}],['compose',{threadId:'unverified'}],['draft',{raw:'AAAA'}],
+      ['attach',{attachmentId:'remote'}],['send',{labelIds:['SENT']}],['send',{tool:'other'}],
+      ['send',{access_token:'unexpected'}],['send',{identity:''}],['reconcile',{userId:'me'}]
+    ]) cases.push({connector,operation,caller:'view',input:{...examples[operation][0],...overrides},expect:'deny'})
+    cases.push({connector,operation:'send',caller:'view',input:send,output:{...receipt,status:'delivered'},expect:'deny'})
+  }
   if(connector==='outlook') {
     for(const [operation,overrides] of [
       ['identities',{tenant:'other'}],['compose',{origin:'https://example.invalid'}],

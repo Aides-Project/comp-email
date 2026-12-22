@@ -45,3 +45,31 @@ test('Label changes preserve destination selection, message version and independ
     }
   }
 })
+
+test('The editor stays on Gmail REST with host-only file review and no model, sync or widget calls',()=>{
+  assert.equal(page.actions.length,24)
+  assert.deepEqual(page.dataSources.map(s=>s.operation),['folders','inbox','localdrafts','identities','filelist'])
+  assert.deepEqual(operations.filter(o=>o.execution.capability==='service').map(o=>o.id).sort(),[
+    'folders','inbox','history','thread','open','change','trash','folderrename','folderdelete',
+    'identities','compose','localdrafts','localopen','localdraft','attach','draft','reopen','send','reconcile'
+  ].sort())
+  for(const operation of operations) {
+    assert.deepEqual(operation.availability,['view'])
+    if(operation.execution.capability==='service') assert.equal(operation.execution.profile.id,'gmail')
+    for(const field of ['raw','access_token','userId','tool','headers','threadId','labelIds'])
+      assert.ok(!Object.hasOwn(operation.input.properties,field))
+  }
+  for(const action of ['send','reconcile']) {
+    for(const scope of ['mail.send','mail.draft']) assert.ok(op(action).description.includes(scope))
+  }
+  for(const locale of ['en','zh-Hans']) {
+    const strings=read('locales/'+locale)
+    for(const key of ['attach','grant','statuses','addresses','locations']) {
+      const path='writer.gmail.'+key
+      assert.ok(controls.some(n=>[n.title,n.text].includes('@l10n:'+path)))
+      assert.ok(strings[path]?.trim())
+    }
+    assert.match(strings['writer.gmail.grant'],/Gmail.*2 MiB/)
+    assert.ok(!JSON.stringify(page).includes('outlook'))
+  }
+})
