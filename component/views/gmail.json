@@ -1,0 +1,42 @@
+{
+  "presentationVersion": 4,
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "title": "@l10n:view.gmail.name",
+  "accessibility": "@l10n:view.gmail.name",
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:binding"
+    },
+    {
+      "type": "button",
+      "action": "status",
+      "title": "@l10n:check"
+    },
+    {
+      "type": "result",
+      "action": "status",
+      "fields": [
+        "status"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:credential.hint"
+    }
+  ],
+  "actions": [
+    {
+      "id": "status",
+      "operation": "status",
+      "name": "@l10n:check",
+      "input": {}
+    }
+  ]
+}

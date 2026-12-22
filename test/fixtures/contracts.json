@@ -1,0 +1,261 @@
+[
+  {
+    "connector": "fastmail",
+    "operation": "status",
+    "caller": "view",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "status": "connected"
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "status",
+    "caller": "view",
+    "input": {
+      "account": "another"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "status",
+    "caller": "view",
+    "input": {},
+    "expect": "deny",
+    "output": {
+      "status": "connected",
+      "subject": "extra"
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "status",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "status",
+    "caller": "view",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "status": "connected"
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "status",
+    "caller": "view",
+    "input": {
+      "account": "another"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "status",
+    "caller": "view",
+    "input": {},
+    "expect": "deny",
+    "output": {
+      "status": "connected",
+      "subject": "extra"
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "status",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "status",
+    "caller": "view",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "status": "connected"
+    }
+  },
+  {
+    "connector": "gmail",
+    "operation": "status",
+    "caller": "view",
+    "input": {
+      "account": "another"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "status",
+    "caller": "view",
+    "input": {},
+    "expect": "deny",
+    "output": {
+      "status": "connected",
+      "subject": "extra"
+    }
+  },
+  {
+    "connector": "gmail",
+    "operation": "status",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "status",
+    "caller": "view",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "status": "connected"
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "status",
+    "caller": "view",
+    "input": {
+      "account": "another"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "status",
+    "caller": "view",
+    "input": {},
+    "expect": "deny",
+    "output": {
+      "status": "connected",
+      "subject": "extra"
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "status",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "status",
+    "caller": "view",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "status": "connected"
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "status",
+    "caller": "view",
+    "input": {
+      "account": "another"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "status",
+    "caller": "view",
+    "input": {},
+    "expect": "deny",
+    "output": {
+      "status": "connected",
+      "subject": "extra"
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "status",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "icloudsmtp",
+    "operation": "status",
+    "caller": "view",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "status": "connected"
+    }
+  },
+  {
+    "connector": "icloudsmtp",
+    "operation": "status",
+    "caller": "view",
+    "input": {
+      "account": "another"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloudsmtp",
+    "operation": "status",
+    "caller": "view",
+    "input": {},
+    "expect": "deny",
+    "output": {
+      "status": "connected",
+      "subject": "extra"
+    }
+  },
+  {
+    "connector": "icloudsmtp",
+    "operation": "status",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "smtp",
+    "operation": "status",
+    "caller": "view",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "status": "connected"
+    }
+  },
+  {
+    "connector": "smtp",
+    "operation": "status",
+    "caller": "view",
+    "input": {
+      "account": "another"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "smtp",
+    "operation": "status",
+    "caller": "view",
+    "input": {},
+    "expect": "deny",
+    "output": {
+      "status": "connected",
+      "subject": "extra"
+    }
+  },
+  {
+    "connector": "smtp",
+    "operation": "status",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  }
+]

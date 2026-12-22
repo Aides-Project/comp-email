@@ -1,12 +1,111 @@
 {
   "schemaVersion": 1,
-  "id": "writing",
-  "name": "Writing",
+  "id": "email",
+  "name": "Email",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Polish a paragraph while preserving its meaning.",
+  "minAidesVersion": "0.8.0",
+  "description": "Check separate mail accounts and their permissions.",
   "license": "MIT",
-  "skills": [
-    { "id": "example", "name": "Edit prose", "entry": "skills/example/SKILL.md" }
+  "keywords": [
+    "mail",
+    "inbox",
+    "邮箱",
+    "邮件",
+    "收件箱"
+  ],
+  "connectors": [
+    {
+      "id": "fastmail",
+      "name": "Fastmail",
+      "entry": "connector/fastmail.json"
+    },
+    {
+      "id": "outlook",
+      "name": "Outlook / Microsoft 365",
+      "entry": "connector/outlook.json"
+    },
+    {
+      "id": "gmail",
+      "name": "Gmail · manual",
+      "entry": "connector/gmail.json"
+    },
+    {
+      "id": "icloud",
+      "name": "iCloud · IMAP",
+      "entry": "connector/icloud.json"
+    },
+    {
+      "id": "imap",
+      "name": "Other IMAP",
+      "entry": "connector/imap.json"
+    },
+    {
+      "id": "icloudsmtp",
+      "name": "iCloud · SMTP",
+      "entry": "connector/icloudsmtp.json"
+    },
+    {
+      "id": "smtp",
+      "name": "Other SMTP",
+      "entry": "connector/smtp.json"
+    }
+  ],
+  "views": [
+    {
+      "id": "fastmail",
+      "name": "Fastmail",
+      "entry": "views/fastmail.json",
+      "requires": [
+        "connector:fastmail"
+      ]
+    },
+    {
+      "id": "outlook",
+      "name": "Outlook / Microsoft 365",
+      "entry": "views/outlook.json",
+      "requires": [
+        "connector:outlook"
+      ]
+    },
+    {
+      "id": "gmail",
+      "name": "Gmail · manual",
+      "entry": "views/gmail.json",
+      "requires": [
+        "connector:gmail"
+      ]
+    },
+    {
+      "id": "icloud",
+      "name": "iCloud · IMAP",
+      "entry": "views/icloud.json",
+      "requires": [
+        "connector:icloud"
+      ]
+    },
+    {
+      "id": "imap",
+      "name": "Other IMAP",
+      "entry": "views/imap.json",
+      "requires": [
+        "connector:imap"
+      ]
+    },
+    {
+      "id": "icloudsmtp",
+      "name": "iCloud · SMTP",
+      "entry": "views/icloudsmtp.json",
+      "requires": [
+        "connector:icloudsmtp"
+      ]
+    },
+    {
+      "id": "smtp",
+      "name": "Other SMTP",
+      "entry": "views/smtp.json",
+      "requires": [
+        "connector:smtp"
+      ]
+    }
   ]
 }

@@ -1,0 +1,54 @@
+{
+  "connections": [
+    {
+      "id": "smtp",
+      "origin": "https://smtp.invalid"
+    }
+  ],
+  "operations": [
+    {
+      "id": "status",
+      "name": "Check local credentials",
+      "aliases": [
+        "检查本机凭据"
+      ],
+      "description": "Check local availability only. The provider is not contacted.",
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "connected",
+              "expired",
+              "unavailable"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "account",
+        "action": "status"
+      },
+      "connection": "smtp"
+    }
+  ]
+}
