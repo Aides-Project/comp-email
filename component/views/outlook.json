@@ -700,6 +700,100 @@
         },
         {
           "type": "toggle",
+          "id": "received",
+          "title": "@l10n:received"
+        },
+        {
+          "type": "group",
+          "visibleWhen": "received",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:received.choose"
+            },
+            {
+              "type": "button",
+              "action": "attachments",
+              "title": "@l10n:operation.attachments"
+            },
+            {
+              "type": "result",
+              "action": "attachments",
+              "itemsKey": "items",
+              "title": "@l10n:field.incoming",
+              "fields": [
+                "name",
+                "size",
+                "digest"
+              ],
+              "columns": {
+                "name": {
+                  "label": "@l10n:field.name"
+                },
+                "size": {
+                  "label": "@l10n:field.size"
+                },
+                "digest": {
+                  "label": "@l10n:field.digest"
+                }
+              }
+            },
+            {
+              "type": "input",
+              "id": "incoming",
+              "title": "@l10n:field.incoming",
+              "required": true
+            },
+            {
+              "type": "number",
+              "id": "attachmentPage",
+              "title": "@l10n:field.attachmentPage",
+              "integer": true,
+              "required": true
+            },
+            {
+              "type": "button",
+              "action": "attachmentpreview",
+              "title": "@l10n:operation.attachmentpreview"
+            },
+            {
+              "type": "result",
+              "action": "attachmentpreview",
+              "title": "@l10n:operation.attachmentpreview",
+              "fields": [
+                "name",
+                "size",
+                "mediaType"
+              ],
+              "columns": {
+                "name": {
+                  "label": "@l10n:field.name"
+                },
+                "size": {
+                  "label": "@l10n:field.size"
+                },
+                "mediaType": {
+                  "label": "@l10n:field.mediaType"
+                }
+              }
+            },
+            {
+              "type": "text",
+              "text": "@l10n:received.save"
+            },
+            {
+              "type": "button",
+              "action": "attachmentsave",
+              "title": "@l10n:operation.attachmentsave"
+            },
+            {
+              "type": "text",
+              "text": "@l10n:received.receipt"
+            }
+          ]
+        },
+        {
+          "type": "toggle",
           "id": "organize",
           "title": "@l10n:organize"
         },
@@ -719,24 +813,27 @@
               "type": "row",
               "children": [
                 {
-                  "type": "button",
-                  "action": "read",
-                  "title": "@l10n:operation.read"
+                  "type": "picker",
+                  "id": "marking",
+                  "title": "@l10n:field.marking",
+                  "options": [
+                    "read",
+                    "unread",
+                    "star",
+                    "unstar"
+                  ],
+                  "optionLabels": [
+                    "@l10n:operation.read",
+                    "@l10n:operation.unread",
+                    "@l10n:operation.star",
+                    "@l10n:operation.unstar"
+                  ],
+                  "required": true
                 },
                 {
                   "type": "button",
-                  "action": "unread",
-                  "title": "@l10n:operation.unread"
-                },
-                {
-                  "type": "button",
-                  "action": "star",
-                  "title": "@l10n:operation.star"
-                },
-                {
-                  "type": "button",
-                  "action": "unstar",
-                  "title": "@l10n:operation.unstar"
+                  "action": "mark",
+                  "title": "@l10n:operation.mark"
                 }
               ]
             },
@@ -791,71 +888,30 @@
     },
     {
       "type": "result",
-      "action": "read",
-      "title": "@l10n:operation.read",
+      "action": "attachmentsave",
+      "title": "@l10n:received.saved",
+      "itemsKey": "items",
       "fields": [
+        "name",
         "status",
-        "reason",
-        "retryAfter"
+        "digest"
       ],
       "columns": {
+        "name": {
+          "label": "@l10n:field.name"
+        },
         "status": {
           "label": "@l10n:field.status"
         },
-        "reason": {
-          "label": "@l10n:field.reason"
-        },
-        "retryAfter": {
-          "label": "@l10n:field.retryAfter"
+        "digest": {
+          "label": "@l10n:field.digest"
         }
       }
     },
     {
       "type": "result",
-      "action": "unread",
-      "title": "@l10n:operation.unread",
-      "fields": [
-        "status",
-        "reason",
-        "retryAfter"
-      ],
-      "columns": {
-        "status": {
-          "label": "@l10n:field.status"
-        },
-        "reason": {
-          "label": "@l10n:field.reason"
-        },
-        "retryAfter": {
-          "label": "@l10n:field.retryAfter"
-        }
-      }
-    },
-    {
-      "type": "result",
-      "action": "star",
-      "title": "@l10n:operation.star",
-      "fields": [
-        "status",
-        "reason",
-        "retryAfter"
-      ],
-      "columns": {
-        "status": {
-          "label": "@l10n:field.status"
-        },
-        "reason": {
-          "label": "@l10n:field.reason"
-        },
-        "retryAfter": {
-          "label": "@l10n:field.retryAfter"
-        }
-      }
-    },
-    {
-      "type": "result",
-      "action": "unstar",
-      "title": "@l10n:operation.unstar",
+      "action": "mark",
+      "title": "@l10n:operation.mark",
       "fields": [
         "status",
         "reason",
@@ -1011,43 +1067,45 @@
       }
     },
     {
-      "id": "read",
-      "name": "@l10n:operation.read",
-      "operation": "change",
+      "id": "attachments",
+      "name": "@l10n:operation.attachments",
+      "operation": "attachments",
       "input": {
         "id": "$row.id",
-        "version": "$row.version",
-        "change": "read"
+        "version": "$row.version"
       }
     },
     {
-      "id": "unread",
-      "name": "@l10n:operation.unread",
-      "operation": "change",
+      "id": "attachmentpreview",
+      "name": "@l10n:operation.attachmentpreview",
+      "operation": "attachmentpreview",
       "input": {
         "id": "$row.id",
         "version": "$row.version",
-        "change": "unread"
+        "attachment": "$state.incoming",
+        "page": "$state.attachmentPage"
       }
     },
     {
-      "id": "star",
-      "name": "@l10n:operation.star",
-      "operation": "change",
+      "id": "attachmentsave",
+      "name": "@l10n:operation.attachmentsave",
+      "operation": "attachmentsave",
       "input": {
         "id": "$row.id",
         "version": "$row.version",
-        "change": "star"
+        "attachment": "$state.incoming",
+        "resource": "attachments",
+        "directory": "$data.filelist.directory"
       }
     },
     {
-      "id": "unstar",
-      "name": "@l10n:operation.unstar",
+      "id": "mark",
+      "name": "@l10n:operation.mark",
       "operation": "change",
       "input": {
         "id": "$row.id",
         "version": "$row.version",
-        "change": "unstar"
+        "change": "$state.marking"
       }
     },
     {
@@ -1236,7 +1294,11 @@
     "cursor": "",
     "filters": false,
     "organize": false,
+    "marking": "",
     "destination": "",
+    "received": false,
+    "incoming": "",
+    "attachmentPage": 1,
     "from": "",
     "to": "",
     "cc": "",

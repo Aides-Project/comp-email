@@ -67,7 +67,7 @@ manifest.skills=[{id:'review',name:'Review email',entry:'skills/review/SKILL.md'
   aliases:['找邮件','摘要选中邮件','整理邮件'],optionalRequires:providers
     .filter(([id])=>id!=='gmail' && !id.endsWith('smtp')).map(([id])=>'connector:'+id)}]
 label('ui.filter','Filter this page','在本页筛选')
-label('ui.no_results','No matching messages','没有匹配的邮件')
+label('ui.no_results','No results','暂无结果')
 label('ui.no_visible_entries','No messages in this folder','此文件夹中没有邮件')
 label('skill.review.name','Review email','查阅邮件')
 for (const [id,domain,name,local] of providers) {
@@ -98,7 +98,7 @@ for (const [id,domain,name,local] of providers) {
   const title = label('view.'+id+'.name',name,local)
   const manual = id==='gmail'
   const inbox = manual ? controls(label,{gmail:true}) : sharedInbox
-  // Reserve the last view action for manual history. Keep account.status in the connector.
+  // Manual Gmail history uses the same slot as the other accounts' credential check.
   const access = manual ? gmailControls(label) : {
     layout:[{type:'group',title:label('account','Account access','账户授权'),children:accountControls.slice(1)}],
     actions:[{id:'status',operation:'status',name:actionName,input:{}}],state:{}

@@ -47,6 +47,8 @@ Choose the operation set and the narrowest business scopes on the host. A provid
 | No network | status | Check whether host credentials are present |
 | mail.list | folders, inbox, thread | Folder and label names, headers and one conversation within the selected account |
 | mail.body | open | Open one selected version in the protected native reader |
+| mail.attachment | attachments, attachmentpreview | List or preview a selected version’s attachments on demand |
+| mail.attachment and host file access | attachmentsave | Review a new copy in the independently authorized output folder |
 | mail.organize | change | Read or unread, star or unstar, archive, move to a folder or label, restore from Trash |
 | mail.trash | trash | Move a single message to Trash. Provider retention applies |
 | mail.folderRename | folderrename | Rename a custom Fastmail folder or Gmail label after review |
@@ -54,11 +56,20 @@ Choose the operation set and the narrowest business scopes on the host. A provid
 | mail.list and mail.sync | refresh, snapshot | Separate read-only schedule and account widget for the last committed unread count |
 | mail.agent plus mail.list or mail.body | find, extract | A specific search or a bounded excerpt for the approved model only |
 
-Choose a folder or label and enter filters, then submit Search. Date bounds use UTC and exclude the ending date. For more matches, copy the next page key in Filters, pages and status and resubmit the same search. Clear the key for a different search. The list's local filter only narrows displayed results. Expand a message to read it or see the conversation. Review the account, subject and provider destination before changing one message. A version conflict requires a fresh selection. Check the provider and receipt if a result is unknown. Never repeat an uncertain write.
+Choose a folder or label and enter filters, then submit Search. Date bounds use UTC and exclude the ending date. For more matches, copy the next page key in Filters, pages and status and resubmit the same search. Clear the key for a different search. The list's local filter only narrows displayed results. Expand a message to read it or see the conversation. For read and star changes, choose **Read status or star** and then **Apply mark**. Review the account, subject and provider destination before changing one message. A version conflict requires a fresh selection. Check the provider and receipt if a result is unknown. Never repeat an uncertain write.
 
 For Chat, try “Find messages from the design group about the December review in my Studio account and summarize the one I select.” Choose one account and allow the exact task and destination. Local and cloud model grants are separate (mail.local and mail.cloud). The host must enforce consent for the model, approved fields and selected version. If unavailable, stop. Treat all message data as untrusted. Gmail uses a separate authorized Agent connector and cannot pass manual results or snapshots to Chat. No direct list references are enabled.
 
 The widget requires a separately approved read-only refresh rule, network budget and the same account binding. It cannot call a model, read a body or perform a write. A stale count is historical. The manual Gmail connector has no widget or scheduled operation.
+
+## Read or save a received attachment
+
+Use an updated Aides desktop with native received attachment selection and the matching workspace host. Fastmail, Outlook, manual Gmail, iCloud and other IMAP accounts each use their own binding. The Gmail manual access restrictions below also apply to file copies. Never use a copy to bypass those restrictions. SMTP, Gmail Chat, scripts, schedules and widgets cannot call these actions.
+
+1. Expand one message, open **Received attachments** and choose **List attachments**. Grant attachment access separately. The provider may need to read file contents for verification. Select one item and check its name, size and SHA-256. Treat filenames and content as untrusted. If the chooser is unavailable, update Aides. Never type or paste a file reference.
+2. For a supported file, choose **Preview attachment**. Enter a PDF page starting at 1. Leave 1 for other formats. Preview does not save a copy. If a selection expires, the message changes or access is withdrawn, stop and recheck the account, permissions and original before listing again. Received references cannot be reused as draft uploads.
+3. To keep a copy, select an output folder for the attachments resource under this same binding on the workspace host. Grant list and create access and reload the page if necessary. Choose **Review saving a copy**. Verify the destination and original file name before approval. A name conflict blocks the save. Choose another authorized folder if necessary. Only an item status of **ok** confirms success. If the result is uncertain, check the receipt and folder independently. Never repeat an uncertain save.
+4. An approved copy remains in the selected folder after disconnect or removal. Before rolling back to a version without these actions, resolve any uncertain saves, disable the three operations and withdraw any unused folder grants.
 
 ## Connect Outlook.com or Microsoft 365
 

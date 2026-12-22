@@ -22,6 +22,8 @@ test('Same search contract and selected version for every account family',()=>{
     const expected=baseline.layout.find(n=>n.source==='inbox')
     const common=structuredClone(inbox)
     if(id==='gmail') {
+      const received=common.children.find(n=>n.visibleWhen==='received')
+      received.children=received.children.filter(n=>n.text!=='@l10n:gmail.attachment')
       const organize=common.children.find(n=>n.visibleWhen==='organize')
       organize.children=organize.children.filter(n=>n.text!=='@l10n:gmail.archive')
       all(organize.children).find(n=>n.action==='move').title='@l10n:operation.move'
@@ -52,7 +54,7 @@ test('Same search contract and selected version for every account family',()=>{
       assert.ok(all(list.children).some(n=>n.action===action.id&&n.type==='button'))
       assert.equal(action.input.id,'$row.id')
       assert.equal(action.input.version,'$row.version')
-      if (action.operation==='change') assert.equal(action.input.change,action.id)
+      if (action.operation==='change') assert.equal(action.input.change,action.id==='mark'?'$state.marking':action.id)
       if (action.id==='move') assert.equal(action.input.destination,'$state.destination')
       else assert.ok(!action.input.destination)
     }
