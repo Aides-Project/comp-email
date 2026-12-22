@@ -2,6 +2,7 @@
 import { operationsFor, fixtures, folderManagers } from './mail.mjs'
 import { writers, composition, compositionExamples } from './composition.mjs'
 import { addWriter } from './editor.mjs'
+import { gmailControls } from './gmail.mjs'
 import { controls } from './inbox.mjs'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -60,7 +61,7 @@ const defaults = {
     '请检查授权和网络。版本冲突时刷新，结果未知时请先核对回执和原件，避免重复操作。')
 }
 
-const inbox = controls(label)
+const sharedInbox = controls(label)
 manifest.skills=[{id:'review',name:'Review email',entry:'skills/review/SKILL.md',
   aliases:['找邮件','摘要选中邮件','整理邮件'],optionalRequires:providers
     .filter(([id])=>id!=='gmail' && !id.endsWith('smtp')).map(([id])=>'connector:'+id)}]
@@ -88,15 +89,22 @@ for (const [id,domain,name,local] of providers) {
   const page = {id,name,entry:'views/'+id+'.json',requires:['connector:'+id]}
   manifest.views.push(page)
   const title = label('view.'+id+'.name',name,local)
+  const manual = id==='gmail'
+  const inbox = manual ? controls(label,{gmail:true}) : sharedInbox
+  // Reserve the last view action for manual history. Keep account.status in the connector.
+  const access = manual ? gmailControls(label) : {
+    layout:[{type:'group',title:label('account','Account access','账户授权'),children:accountControls.slice(1)}],
+    actions:[{id:'status',operation:'status',name:actionName,input:{}}],state:{}
+  }
   const maintenance = folderManagers.has(id) ? inbox.maintenance : {layout:[],state:{},actions:[]}
   const layout = receive ? [
     accountControls[0],
     ...inbox.layout,...maintenance.layout,
-    {type:'group',title:label('account','Account access','账户授权'),children:accountControls.slice(1)}
+    ...access.layout
   ] : [...accountControls]
-  const actions = [{id:'status',operation:'status',name:actionName,input:{}}]
+  const actions = access.actions
   if (receive) actions.push(...inbox.actions,...maintenance.actions)
-  const sources = receive ? {state:{...inbox.state,...maintenance.state},dataSources:inbox.dataSources} : {}
+  const sources = receive ? {state:{...inbox.state,...maintenance.state,...access.state},dataSources:inbox.dataSources} : {}
   const definition={...defaults,title,accessibility:title,layout,actions,...sources}
   write('component/'+page.entry,writing ? addWriter(structuredClone(definition),label,id) : definition)
   if (operations.some(op=>op.id==='snapshot')) {

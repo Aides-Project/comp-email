@@ -7204,6 +7204,257 @@
   },
   {
     "connector": "gmail",
+    "operation": "history",
+    "input": {
+      "cursor": "prior"
+    },
+    "caller": "view",
+    "output": {
+      "status": "ok",
+      "cursor": "next",
+      "changed": 3,
+      "rebuilt": false,
+      "unread": 2
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "history",
+    "input": {
+      "cursor": "prior"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "history",
+    "input": {
+      "cursor": "prior"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "history",
+    "input": {
+      "cursor": "prior"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "history",
+    "input": {
+      "cursor": "prior"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "history",
+    "input": {
+      "cursor": "prior",
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "history",
+    "input": {
+      "cursor": "prior"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "cursor": "next",
+      "changed": 3,
+      "rebuilt": false,
+      "unread": 2,
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "gmail",
+    "operation": "history",
+    "input": {},
+    "caller": "view",
+    "output": {
+      "status": "empty",
+      "cursor": "next",
+      "changed": 0,
+      "rebuilt": true,
+      "unread": 2
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "history",
+    "input": {
+      "cursor": ""
+    },
+    "caller": "view",
+    "output": {
+      "status": "empty",
+      "cursor": "next",
+      "changed": 0,
+      "rebuilt": true,
+      "unread": 2
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "history",
+    "input": {
+      "cursor": 123
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "history",
+    "input": {
+      "cursor": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "history",
+    "input": {
+      "historyId": "raw"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "history",
+    "input": {
+      "userId": "other"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "history",
+    "input": {
+      "startHistoryId": "raw"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "history",
+    "input": {
+      "cursor": "prior"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "cursor": "",
+      "changed": 3,
+      "rebuilt": false,
+      "unread": 2
+    }
+  },
+  {
+    "connector": "gmail",
+    "operation": "history",
+    "input": {
+      "cursor": "prior"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "cursor": "next",
+      "changed": -1,
+      "rebuilt": false,
+      "unread": 2
+    }
+  },
+  {
+    "connector": "gmail",
+    "operation": "history",
+    "input": {
+      "cursor": "prior"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "cursor": "next",
+      "changed": 3,
+      "rebuilt": "true",
+      "unread": 2
+    }
+  },
+  {
+    "connector": "gmail",
+    "operation": "history",
+    "input": {
+      "cursor": "prior"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "cursor": "next",
+      "changed": 3,
+      "rebuilt": false,
+      "unread": -1
+    }
+  },
+  {
+    "connector": "gmail",
+    "operation": "history",
+    "input": {
+      "cursor": "prior"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "cursor": "next",
+      "changed": 3,
+      "rebuilt": false,
+      "unread": 2,
+      "items": []
+    }
+  },
+  {
+    "connector": "gmail",
+    "operation": "history",
+    "input": {
+      "cursor": "prior"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "partial",
+      "cursor": "next",
+      "changed": 3,
+      "rebuilt": false,
+      "unread": 2
+    }
+  },
+  {
+    "connector": "gmail",
     "operation": "thread",
     "input": {
       "id": "selected",
@@ -7617,6 +7868,218 @@
     "input": {
       "id": "selected",
       "version": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "folderrename",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "name": "Reports"
+    },
+    "caller": "view",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2",
+      "name": "Reports"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "folderrename",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "name": "Reports"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "folderrename",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "name": "Reports"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "folderrename",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "name": "Reports"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "folderrename",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "name": "Reports"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "folderrename",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "name": "Reports",
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "folderrename",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "name": "Reports"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "verified",
+      "id": "selected",
+      "version": "v2",
+      "name": "Reports",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "gmail",
+    "operation": "folderrename",
+    "input": {
+      "id": "selected",
+      "version": "",
+      "name": "Reports"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "folderrename",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "name": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "folderdelete",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "verified"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "folderdelete",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "folderdelete",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "folderdelete",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "folderdelete",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "folderdelete",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "endpoint": "https://example.invalid"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "folderdelete",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "verified",
+      "body": "unexpected"
+    }
+  },
+  {
+    "connector": "gmail",
+    "operation": "folderdelete",
+    "input": {
+      "id": "selected",
+      "version": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmail",
+    "operation": "folderdelete",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "recursive": true
     },
     "caller": "view",
     "expect": "deny"

@@ -1,6 +1,6 @@
 import {changes} from './mail.mjs'
 
-export function controls(t) {
+export function controls(t,{gmail=false}={}) {
   const fields={
     name:['Name','名称'],role:['Role','用途'],kind:['Kind','类别'],
     account:['Account','账户'],subject:['Subject','主题'],sender:['Sender','发件人'],date:['Received','收信时间'],
@@ -22,7 +22,11 @@ export function controls(t) {
     snapshot:['Saved count','已保存的未读数']
   }
   const field = id=>id==='status'?'@l10n:field.status':t('field.'+id,...fields[id])
-  const verb = id=>t('operation.'+id,...verbs[id])
+  const labelVerbs={
+    folderrename:['Rename label','重命名标签'],folderdelete:['Delete empty label','删除空标签'],
+    move:['Label and archive','添加标签并归档']
+  }
+  const verb = id=>gmail && labelVerbs[id] ? t('gmail.'+id,...labelVerbs[id]) : t('operation.'+id,...verbs[id])
   const row = (...children)=>({type:'row',children})
   const button = action=>({type:'button',action,title:verb(action)})
   const named = (id,input={},operation=id)=>({id,name:verb(id),operation,input})
@@ -70,6 +74,9 @@ export function controls(t) {
         {type:'text',text:t('scope','Only “{subject}” in {account} will change. Check the account and selected version before approving.',
           '仅变更 {account} 中的「{subject}」。批准前请核对账户和所选版本。'),arguments:{subject:'$row.subject',account:'$row.account'}},
         row(button('read'),button('unread'),button('star'),button('unstar')),
+        ...(gmail?[{type:'text',text:t('gmail.archive',
+          'Archive removes Inbox only. Label and archive also adds one custom label. Other labels stay on the message.',
+          '归档只移除收件箱标签。添加标签并归档会同时添加一个自定义标签。其他标签保留。')}]:[]),
         row(button('archive'),button('restore')),
         row({...picker('destination'),required:true},button('move')),
         {type:'text',text:t('retention','Messages in Trash may expire under your provider’s rules. Restore them before expiry.',
@@ -83,15 +90,18 @@ export function controls(t) {
     actions:[named('folderrename',{...target,name:'$state.newname'}),named('folderdelete',target)],
     state:{maintenance:false,newname:''},
     layout:[
-      {type:'toggle',id:'maintenance',title:t('manage','Manage folders','管理文件夹')},
+      {type:'toggle',id:'maintenance',title:gmail?t('gmail.manage','Manage labels','管理标签'):t('manage','Manage folders','管理文件夹')},
       {type:'group',visibleWhen:'maintenance',children:[
-        {type:'text',text:t('folder.scope','Built-in folders are protected. Each change needs its own permission and confirmation.',
+        {type:'text',text:gmail?t('gmail.scope','Only custom labels without children can change. Each change requires its own permission and confirmation.',
+          '只能变更没有子标签的自定义标签。每项变更都须单独授权并确认。'):t('folder.scope','Built-in folders are protected. Each change needs its own permission and confirmation.',
           '内置文件夹受保护。请分别授权并确认每项变更。')},
-        {type:'list',source:'folders',title:verb('folders'),...columns(['name','kind','role','unread']),children:[
-          {type:'text',text:t('folder.name','Rename “{name}” for all clients of this account.','更名会在此账户的所有客户端生效。所选文件夹为「{name}」。'),arguments:{name:'$row.name'}},
+        {type:'list',source:'folders',title:verb('folders'),...columns(gmail?['name','role']:['name','kind','role','unread']),children:[
+          {type:'text',text:gmail?t('gmail.name','Rename “{name}” across this account. Use a unique name without a slash, up to 128 bytes.',
+            '在整个账户中重命名「{name}」。新名称不能重复或含斜杠，最多 128 字节。'):t('folder.name','Rename “{name}” for all clients of this account.','更名会在此账户的所有客户端生效。所选文件夹为「{name}」。'),arguments:{name:'$row.name'}},
           {type:'input',id:'newname',title:t('newname','New name','新名称'),required:true},
           button('folderrename'),
-          {type:'text',text:t('folder.empty','Deleting “{name}” removes this folder from the service. It must contain no messages or subfolders.',
+          {type:'text',text:gmail?t('gmail.empty','Delete “{name}” from Gmail only if it has no messages, threads or child labels.',
+            '只有「{name}」下没有邮件、会话或子标签时，才能从 Gmail 删除该标签。'):t('folder.empty','Deleting “{name}” removes this folder from the service. It must contain no messages or subfolders.',
             '删除会从原服务移除「{name}」。文件夹内不得有邮件或子文件夹。'),arguments:{name:'$row.name'}},
           button('folderdelete')
         ]},

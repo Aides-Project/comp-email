@@ -23,7 +23,7 @@ const page = {next:token,...metadata}
 const list = result({items:items(record({...message.properties,...page},message.required),50),next:token},['items'])
 const context = result({items:items(message,50),next:token},['items'])
 const receipt = result({...target,folder:text(4096),unread:flag,starred:flag})
-export const folderManagers = new Set(['fastmail'])
+export const folderManagers = new Set(['fastmail','gmail'])
 export const changes = ['read','unread','star','unstar','archive','restore','move']
 export function operationsFor(provider) {
   const manual = provider==='gmail', agent = provider==='gmailagent'
@@ -44,6 +44,10 @@ export function operationsFor(provider) {
       role:text(128),kind:oneOf('folder','label')},['id','name']),500)},['items']),['view'])
   operation('inbox','Search this mailbox','检索收件箱','mail.list · Read headers only. Dates are UTC, start inclusive and end exclusive.',
     filters,list,['view'])
+  if (manual) {
+    operation('history','Check Gmail changes','检查 Gmail 变更','mail.list · Check this account manually. No indexing or background refresh.',
+      record({cursor:text(4096)},[]),record({status:oneOf('ok','empty'),cursor:token,changed:number,rebuilt:flag,unread:number}),['view'])
+  }
   operation('thread','View conversation','查看会话','mail.list · Read headers from this conversation in this account only.',
     record(target),context,['view'])
   operation('open','Open message','打开邮件','mail.body · Open the selected version in the protected reader.',
@@ -58,10 +62,14 @@ export function operationsFor(provider) {
     record(target),receipt,['view','agent'],'update')
   if (folderManagers.has(provider)) {
     const changed = result({...target,name:text(1024,1)})
-    operation('folderrename','Rename a folder','重命名文件夹','mail.folderRename · Check the current version and new name. Built-in folders are protected.',
-      record({...target,name:text(255,1)}),changed,['view'],'update')
-    operation('folderdelete','Delete an empty folder','删除空文件夹','mail.folderDelete · Only an empty custom folder without children. Never removes messages.',
-      record(target),changed,['view'],'delete')
+    const rename = manual
+      ? ['Rename a label','重命名标签','mail.folderRename · Only a custom label without children. Check the current version.']
+      : ['Rename a folder','重命名文件夹','mail.folderRename · Check the current version and new name. Built-in folders are protected.']
+    const remove = manual
+      ? ['Delete an empty label','删除空标签','mail.folderDelete · Only an empty custom label without children. Never removes messages.']
+      : ['Delete an empty folder','删除空文件夹','mail.folderDelete · Only an empty custom folder without children. Never removes messages.']
+    operation('folderrename',...rename,record({...target,name:text(manual?128:255,1)}),changed,['view'],'update')
+    operation('folderdelete',...remove,record(target),changed,['view'],'delete')
   }
   const snapshot = {unread:number,updated:text(64,1)}
   operation('refresh','Refresh unread count','后台刷新未读数','mail.sync and mail.list · Read-only refresh under a separate schedule.',
@@ -82,6 +90,7 @@ export function fixtures(connector,operations) {
   const snapshot={status:'ok',unread:1,updated:row.date}
   const examples={
     folders:[{},{status:'ok',items:[{id:'inbox',name:'Inbox',role:'inbox',kind:'folder'}]}],
+    history:[{cursor:'prior'},{status:'ok',cursor:'next',changed:3,rebuilt:false,unread:2}],
     inbox:[search,page],thread:[pin,page],find:[search,page],
     open:[pin,{status:'ok',title:'Agenda',contentPreview:{}}],
     extract:[pin,{status:'ok',...pin,text:'Schedule'}],
@@ -99,6 +108,14 @@ export function fixtures(connector,operations) {
     const deny={...sample,caller:op.availability[0],expect:'deny'}
     cases.push({...deny,input:{...input,endpoint:'https://example.invalid'}},
       {...deny,output:{...output,body:'unexpected'}})
+    if (op.id==='history') {
+      const initial={...output,changed:0,status:'empty',rebuilt:true}
+      for(const input of [{},{cursor:''}]) cases.push({...sample,input,caller:'view',output:initial,expect:'accept'})
+      for(const input of [{cursor:123},{cursor:'x'.repeat(4097)},{historyId:'raw'},{userId:'other'},{startHistoryId:'raw'}])
+        cases.push({...deny,input})
+      for(const extra of [{cursor:''},{changed:-1},{rebuilt:'true'},{unread:-1},{items:[]},{status:'partial'}])
+        cases.push({...deny,output:{...output,...extra}})
+    }
     if (input.id) cases.push({...deny,input:{...input,version:''}})
     if (op.id==='folderdelete') cases.push({...deny,input:{...pin,recursive:true}})
     if (op.id==='folderrename') cases.push({...deny,input:{...pin,name:''}})

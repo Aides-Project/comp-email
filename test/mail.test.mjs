@@ -17,10 +17,19 @@ test('Same search contract and selected version for every account family',()=>{
     const page=view(id)
     const inbox=page.layout.find(n=>n.source==='inbox')
     const expected=baseline.layout.find(n=>n.source==='inbox')
-    assert.deepEqual({...inbox,children:inbox.children.filter(n=>!n.text?.startsWith('@l10n:writer.') &&
+    const common=structuredClone(inbox)
+    if(id==='gmail') {
+      const organize=common.children.find(n=>n.visibleWhen==='organize')
+      organize.children=organize.children.filter(n=>n.text!=='@l10n:gmail.archive')
+      all(organize.children).find(n=>n.action==='move').title='@l10n:operation.move'
+    }
+    assert.deepEqual({...common,children:common.children.filter(n=>!n.text?.startsWith('@l10n:writer.') &&
       !['reply','reopen'].includes(n.action??n.children?.[0]?.action))},expected)
     const shared=page.actions.filter(a=>baseline.actions.some(b=>b.id===a.id))
-    assert.deepEqual(shared,baseline.actions)
+    const expectedActions=id==='gmail'
+      ? baseline.actions.filter(a=>a.id!=='status').map(a=>a.id==='move'?{...a,name:'@l10n:gmail.move'}:a)
+      : baseline.actions
+    assert.deepEqual(shared,expectedActions)
     assert.deepEqual(page.dataSources.slice(0,2).map(s=>s.operation),['folders','inbox'])
     const filters=page.dataSources[1].input
     assert.deepEqual(Object.keys(filters).sort(),['after','before','cursor','folder','keyword','sender','unread'])
@@ -57,7 +66,7 @@ test('Only supported folders have explicit independent View-only maintenance ope
   for(const id of readers) {
     const actions=view(id).actions.filter(a=>a.id.startsWith('folder'))
     const operations=routes(id).filter(op=>['folderdelete','folderrename'].includes(op.id))
-    if(id!=='fastmail') {
+    if(!['fastmail','gmail'].includes(id)) {
       assert.deepEqual(actions,[])
       assert.deepEqual(operations,[])
       continue
@@ -93,7 +102,7 @@ test('No direct send from inbox, message deletion, credentials, endpoint or scri
         assert.ok(['fastmail','outlook'].includes(id))
         continue
       }
-      assert.ok(op.effects.every(k=>['read','update','outbound'].includes(k)||k==='delete'&&op.id==='folderdelete'&&id==='fastmail'))
+      assert.ok(op.effects.every(k=>['read','update','outbound'].includes(k)||k==='delete'&&op.id==='folderdelete'&&['fastmail','gmail'].includes(id)))
       assert.ok(Object.keys(op.input.properties).every(k=>!['subject','url','token','account','secret','endpoint','method'].includes(k)))
       if(op.id==='status') continue
       assert.equal(op.execution.profile.id,id)

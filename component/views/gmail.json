@@ -310,6 +310,10 @@
               ]
             },
             {
+              "type": "text",
+              "text": "@l10n:gmail.archive"
+            },
+            {
               "type": "row",
               "children": [
                 {
@@ -341,7 +345,7 @@
                 {
                   "type": "button",
                   "action": "move",
-                  "title": "@l10n:operation.move"
+                  "title": "@l10n:gmail.move"
                 }
               ]
             },
@@ -487,7 +491,7 @@
     {
       "type": "result",
       "action": "move",
-      "title": "@l10n:operation.move",
+      "title": "@l10n:gmail.move",
       "fields": [
         "status",
         "reason",
@@ -527,39 +531,178 @@
       }
     },
     {
+      "type": "toggle",
+      "id": "maintenance",
+      "title": "@l10n:gmail.manage"
+    },
+    {
       "type": "group",
-      "title": "@l10n:account",
+      "visibleWhen": "maintenance",
       "children": [
         {
-          "type": "button",
-          "action": "status",
-          "title": "@l10n:check"
+          "type": "text",
+          "text": "@l10n:gmail.scope"
+        },
+        {
+          "type": "list",
+          "source": "folders",
+          "title": "@l10n:operation.folders",
+          "fields": [
+            "name",
+            "role"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:field.name"
+            },
+            "role": {
+              "label": "@l10n:field.role"
+            }
+          },
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:gmail.name",
+              "arguments": {
+                "name": "$row.name"
+              }
+            },
+            {
+              "type": "input",
+              "id": "newname",
+              "title": "@l10n:newname",
+              "required": true
+            },
+            {
+              "type": "button",
+              "action": "folderrename",
+              "title": "@l10n:gmail.folderrename"
+            },
+            {
+              "type": "text",
+              "text": "@l10n:gmail.empty",
+              "arguments": {
+                "name": "$row.name"
+              }
+            },
+            {
+              "type": "button",
+              "action": "folderdelete",
+              "title": "@l10n:gmail.folderdelete"
+            }
+          ]
         },
         {
           "type": "result",
-          "action": "status",
+          "action": "folderrename",
+          "title": "@l10n:gmail.folderrename",
           "fields": [
-            "status"
+            "status",
+            "reason",
+            "retryAfter"
           ],
           "columns": {
             "status": {
               "label": "@l10n:field.status"
+            },
+            "reason": {
+              "label": "@l10n:field.reason"
+            },
+            "retryAfter": {
+              "label": "@l10n:field.retryAfter"
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "folderdelete",
+          "title": "@l10n:gmail.folderdelete",
+          "fields": [
+            "status",
+            "reason",
+            "retryAfter"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:field.status"
+            },
+            "reason": {
+              "label": "@l10n:field.reason"
+            },
+            "retryAfter": {
+              "label": "@l10n:field.retryAfter"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:gmail.manual"
+    },
+    {
+      "type": "toggle",
+      "id": "tracking",
+      "title": "@l10n:gmail.tracking"
+    },
+    {
+      "type": "group",
+      "visibleWhen": "tracking",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:gmail.start"
+        },
+        {
+          "type": "input",
+          "id": "checkpoint",
+          "title": "@l10n:gmail.checkpoint"
+        },
+        {
+          "type": "button",
+          "action": "history",
+          "title": "@l10n:gmail.history"
+        },
+        {
+          "type": "result",
+          "action": "history",
+          "title": "@l10n:gmail.history",
+          "fields": [
+            "changed",
+            "unread",
+            "rebuilt",
+            "cursor"
+          ],
+          "columns": {
+            "changed": {
+              "label": "@l10n:gmail.changed"
+            },
+            "unread": {
+              "label": "@l10n:gmail.unread"
+            },
+            "rebuilt": {
+              "label": "@l10n:gmail.rebuilt"
+            },
+            "cursor": {
+              "label": "@l10n:gmail.cursor"
             }
           }
         },
         {
           "type": "text",
-          "text": "@l10n:credential.hint"
+          "text": "@l10n:gmail.reload"
         }
       ]
     }
   ],
   "actions": [
     {
-      "id": "status",
-      "operation": "status",
-      "name": "@l10n:check",
-      "input": {}
+      "id": "history",
+      "operation": "history",
+      "name": "@l10n:gmail.history",
+      "input": {
+        "cursor": "$state.checkpoint"
+      }
     },
     {
       "id": "open",
@@ -641,7 +784,7 @@
     },
     {
       "id": "move",
-      "name": "@l10n:operation.move",
+      "name": "@l10n:gmail.move",
       "operation": "change",
       "input": {
         "id": "$row.id",
@@ -658,6 +801,25 @@
         "id": "$row.id",
         "version": "$row.version"
       }
+    },
+    {
+      "id": "folderrename",
+      "name": "@l10n:gmail.folderrename",
+      "operation": "folderrename",
+      "input": {
+        "id": "$row.id",
+        "version": "$row.version",
+        "name": "$state.newname"
+      }
+    },
+    {
+      "id": "folderdelete",
+      "name": "@l10n:gmail.folderdelete",
+      "operation": "folderdelete",
+      "input": {
+        "id": "$row.id",
+        "version": "$row.version"
+      }
     }
   ],
   "state": {
@@ -670,7 +832,11 @@
     "cursor": "",
     "filters": false,
     "organize": false,
-    "destination": ""
+    "destination": "",
+    "maintenance": false,
+    "newname": "",
+    "tracking": false,
+    "checkpoint": ""
   },
   "dataSources": [
     {
