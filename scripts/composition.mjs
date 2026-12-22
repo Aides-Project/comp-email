@@ -107,6 +107,15 @@ export function compositionExamples(connector,operations) {
     ['compose',{mode:'send'}],['draft',{identity:'other'}],['draft',{subject:'a'.repeat(999)}],
     ['send',{version:''}],['send',{identity:''}],['send',{auto:true}],['reconcile',{retry:true}]
   ]) cases.push({connector,operation,caller:'view',input:{...examples[operation][0],...delta},expect:'deny'})
+  if(connector==='outlook') {
+    for(const [operation,overrides] of [
+      ['identities',{tenant:'other'}],['compose',{origin:'https://example.invalid'}],
+      ['draft',{saveToSentItems:false}],['draft',{uploadUrl:'https://example.invalid'}],
+      ['attach',{contentBytes:'AAAA'}],['send',{access_token:'unexpected'}],['send',{client:'override'}],
+      ['send',{headers:{Prefer:'other'}}],['reconcile',{nextLink:'https://example.invalid'}]
+    ]) cases.push({connector,operation,caller:'view',input:{...examples[operation][0],...overrides},expect:'deny'})
+    cases.push({connector,operation:'send',caller:'view',input:send,output:{...receipt,status:'delivered'},expect:'deny'})
+  }
   for(const status of [...outcomes,'unknown','empty','delivered']) {
     cases.push({connector,operation:'reconcile',caller:'view',input:{operation:'synthetic'},
       output:status==='empty'?{status}:{...receipt,status},expect:status==='delivered'?'deny':'accept'})

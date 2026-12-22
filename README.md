@@ -60,25 +60,42 @@ For Chat, try “Find messages from the design group about the December review i
 
 The widget requires a separately approved read-only refresh rule, network budget and the same account binding. It cannot call a model, read a body or perform a write. A stale count is historical. The manual Gmail connector has no widget or scheduled operation.
 
-## Write a message in Fastmail
+## Connect Outlook.com or Microsoft 365
 
-Use a host and desktop with the v4 editor extension and the trusted Fastmail writer. Other provider pages keep their separate capabilities. The account displayed above the editor is the destination for uploads, remote drafts and submissions. The original email stays at the provider.
+The Outlook writer requires the host’s reviewed Microsoft Entra public client. Registration is pending. The package contains no client credentials or tenant settings. Use delegated consent on the workspace host for a personal or organizational mailbox. If registration is missing, the tenant blocks access or the account changes, stop and review access with the account owner. Never substitute an IMAP account or another tenant.
+
+The host checks the account subject as a lowercase tenant UUID, a colon, and the case-sensitive Graph `/me.id`. The personal tenant ID is `9188040d-6c67-4c5b-b112-36a304b66dad`. Keep this identifier out of the message editor and Chat. Give each account a separate binding and inspect the selected account before working in a combined inbox.
+
+The adapter requests `openid`, `User.Read` and `offline_access` to establish identity and renew access. It chooses the least of these delegated mailbox scopes covering your grants.
+
+| Grant | Microsoft Graph permission |
+| --- | --- |
+| List or refresh headers | Mail.ReadBasic |
+| Read bodies or attachments | Mail.Read |
+| Organize, move to Trash or save drafts | Mail.ReadWrite |
+| Submit a saved draft | Mail.Send in addition to Mail.ReadWrite |
+
+The broader provider permission never grants a separate action in Aides. Authorize each operation on the host. Only Chat search, excerpt and approved single-message changes can use the separate Agent path. The widget reads a saved count. The host tracks changes per folder and rechecks the message version after a move. If the selected version is stale, refresh the original folder and choose the message again. Outlook folder management and permanent message deletion are unavailable.
+
+## Write a message in Fastmail or Outlook
+
+Use a host and desktop with the v4 editor extension and the matching trusted writer. Other provider pages keep their separate capabilities. The account displayed above the editor is the destination for uploads, remote drafts and submissions. The original email stays at the provider.
 
 | Grant | Human action | Boundary |
 | --- | --- | --- |
 | mail.body | Reply, Reply all, Forward | Prepare from a selected message version. Original attachments and blind copies are excluded. |
 | mail.draft | Save on this host, Local drafts | Up to 50 private drafts for this binding. Save a specific revision while the provider is offline. The workspace host and account authorization must remain available. |
 | mail.draft | Save new remote draft, Edit remote draft | Write a new provider copy or open the selected plain-text draft. Opening a message and loading attachments require their own grants. |
-| mail.attachment and host file access | Verify file, Review upload | Select a file or a small directory in the host binding. Grant list and read on the attachments resource. No transfer permission is required. |
-| mail.send | Sending identities, Review and send, Check submission | Check the precise identity and draft, submit once with fresh approval, or inspect an existing receipt. |
+| mail.attachment and host file access | Verify file, Review file or Review upload | Select a file or a small directory in the host binding. Grant list and read on the attachments resource. No transfer permission is required. |
+| mail.send | Sending identities, Review and send, Check submission | Check the precise identity and draft, submit once with fresh approval, or inspect an existing receipt. Outlook submission and reconciliation also require mail.draft. |
 
 1. Open Compose. Start a new message, or enter a sender address first and choose a reply action on the original row. For sending, turn on Choose a sending identity and select an address before saving the remote draft. Verify the From field. Type plain addresses separated by commas. Never put a line break in a header. Suggested Reply-To or Bcc entries require manual entry.
-2. Enter a plain-text message. For attachments, choose from the granted host files, verify a file and review its upload separately. The list shows the first 100 files. Select a single file to avoid ambiguity. Up to five files of at most 8 MiB each are supported. Delete a comma-separated reference to detach it from this draft. Removing a reference cannot undo a completed upload.
+2. Enter a plain-text message. For attachments, choose from the granted host files, verify each file and review it separately. The list shows the first 100 files. Select one file at a time, up to five files. Fastmail uploads each reviewed file immediately, with an 8 MiB limit per file. Outlook checks the file on the host and uploads it only when saving a remote draft. The combined Outlook limit is 2 MiB. Delete a comma-separated reference to detach it from this draft. Removing a reference cannot undo a completed upload.
 3. Save on this host for a private local copy. Open Local drafts to edit it. Local saves are scoped to the current account, Area and binding generation. Keep any needed text before changing or revoking a binding. They never enter an automatic upload queue. The generic service contract conservatively labels these operations outbound even when the local handler performs no provider request.
-4. To write a remote copy, explicitly choose Save new remote draft. To resume one, use the folder filter to find Drafts and choose Edit remote draft on the selected message. Save again after reopening or making any edit. This creates another copy and leaves the previous one intact. If a reference expires after a restart, select the original or file again. Never substitute a different message on a conflict.
+4. To write a remote copy, explicitly choose Save new remote draft. To resume one, use the folder filter to find Drafts and choose Edit remote draft on the selected message. Outlook requires a plain-text draft saved and verified through this binding. Save again after reopening or making any edit. This creates another copy and leaves the previous one intact. If a reference expires after a restart, select the original or file again. Never substitute a different message on a conflict.
 5. Review and send is a second approval. Confirm the account, original and Reply-To, identity, expanded To, Cc and Bcc lists, subject, final text and attachment names, sizes and digests. Refuse unexpected requests. A draft approval cannot submit mail. No Chat, widget, script or background route can perform these steps.
-6. Keep the submission ID. After a lost connection, reopen Submission history and check that ID or leave it blank for the latest submission in the same binding. Accepted means submitted to the service. Verified additionally confirms the Sent copy. Neither proves delivery to recipients. A rejected operation was refused. An unknown or missing record requires independent verification. Never retry an uncertain submission.
+6. Keep the submission ID. After a lost connection, reopen Submission history and check that ID or leave it blank for the latest submission in the same binding. Accepted means the service has accepted the submission, as with a Graph HTTP 202. Check by submission ID for Verified, which confirms the Sent copy. Neither proves delivery to recipients. A rejected operation was refused. An unknown or missing record requires independent verification. Never retry an uncertain submission.
 
 ### Development boundaries
 
-The declarations describe a shared host contract. They cannot implement a provider protocol or authorize a service. Only registered, verified host routes can execute. This revision does not provide recursive folder deletion, permanent deletion of messages or automatic attachment forwarding. The shared editor is enabled only for Fastmail. Never treat a missing route or account as a fallback to a different provider. Update the authoring scripts and regenerate before changing shared controls. Keep all fixtures outside the ZIP.
+The declarations describe a shared host contract. They cannot implement a provider protocol or authorize a service. Only registered, verified host routes can execute. This revision does not provide recursive folder deletion, permanent deletion of messages or automatic attachment forwarding. Only Fastmail and Outlook use the shared editor in this revision. Before rolling back to a reader-only version, disable writer operations, retain local drafts and resolve pending receipts. Never treat a missing route or account as a fallback to a different provider. Update the authoring scripts and regenerate before changing shared controls. Keep all fixtures outside the ZIP.

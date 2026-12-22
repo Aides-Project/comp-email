@@ -6722,6 +6722,182 @@
   },
   {
     "connector": "outlook",
+    "operation": "identities",
+    "caller": "view",
+    "input": {
+      "tenant": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "compose",
+    "caller": "view",
+    "input": {
+      "id": "remote",
+      "version": "v2",
+      "mode": "reply",
+      "from": "writer@example.invalid",
+      "origin": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "saveToSentItems": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "uploadUrl": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "attach",
+    "caller": "view",
+    "input": {
+      "resource": "attachments",
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Plan.txt",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "contentBytes": "AAAA"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "send",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "identity": "selected",
+      "access_token": "unexpected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "send",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "identity": "selected",
+      "client": "override"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "send",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "identity": "selected",
+      "headers": {
+        "Prefer": "other"
+      }
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "reconcile",
+    "caller": "view",
+    "input": {
+      "nextLink": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "send",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "",
+      "bcc": "",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "",
+      "sourceTitle": "",
+      "attachments": "",
+      "id": "remote",
+      "version": "v2",
+      "identity": "selected"
+    },
+    "output": {
+      "operation": "synthetic",
+      "status": "delivered",
+      "filed": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
     "operation": "reconcile",
     "caller": "view",
     "input": {
