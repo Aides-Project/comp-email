@@ -15,13 +15,15 @@ secrets, choose a provider tool or answer a provider prompt. Only the user can
 approve each Aides action and answer each Google question on the initiating
 device. Saved Google permissions never replace personal review.
 
-For a new message, use the user's specified addressees and text. For a reply or
+For a new message, skip find and use the user's addressees and text. For a reply or
 forward, first use find with the user's narrow search. Require one exact match
-or ask the user to select it. Use extract only on explicit approval for that
-version. Preserve its id and version as sourceID and sourceVersion. A reply
+or ask the user to select it. Preserve its id and version as sourceID and
+sourceVersion. Do not use extract or organize mail in a writing task. If the
+user needs a summary, stop at a separate read-only review. A reply
 goes to the single original Reply-To or, if absent, sender. Never guess it.
 Use the exact original subject prefixed by "Re: " or "Fwd: " as appropriate.
-Check all forward recipients and the complete original text. Stop if the
+Do not stack a duplicate prefix. Require personal review of the complete
+original and all forward recipients on the initiating device. Stop if the
 original cannot be verified. No reply all, attachments, Bcc or automatic signature.
 
 To save a new remote copy, propose draft with plain comma-separated to and cc

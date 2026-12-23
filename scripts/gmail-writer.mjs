@@ -2,9 +2,9 @@
 const text=(maxLength,minLength=1)=>({type:'string',minLength,maxLength})
 const object=(properties,required=Object.keys(properties))=>({type:'object',properties,required,additionalProperties:false})
 const draft={id:text(1024),version:text(1024)}
-const withOriginal={...draft,sourceID:text(4096),sourceVersion:text(4096)}
+const withOriginal={...draft,sourceID:text(1024),sourceVersion:text(512)}
 const message={to:text(1024),cc:text(1024,0),subject:text(998),body:text(4096)}
-const receipt={status:{type:'string',enum:['verified','accepted','rateLimited']},retryAfter:{type:'integer',minimum:0}}
+const receipt=status=>({status:{type:'string',enum:[status,'rateLimited']},retryAfter:{type:'integer',minimum:0}})
 const saving='mail.agent, mail.list, mail.draft'
 const sending=saving+', mail.send'
 const original=sending+', mail.body'
@@ -16,7 +16,7 @@ export function gmailWrites() {
     return {
       id,name,aliases:[alias],
       description:scope+' and approved model access. Requires personal approval each time. '+instructions,
-      input:object(input),output:object(save?{...receipt,...draft}:receipt,['status']),
+      input:object(input),output:object(save?{...receipt('verified'),...draft}:receipt('accepted'),['status']),
       connection:connector,effects:['create','outbound'],availability:['agent'],
       execution:{adapter:'host',version:1,capability:'service',action:save?'create':'send',profile:{id:connector}}
     }
@@ -57,7 +57,7 @@ export function gmailWriteExamples() {
       'from','replyTo','replyAll','attachments','includeSignature',...(op.id==='draft'?['id','version']:['to','cc','subject','body']),
       ...(input.sourceID?[]:['sourceID','sourceVersion'])])
       cases.push({...deny,input:{...input,[key]:'override'}})
-    for(const extra of [{status:'delivered'},{retryAfter:-1},{body:'private'},{access_token:'private'},
+    for(const extra of [{status:'delivered'},{status:op.id==='draft'?'accepted':'verified'},{retryAfter:-1},{body:'private'},{access_token:'private'},
       {requestState:'private'},{inputResponses:[]},...(op.id==='draft'?[{id:''},{version:''}]:[{...pin}])])
       cases.push({...deny,output:{...output,...extra}})
   }
