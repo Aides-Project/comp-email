@@ -304,15 +304,13 @@
           },
           "source": {
             "type": "string",
-            "enum": [
-              ""
-            ]
+            "minLength": 0,
+            "maxLength": 8192
           },
           "sourceTitle": {
             "type": "string",
-            "enum": [
-              ""
-            ]
+            "minLength": 0,
+            "maxLength": 8192
           },
           "attachments": {
             "type": "string",
@@ -402,15 +400,13 @@
           },
           "source": {
             "type": "string",
-            "enum": [
-              ""
-            ]
+            "minLength": 0,
+            "maxLength": 8192
           },
           "sourceTitle": {
             "type": "string",
-            "enum": [
-              ""
-            ]
+            "minLength": 0,
+            "maxLength": 8192
           },
           "attachments": {
             "type": "string",
@@ -825,15 +821,13 @@
           },
           "source": {
             "type": "string",
-            "enum": [
-              ""
-            ]
+            "minLength": 0,
+            "maxLength": 8192
           },
           "sourceTitle": {
             "type": "string",
-            "enum": [
-              ""
-            ]
+            "minLength": 0,
+            "maxLength": 8192
           },
           "attachments": {
             "type": "string",
@@ -911,15 +905,13 @@
           },
           "source": {
             "type": "string",
-            "enum": [
-              ""
-            ]
+            "minLength": 0,
+            "maxLength": 8192
           },
           "sourceTitle": {
             "type": "string",
-            "enum": [
-              ""
-            ]
+            "minLength": 0,
+            "maxLength": 8192
           },
           "attachments": {
             "type": "string",
@@ -1024,15 +1016,13 @@
           },
           "source": {
             "type": "string",
-            "enum": [
-              ""
-            ]
+            "minLength": 0,
+            "maxLength": 8192
           },
           "sourceTitle": {
             "type": "string",
-            "enum": [
-              ""
-            ]
+            "minLength": 0,
+            "maxLength": 8192
           },
           "attachments": {
             "type": "string",

@@ -72,12 +72,6 @@ for(const [id,origin] of [['smtp','https://smtp.invalid'],['icloudsmtp','https:/
     assert.deepEqual(edit.select,{id:'identity',source:'identities',key:'identity',field:'from',target:'from'})
     assert.deepEqual(edit.reset,['identity','attachmentNames'])
     assert.ok(nodes.some(n=>n.type==='picker'&&n.id==='identity'&&n.required))
-    for(const key of ['source','sourceTitle']) {
-      assert.equal(page.state[key],'')
-      assert.ok(!nodes.some(n=>n.id===key))
-      for(const route of ['localdraft','draft','send']) assert.deepEqual(op(route).input.properties[key].enum,[''])
-      for(const route of ['localopen','draft']) assert.deepEqual(op(route).output.properties[key].enum,[''])
-    }
     assert.equal(op('draft').execution.action,'create')
     assert.equal(op('send').execution.action,'send')
     assert.deepEqual(action('send').input,{id:'$result.id',version:'$result.version',identity:'$state.identity',...data})
@@ -87,6 +81,26 @@ for(const [id,origin] of [['smtp','https://smtp.invalid'],['icloudsmtp','https:/
     assert.deepEqual(op('send').output.properties.status.enum,['accepted','rejected'])
     assert.ok(!read('component').skills[0].optionalRequires.includes('connector:'+id))
     assert.ok(!read('component').widgets.some(w=>w.id===id))
+  })
+  test(id+' keeps the IMAP original and display title together from local drafts through staging and submission',()=>{
+    const {page,nodes,op,action}=editor(id)
+    const receiving=read('connector/'+(id==='smtp'?'imap':'icloud'))
+    const original=receiving.operations.find(o=>o.id==='compose').output
+    for(const key of ['source','sourceTitle']) {
+      assert.equal(page.state[key],'')
+      assert.ok(!nodes.some(n=>n.id===key))
+      assert.deepEqual(original.properties[key],{type:'string',minLength:0,maxLength:8192})
+      for(const route of ['localdraft','draft','send']) {
+        assert.equal(action(route).input[key],'$state.'+key)
+        assert.ok(op(route).input.required.includes(key))
+        assert.deepEqual(op(route).input.properties[key],original.properties[key])
+      }
+      for(const route of ['localopen','draft']) {
+        assert.ok(op(route).output.required.includes(key))
+        assert.deepEqual(op(route).output.properties[key],original.properties[key])
+      }
+      for(const route of ['localdraft','send','reconcile']) assert.ok(!(key in op(route).output.properties))
+    }
   })
   test(id+' shows ordered SMTP codes on submission and read-only lookup without claiming delivery',()=>{
     const {nodes,op,action}=editor(id)
