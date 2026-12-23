@@ -22,7 +22,7 @@ The provider holds remote messages. The workspace host privately stores local dr
 
 ## Development
 
-Use Node.js 24.12 or later. The two workflows retain the verified template pin until compatible host v1 tooling is published. For local development set AIDES_COMPONENT_CLI to the absolute path of a reviewed compatible components/cli/index.mts checkout.
+Use Node.js 24.12 or later. Both workflows pin the same reviewed host v1 tools. For local development set AIDES_COMPONENT_CLI to the absolute path of a reviewed compatible components/cli/index.mts checkout.
 
 ~~~sh
 node scripts/generate.mjs
