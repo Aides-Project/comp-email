@@ -124,6 +124,13 @@
       "visibleWhen": "writing",
       "children": [
         {
+          "type": "text",
+          "text": "@l10n:writer.original",
+          "arguments": {
+            "title": "$state.sourceTitle"
+          }
+        },
+        {
           "type": "picker",
           "id": "identity",
           "title": "@l10n:writer.field.identity",

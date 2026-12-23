@@ -5675,7 +5675,7 @@
   },
   {
     "connector": "icloudsmtp",
-    "operation": "draft",
+    "operation": "localdraft",
     "caller": "view",
     "input": {
       "from": "writer@example.invalid",
@@ -5685,8 +5685,392 @@
       "replyTo": "",
       "subject": "Plan",
       "body": "A draft",
-      "source": "imap",
-      "sourceTitle": "",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "output": {
+      "status": "verified",
+      "local": "local",
+      "revision": "r2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloudsmtp",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": 42,
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "output": {
+      "status": "verified",
+      "local": "local",
+      "revision": "r2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloudsmtp",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": 42,
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "output": {
+      "status": "verified",
+      "local": "local",
+      "revision": "r2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloudsmtp",
+    "operation": "localdraft",
+    "caller": "agent",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "output": {
+      "status": "verified",
+      "local": "local",
+      "revision": "r2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloudsmtp",
+    "operation": "localdraft",
+    "caller": "widget",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "output": {
+      "status": "verified",
+      "local": "local",
+      "revision": "r2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloudsmtp",
+    "operation": "localdraft",
+    "caller": "automation",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "output": {
+      "status": "verified",
+      "local": "local",
+      "revision": "r2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloudsmtp",
+    "operation": "localdraft",
+    "caller": "script",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "output": {
+      "status": "verified",
+      "local": "local",
+      "revision": "r2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloudsmtp",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "local": "",
+      "revision": "",
+      "sourceBinding": "other"
+    },
+    "output": {
+      "status": "verified",
+      "local": "local",
+      "revision": "r2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloudsmtp",
+    "operation": "localopen",
+    "caller": "view",
+    "input": {
+      "local": "local",
+      "revision": "r2"
+    },
+    "output": {
+      "status": "ok",
+      "local": "local",
+      "revision": "r2",
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": ""
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloudsmtp",
+    "operation": "localopen",
+    "caller": "view",
+    "input": {
+      "local": "local",
+      "revision": "r2"
+    },
+    "output": {
+      "status": "ok",
+      "local": "local",
+      "revision": "r2",
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": 42,
+      "sourceTitle": "Plan · 会议",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloudsmtp",
+    "operation": "localopen",
+    "caller": "view",
+    "input": {
+      "local": "local",
+      "revision": "r2"
+    },
+    "output": {
+      "status": "ok",
+      "local": "local",
+      "revision": "r2",
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": 42,
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloudsmtp",
+    "operation": "localopen",
+    "caller": "agent",
+    "input": {
+      "local": "local",
+      "revision": "r2"
+    },
+    "output": {
+      "status": "ok",
+      "local": "local",
+      "revision": "r2",
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloudsmtp",
+    "operation": "localopen",
+    "caller": "widget",
+    "input": {
+      "local": "local",
+      "revision": "r2"
+    },
+    "output": {
+      "status": "ok",
+      "local": "local",
+      "revision": "r2",
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloudsmtp",
+    "operation": "localopen",
+    "caller": "automation",
+    "input": {
+      "local": "local",
+      "revision": "r2"
+    },
+    "output": {
+      "status": "ok",
+      "local": "local",
+      "revision": "r2",
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloudsmtp",
+    "operation": "localopen",
+    "caller": "script",
+    "input": {
+      "local": "local",
+      "revision": "r2"
+    },
+    "output": {
+      "status": "ok",
+      "local": "local",
+      "revision": "r2",
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloudsmtp",
+    "operation": "localopen",
+    "caller": "view",
+    "input": {
+      "local": "local",
+      "revision": "r2",
+      "sourceBinding": "other"
+    },
+    "output": {
+      "status": "ok",
+      "local": "local",
+      "revision": "r2",
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
       "attachments": ""
     },
     "expect": "deny"
@@ -5703,15 +6087,30 @@
       "replyTo": "",
       "subject": "Plan",
       "body": "A draft",
-      "source": "",
-      "sourceTitle": "imap",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
       "attachments": ""
     },
-    "expect": "deny"
+    "output": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "id": "stage",
+      "version": "v2",
+      "status": "verified"
+    },
+    "expect": "accept"
   },
   {
     "connector": "icloudsmtp",
-    "operation": "localdraft",
+    "operation": "draft",
     "caller": "view",
     "input": {
       "from": "writer@example.invalid",
@@ -5721,17 +6120,30 @@
       "replyTo": "",
       "subject": "Plan",
       "body": "A draft",
-      "source": "imap",
-      "sourceTitle": "",
+      "source": 42,
+      "sourceTitle": "Plan · 会议",
+      "attachments": ""
+    },
+    "output": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
       "attachments": "",
-      "local": "",
-      "revision": ""
+      "id": "stage",
+      "version": "v2",
+      "status": "verified"
     },
     "expect": "deny"
   },
   {
     "connector": "icloudsmtp",
-    "operation": "localdraft",
+    "operation": "draft",
     "caller": "view",
     "input": {
       "from": "writer@example.invalid",
@@ -5741,11 +6153,256 @@
       "replyTo": "",
       "subject": "Plan",
       "body": "A draft",
-      "source": "",
-      "sourceTitle": "imap",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": ""
+    },
+    "output": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": 42,
+      "sourceTitle": "Plan · 会议",
       "attachments": "",
-      "local": "",
-      "revision": ""
+      "id": "stage",
+      "version": "v2",
+      "status": "verified"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloudsmtp",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": 42,
+      "attachments": ""
+    },
+    "output": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "id": "stage",
+      "version": "v2",
+      "status": "verified"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloudsmtp",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": ""
+    },
+    "output": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": 42,
+      "attachments": "",
+      "id": "stage",
+      "version": "v2",
+      "status": "verified"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloudsmtp",
+    "operation": "draft",
+    "caller": "agent",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": ""
+    },
+    "output": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "id": "stage",
+      "version": "v2",
+      "status": "verified"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloudsmtp",
+    "operation": "draft",
+    "caller": "widget",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": ""
+    },
+    "output": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "id": "stage",
+      "version": "v2",
+      "status": "verified"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloudsmtp",
+    "operation": "draft",
+    "caller": "automation",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": ""
+    },
+    "output": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "id": "stage",
+      "version": "v2",
+      "status": "verified"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloudsmtp",
+    "operation": "draft",
+    "caller": "script",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": ""
+    },
+    "output": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "id": "stage",
+      "version": "v2",
+      "status": "verified"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloudsmtp",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "sourceBinding": "other"
+    },
+    "output": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "id": "stage",
+      "version": "v2",
+      "status": "verified"
     },
     "expect": "deny"
   },
@@ -5761,12 +6418,55 @@
       "replyTo": "",
       "subject": "Plan",
       "body": "A draft",
-      "source": "imap",
-      "sourceTitle": "",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
       "attachments": "",
       "id": "stage",
       "version": "v2",
       "identity": "selected"
+    },
+    "output": {
+      "operation": "synthetic",
+      "status": "accepted",
+      "filed": false,
+      "recipients": [
+        250,
+        550,
+        251
+      ],
+      "code": 250
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloudsmtp",
+    "operation": "send",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": 42,
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "id": "stage",
+      "version": "v2",
+      "identity": "selected"
+    },
+    "output": {
+      "operation": "synthetic",
+      "status": "accepted",
+      "filed": false,
+      "recipients": [
+        250,
+        550,
+        251
+      ],
+      "code": 250
     },
     "expect": "deny"
   },
@@ -5782,12 +6482,184 @@
       "replyTo": "",
       "subject": "Plan",
       "body": "A draft",
-      "source": "",
-      "sourceTitle": "imap",
+      "source": "opaque-original",
+      "sourceTitle": 42,
       "attachments": "",
       "id": "stage",
       "version": "v2",
       "identity": "selected"
+    },
+    "output": {
+      "operation": "synthetic",
+      "status": "accepted",
+      "filed": false,
+      "recipients": [
+        250,
+        550,
+        251
+      ],
+      "code": 250
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloudsmtp",
+    "operation": "send",
+    "caller": "agent",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "id": "stage",
+      "version": "v2",
+      "identity": "selected"
+    },
+    "output": {
+      "operation": "synthetic",
+      "status": "accepted",
+      "filed": false,
+      "recipients": [
+        250,
+        550,
+        251
+      ],
+      "code": 250
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloudsmtp",
+    "operation": "send",
+    "caller": "widget",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "id": "stage",
+      "version": "v2",
+      "identity": "selected"
+    },
+    "output": {
+      "operation": "synthetic",
+      "status": "accepted",
+      "filed": false,
+      "recipients": [
+        250,
+        550,
+        251
+      ],
+      "code": 250
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloudsmtp",
+    "operation": "send",
+    "caller": "automation",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "id": "stage",
+      "version": "v2",
+      "identity": "selected"
+    },
+    "output": {
+      "operation": "synthetic",
+      "status": "accepted",
+      "filed": false,
+      "recipients": [
+        250,
+        550,
+        251
+      ],
+      "code": 250
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloudsmtp",
+    "operation": "send",
+    "caller": "script",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "id": "stage",
+      "version": "v2",
+      "identity": "selected"
+    },
+    "output": {
+      "operation": "synthetic",
+      "status": "accepted",
+      "filed": false,
+      "recipients": [
+        250,
+        550,
+        251
+      ],
+      "code": 250
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "icloudsmtp",
+    "operation": "send",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "id": "stage",
+      "version": "v2",
+      "identity": "selected",
+      "sourceBinding": "other"
+    },
+    "output": {
+      "operation": "synthetic",
+      "status": "accepted",
+      "filed": false,
+      "recipients": [
+        250,
+        550,
+        251
+      ],
+      "code": 250
     },
     "expect": "deny"
   },
@@ -8690,7 +9562,7 @@
   },
   {
     "connector": "smtp",
-    "operation": "draft",
+    "operation": "localdraft",
     "caller": "view",
     "input": {
       "from": "writer@example.invalid",
@@ -8700,8 +9572,392 @@
       "replyTo": "",
       "subject": "Plan",
       "body": "A draft",
-      "source": "imap",
-      "sourceTitle": "",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "output": {
+      "status": "verified",
+      "local": "local",
+      "revision": "r2"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "smtp",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": 42,
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "output": {
+      "status": "verified",
+      "local": "local",
+      "revision": "r2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "smtp",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": 42,
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "output": {
+      "status": "verified",
+      "local": "local",
+      "revision": "r2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "smtp",
+    "operation": "localdraft",
+    "caller": "agent",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "output": {
+      "status": "verified",
+      "local": "local",
+      "revision": "r2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "smtp",
+    "operation": "localdraft",
+    "caller": "widget",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "output": {
+      "status": "verified",
+      "local": "local",
+      "revision": "r2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "smtp",
+    "operation": "localdraft",
+    "caller": "automation",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "output": {
+      "status": "verified",
+      "local": "local",
+      "revision": "r2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "smtp",
+    "operation": "localdraft",
+    "caller": "script",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "local": "",
+      "revision": ""
+    },
+    "output": {
+      "status": "verified",
+      "local": "local",
+      "revision": "r2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "smtp",
+    "operation": "localdraft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "local": "",
+      "revision": "",
+      "sourceBinding": "other"
+    },
+    "output": {
+      "status": "verified",
+      "local": "local",
+      "revision": "r2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "smtp",
+    "operation": "localopen",
+    "caller": "view",
+    "input": {
+      "local": "local",
+      "revision": "r2"
+    },
+    "output": {
+      "status": "ok",
+      "local": "local",
+      "revision": "r2",
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": ""
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "smtp",
+    "operation": "localopen",
+    "caller": "view",
+    "input": {
+      "local": "local",
+      "revision": "r2"
+    },
+    "output": {
+      "status": "ok",
+      "local": "local",
+      "revision": "r2",
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": 42,
+      "sourceTitle": "Plan · 会议",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "smtp",
+    "operation": "localopen",
+    "caller": "view",
+    "input": {
+      "local": "local",
+      "revision": "r2"
+    },
+    "output": {
+      "status": "ok",
+      "local": "local",
+      "revision": "r2",
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": 42,
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "smtp",
+    "operation": "localopen",
+    "caller": "agent",
+    "input": {
+      "local": "local",
+      "revision": "r2"
+    },
+    "output": {
+      "status": "ok",
+      "local": "local",
+      "revision": "r2",
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "smtp",
+    "operation": "localopen",
+    "caller": "widget",
+    "input": {
+      "local": "local",
+      "revision": "r2"
+    },
+    "output": {
+      "status": "ok",
+      "local": "local",
+      "revision": "r2",
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "smtp",
+    "operation": "localopen",
+    "caller": "automation",
+    "input": {
+      "local": "local",
+      "revision": "r2"
+    },
+    "output": {
+      "status": "ok",
+      "local": "local",
+      "revision": "r2",
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "smtp",
+    "operation": "localopen",
+    "caller": "script",
+    "input": {
+      "local": "local",
+      "revision": "r2"
+    },
+    "output": {
+      "status": "ok",
+      "local": "local",
+      "revision": "r2",
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "smtp",
+    "operation": "localopen",
+    "caller": "view",
+    "input": {
+      "local": "local",
+      "revision": "r2",
+      "sourceBinding": "other"
+    },
+    "output": {
+      "status": "ok",
+      "local": "local",
+      "revision": "r2",
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
       "attachments": ""
     },
     "expect": "deny"
@@ -8718,15 +9974,30 @@
       "replyTo": "",
       "subject": "Plan",
       "body": "A draft",
-      "source": "",
-      "sourceTitle": "imap",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
       "attachments": ""
     },
-    "expect": "deny"
+    "output": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "id": "stage",
+      "version": "v2",
+      "status": "verified"
+    },
+    "expect": "accept"
   },
   {
     "connector": "smtp",
-    "operation": "localdraft",
+    "operation": "draft",
     "caller": "view",
     "input": {
       "from": "writer@example.invalid",
@@ -8736,17 +10007,30 @@
       "replyTo": "",
       "subject": "Plan",
       "body": "A draft",
-      "source": "imap",
-      "sourceTitle": "",
+      "source": 42,
+      "sourceTitle": "Plan · 会议",
+      "attachments": ""
+    },
+    "output": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
       "attachments": "",
-      "local": "",
-      "revision": ""
+      "id": "stage",
+      "version": "v2",
+      "status": "verified"
     },
     "expect": "deny"
   },
   {
     "connector": "smtp",
-    "operation": "localdraft",
+    "operation": "draft",
     "caller": "view",
     "input": {
       "from": "writer@example.invalid",
@@ -8756,11 +10040,256 @@
       "replyTo": "",
       "subject": "Plan",
       "body": "A draft",
-      "source": "",
-      "sourceTitle": "imap",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": ""
+    },
+    "output": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": 42,
+      "sourceTitle": "Plan · 会议",
       "attachments": "",
-      "local": "",
-      "revision": ""
+      "id": "stage",
+      "version": "v2",
+      "status": "verified"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "smtp",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": 42,
+      "attachments": ""
+    },
+    "output": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "id": "stage",
+      "version": "v2",
+      "status": "verified"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "smtp",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": ""
+    },
+    "output": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": 42,
+      "attachments": "",
+      "id": "stage",
+      "version": "v2",
+      "status": "verified"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "smtp",
+    "operation": "draft",
+    "caller": "agent",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": ""
+    },
+    "output": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "id": "stage",
+      "version": "v2",
+      "status": "verified"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "smtp",
+    "operation": "draft",
+    "caller": "widget",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": ""
+    },
+    "output": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "id": "stage",
+      "version": "v2",
+      "status": "verified"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "smtp",
+    "operation": "draft",
+    "caller": "automation",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": ""
+    },
+    "output": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "id": "stage",
+      "version": "v2",
+      "status": "verified"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "smtp",
+    "operation": "draft",
+    "caller": "script",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": ""
+    },
+    "output": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "id": "stage",
+      "version": "v2",
+      "status": "verified"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "smtp",
+    "operation": "draft",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "sourceBinding": "other"
+    },
+    "output": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "id": "stage",
+      "version": "v2",
+      "status": "verified"
     },
     "expect": "deny"
   },
@@ -8776,12 +10305,55 @@
       "replyTo": "",
       "subject": "Plan",
       "body": "A draft",
-      "source": "imap",
-      "sourceTitle": "",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
       "attachments": "",
       "id": "stage",
       "version": "v2",
       "identity": "selected"
+    },
+    "output": {
+      "operation": "synthetic",
+      "status": "accepted",
+      "filed": false,
+      "recipients": [
+        250,
+        550,
+        251
+      ],
+      "code": 250
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "smtp",
+    "operation": "send",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": 42,
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "id": "stage",
+      "version": "v2",
+      "identity": "selected"
+    },
+    "output": {
+      "operation": "synthetic",
+      "status": "accepted",
+      "filed": false,
+      "recipients": [
+        250,
+        550,
+        251
+      ],
+      "code": 250
     },
     "expect": "deny"
   },
@@ -8797,12 +10369,184 @@
       "replyTo": "",
       "subject": "Plan",
       "body": "A draft",
-      "source": "",
-      "sourceTitle": "imap",
+      "source": "opaque-original",
+      "sourceTitle": 42,
       "attachments": "",
       "id": "stage",
       "version": "v2",
       "identity": "selected"
+    },
+    "output": {
+      "operation": "synthetic",
+      "status": "accepted",
+      "filed": false,
+      "recipients": [
+        250,
+        550,
+        251
+      ],
+      "code": 250
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "smtp",
+    "operation": "send",
+    "caller": "agent",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "id": "stage",
+      "version": "v2",
+      "identity": "selected"
+    },
+    "output": {
+      "operation": "synthetic",
+      "status": "accepted",
+      "filed": false,
+      "recipients": [
+        250,
+        550,
+        251
+      ],
+      "code": 250
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "smtp",
+    "operation": "send",
+    "caller": "widget",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "id": "stage",
+      "version": "v2",
+      "identity": "selected"
+    },
+    "output": {
+      "operation": "synthetic",
+      "status": "accepted",
+      "filed": false,
+      "recipients": [
+        250,
+        550,
+        251
+      ],
+      "code": 250
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "smtp",
+    "operation": "send",
+    "caller": "automation",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "id": "stage",
+      "version": "v2",
+      "identity": "selected"
+    },
+    "output": {
+      "operation": "synthetic",
+      "status": "accepted",
+      "filed": false,
+      "recipients": [
+        250,
+        550,
+        251
+      ],
+      "code": 250
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "smtp",
+    "operation": "send",
+    "caller": "script",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "id": "stage",
+      "version": "v2",
+      "identity": "selected"
+    },
+    "output": {
+      "operation": "synthetic",
+      "status": "accepted",
+      "filed": false,
+      "recipients": [
+        250,
+        550,
+        251
+      ],
+      "code": 250
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "smtp",
+    "operation": "send",
+    "caller": "view",
+    "input": {
+      "from": "writer@example.invalid",
+      "to": "reader@example.invalid",
+      "cc": "cc@example.invalid",
+      "bcc": "private@example.invalid",
+      "replyTo": "",
+      "subject": "Plan",
+      "body": "A draft",
+      "source": "opaque-original",
+      "sourceTitle": "Plan · 会议",
+      "attachments": "",
+      "id": "stage",
+      "version": "v2",
+      "identity": "selected",
+      "sourceBinding": "other"
+    },
+    "output": {
+      "operation": "synthetic",
+      "status": "accepted",
+      "filed": false,
+      "recipients": [
+        250,
+        550,
+        251
+      ],
+      "code": 250
     },
     "expect": "deny"
   },

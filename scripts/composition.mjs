@@ -23,8 +23,8 @@ const outcomes = ['verified','accepted','rejected']
 export function composition(provider) {
   const imap=imapWriters.has(provider)
   const smtp=smtpWriters.has(provider)
-  // No original-message handle may enter a send-only binding, including a local draft.
-  const fields=smtp?{...messageFields,source:values(''),sourceTitle:values('')}:messageFields
+  // SMTP receives a host-checked original through the native editor. New messages keep both values empty.
+  const fields=messageFields
   const staged=imap||smtp||provider==='outlook'||provider==='gmail'
   const submission=staged?'mail.send and mail.draft':'mail.send'
   const operations=[]
@@ -155,10 +155,19 @@ export function compositionExamples(connector,operations) {
       ['send',{credentials:'unexpected'}],['send',{raw:'MIME'}],['send',{recipients:['other@example.invalid']}],
       ['send',{filed:true}],['reconcile',{binding:'other'}]
     ]) cases.push({connector,operation,caller:'view',input:{...examples[operation][0],...overrides},expect:'deny'})
-    for(const operation of ['draft','localdraft','send']) {
-      for(const key of ['source','sourceTitle']) {
-        cases.push({connector,operation,caller:'view',input:{...examples[operation][0],[key]:'imap'},expect:'deny'})
+    const original={source:'opaque-original',sourceTitle:'Plan · 会议'}
+    for(const operation of ['localdraft','localopen','draft','send']) {
+      const [request,response]=examples[operation]
+      const input=operation==='localopen'?request:{...request,...original}
+      const output=operation==='localopen'||operation==='draft'?{...response,...original}:response
+      const check={connector,operation,caller:'view',input,output}
+      cases.push({...check,expect:'accept'})
+      for(const key of Object.keys(original)) {
+        if(key in input) cases.push({...check,input:{...input,[key]:42},expect:'deny'})
+        if(key in output) cases.push({...check,output:{...output,[key]:42},expect:'deny'})
       }
+      for(const caller of ['agent','widget','automation','script']) cases.push({...check,caller,expect:'deny'})
+      cases.push({...check,input:{...input,sourceBinding:'other'},expect:'deny'})
     }
     for(const operation of ['send','reconcile']) {
       const check={connector,operation,caller:'view',input:examples[operation][0]}
