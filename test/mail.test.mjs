@@ -139,8 +139,9 @@ test('Gmail human and Agent connections have no shared caller, automatic source 
 })
 
 test('Widget and refresh are independent, scoped to counts, never message lists',()=>{
-  assert.deepEqual(manifest.widgets.map(w=>w.id),['fastmail','outlook','icloud','imap'])
-  for (const {entry,id,requires} of manifest.widgets) {
+  const unread=manifest.widgets.filter(w=>!w.id.includes('-'))
+  assert.deepEqual(unread.map(w=>w.id),['fastmail','outlook','icloud','imap'])
+  for (const {entry,id,requires} of unread) {
     const widget=read('component/'+entry)
     assert.deepEqual(requires,['connector:'+id])
     assert.equal(widget.target,id)

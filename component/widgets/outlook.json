@@ -1,7 +1,7 @@
 {
   "presentationVersion": 4,
-  "emptyState": "@l10n:empty",
-  "errorState": "@l10n:error",
+  "emptyState": "@l10n:counts.empty",
+  "errorState": "@l10n:counts.error",
   "title": "@l10n:widget.outlook.name",
   "accessibility": "@l10n:widget.outlook.name",
   "target": "outlook",

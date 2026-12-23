@@ -39,3 +39,47 @@ test('Every additional count needs its own scope and only permits a bound widget
     }
   }
 })
+
+test('Each widget shows one count, its account and snapshot age and reopens its own inbox',()=>{
+  const preview=JSON.parse(readFileSync('test/fixtures/preview.json'))
+  const ids=providers.flatMap(id=>[id,...metrics.map(key=>id+'-'+key)])
+  assert.deepEqual(manifest.widgets.map(w=>w.id).sort(),ids.sort())
+  for (const {id,entry,requires} of manifest.widgets) {
+    const [provider,source='snapshot']=id.split('-')
+    const widget=read(entry)
+    assert.deepEqual(requires,['connector:'+provider])
+    assert.equal(widget.target,provider)
+    assert.deepEqual(manifest.views.find(v=>v.id===provider).requires,requires)
+    assert.equal(widget.title,'@l10n:widget.'+id+'.name')
+    assert.equal(widget.accessibility,widget.title)
+    assert.deepEqual(widget.dataSources,[{id:source,name:'@l10n:operation.'+source,operation:source,input:{}}])
+    assert.ok(!widget.actions && !widget.refresh)
+    assert.equal(widget.layout[0].type,'binding')
+    const nodes=widget.layout.flatMap(node=>node.children??[node])
+    assert.ok(nodes.every(n=>['binding','stat','text'].includes(n.type)&&!n.action&&!n.reference))
+    const columns=nodes.filter(n=>n.source)
+    assert.ok(columns.every(n=>n.source===source))
+    const field=source==='snapshot'?'unread':'count'
+    assert.deepEqual(columns.flatMap(n=>n.fields),[field,'updated','stale','status','reason'])
+    assert.equal(columns[0].type,'stat')
+    assert.equal(columns[1].columns.updated.format,'dateTime')
+    assert.equal(columns[1].columns.updated.timeZone,'local')
+    const sample=preview[source]
+    assert.ok(Number.isInteger(sample[field]) && sample[field]>=0 && Date.parse(sample.updated))
+    assert.equal(typeof sample.stale,'boolean')
+    if(source==='snapshot') continue
+    assert.ok(nodes.some(n=>n.text==='@l10n:counts.scope'))
+    assert.ok(nodes.some(n=>n.text==='@l10n:counts.'+source))
+    assert.equal(columns[0].title,'@l10n:operation.'+source)
+  }
+})
+
+test('Both languages disclose the batch limit, reply marker and refresh day boundary',()=>{
+  for(const locale of ['en','zh-Hans']) {
+    const dict=read('locales/'+locale+'.json')
+    assert.match(dict['counts.scope'],/50.*partial/i)
+    assert.match(dict['counts.important'],/starred or flagged|星标或跟进旗标/i)
+    assert.match(dict['counts.pending'],/unread.*Sent mail is not checked|未读.*未核对已发送/)
+    assert.match(dict['counts.today'],/time zone.*midnight|时区.*跨日/)
+  }
+})

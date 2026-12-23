@@ -11,3 +11,4 @@
 - Add bilingual IMAP drafting for iCloud and other encrypted accounts. Keep local saves, approved remote appends and attachment review independent from sending.
 - Add separate SMTP accounts with explicit identity selection, host-only staging, fresh submission approval and read-only receipt checks. Show individual recipient codes and the final SMTP response without claiming delivery.
 - Add human-only attachment lists, previews and individually approved copies for five receiving connectors. Keep original names and require a separately granted output folder. Group read status and star options under one picker.
+- Add opt-in important, marked-for-reply and received-today counts to Fastmail, Outlook, iCloud and other IMAP inboxes. Keep the original unread count separate. Show the account, local snapshot time, stale status and first-batch limit in English and Simplified Chinese.

@@ -5,5 +5,8 @@
     {"account":"Studio","subject":"海报定稿和交付时间","sender":"林帆","date":"2026-12-01T14:00:00Z","folder":"Inbox","unread":true,"starred":true,"attachments":1,"id":"m2","version":"v3"},
     {"account":"Studio","subject":"December review","sender":"Design Group","date":"2026-12-01T09:00:00Z","folder":"Inbox","unread":false,"starred":false,"attachments":0,"id":"m3","version":"v2"}
   ]},
+  "important":{"status":"ok","count":1,"updated":"2026-12-02T08:00:00Z","stale":false},
+  "pending":{"status":"partial","count":1,"updated":"2026-12-02T08:00:00Z","stale":false},
+  "today":{"status":"ok","count":1,"updated":"2026-12-02T08:00:00Z","stale":true},
   "snapshot":{"status":"ok","unread":2,"updated":"2026-12-02T08:00:00Z","stale":true}
 }

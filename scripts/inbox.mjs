@@ -147,10 +147,32 @@ export function controls(t,{gmail=false}={}) {
       ]}
     ]
   }
-  return {layout,actions,dataSources,maintenance,state:{...state,filters:false,organize:false,marking:'',destination:'',received:false,incoming:'',attachmentPage:1},
-    widget:{dataSources:[named('snapshot')],layout:[
-      {type:'binding',title:'@l10n:binding'},
-      {type:'stat',title:field('unread'),source:'snapshot',fields:['unread']},
-      ...['updated','stale','status','reason'].map(k=>row({type:'text',text:field(k)},{type:'text',source:'snapshot',...columns([k])}))
-    ]}}
+  const hints={
+    important:['Starred or flagged messages.','已加星标或跟进旗标的邮件。'],
+    pending:['Starred or flagged and unread. Sent mail is not checked.','已加星标或跟进旗标且未读的邮件。未核对已发送邮件。'],
+    today:['Received on the refresh date in the schedule’s time zone. Check the date after midnight.',
+      '按刷新计划的时区统计刷新当天收到的邮件。跨日后请核对更新时间。']
+  }
+  function widget(source,title) {
+    const unread=source==='snapshot'
+    const name=unread?verb(source):title
+    return {
+      emptyState:t('counts.empty','No saved count yet. Check the account’s refresh schedule.','暂无快照，请检查此账户的刷新计划。'),
+      errorState:t('counts.error','Check access to this count and the account’s refresh schedule.','请检查此项统计的授权和账户的刷新计划。'),
+      dataSources:[{id:source,name,operation:source,input:{}}],
+      layout:[
+        {type:'binding',title:'@l10n:binding'},
+        {type:'stat',title:unread?field('unread'):title,source,fields:[unread?'unread':'count']},
+        ...['updated','stale','status','reason'].map(k=>row({type:'text',text:field(k)},{type:'text',source,...columns([k])})),
+        ...(unread?[]:[
+          {type:'text',text:t('counts.'+source,...hints[source])},
+          {type:'text',text:t('counts.scope',
+            'First 50 inbox messages at most. A partial count may miss matches.',
+            '仅统计收件箱首批最多 50 封邮件。状态为 partial 时可能有遗漏。')}
+        ])
+      ]
+    }
+  }
+  return {layout,actions,dataSources,maintenance,widget,
+    state:{...state,filters:false,organize:false,marking:'',destination:'',received:false,incoming:'',attachmentPage:1}}
 }

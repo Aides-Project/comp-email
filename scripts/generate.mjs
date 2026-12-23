@@ -120,7 +120,17 @@ for (const [id,domain,name,local] of providers) {
     const widget={id,name:name+' · unread',entry:'widgets/'+id+'.json',requires:page.requires}
     manifest.widgets.push(widget)
     const caption=label('widget.'+id+'.name',widget.name,local+' · 未读')
-    write('component/'+widget.entry,{...defaults,title:caption,accessibility:caption,target:id,...inbox.widget})
+    write('component/'+widget.entry,{...defaults,title:caption,accessibility:caption,target:id,...inbox.widget('snapshot')})
+    for (const op of countOps) {
+      const key=id+'-'+op.id
+      const nameEN=name+' · '+op.name
+      const nameZH=local+' · '+op.aliases[0]
+      const metric={id:key,name:nameEN,entry:'widgets/'+key+'.json',requires:page.requires}
+      manifest.widgets.push(metric)
+      const title=label('widget.'+key+'.name',nameEN,nameZH)
+      const stat=label('operation.'+op.id,op.name,op.aliases[0])
+      write('component/'+metric.entry,{...defaults,title,accessibility:title,target:id,...inbox.widget(op.id,stat)})
+    }
   }
   write('component/'+entry,{connections:[{id,origin:'https://'+domain}],...(writing?{resources:writing.resources}:{}),operations})
   const check = {connector:id,operation:'status',caller:'view',input:{}}

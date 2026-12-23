@@ -1,0 +1,124 @@
+{
+  "presentationVersion": 4,
+  "emptyState": "@l10n:counts.empty",
+  "errorState": "@l10n:counts.error",
+  "title": "@l10n:widget.imap-today.name",
+  "accessibility": "@l10n:widget.imap-today.name",
+  "target": "imap",
+  "dataSources": [
+    {
+      "id": "today",
+      "name": "@l10n:operation.today",
+      "operation": "today",
+      "input": {}
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:binding"
+    },
+    {
+      "type": "stat",
+      "title": "@l10n:operation.today",
+      "source": "today",
+      "fields": [
+        "count"
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.updated"
+        },
+        {
+          "type": "text",
+          "source": "today",
+          "fields": [
+            "updated"
+          ],
+          "columns": {
+            "updated": {
+              "label": "@l10n:field.updated",
+              "format": "dateTime",
+              "timeZone": "local"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.stale"
+        },
+        {
+          "type": "text",
+          "source": "today",
+          "fields": [
+            "stale"
+          ],
+          "columns": {
+            "stale": {
+              "label": "@l10n:field.stale"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.status"
+        },
+        {
+          "type": "text",
+          "source": "today",
+          "fields": [
+            "status"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:field.status"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.reason"
+        },
+        {
+          "type": "text",
+          "source": "today",
+          "fields": [
+            "reason"
+          ],
+          "columns": {
+            "reason": {
+              "label": "@l10n:field.reason"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:counts.today"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:counts.scope"
+    }
+  ]
+}

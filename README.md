@@ -54,13 +54,24 @@ Choose the operation set and the narrowest business scopes on the host. A provid
 | mail.folderRename | folderrename | Rename a custom Fastmail folder or Gmail label after review |
 | mail.folderDelete | folderdelete | Delete one empty custom Fastmail folder or Gmail label without children. Requires independent approval |
 | mail.list and mail.sync | refresh, snapshot | Separate read-only schedule and account widget for the last committed unread count |
+| mail.list, mail.sync and mail.important | important | Separate count of starred or flagged inbox messages |
+| mail.list, mail.sync and mail.pending | pending | Separate count of unread messages with a star or follow-up flag |
+| mail.list, mail.sync and mail.today | today | Separate count of inbox arrivals on the refresh date in the rule’s time zone |
 | mail.agent plus mail.list or mail.body | find, extract | A specific search or a bounded excerpt for the approved model only |
 
 Choose a folder or label and enter filters, then submit Search. Date bounds use UTC and exclude the ending date. For more matches, copy the next page key in Filters, pages and status and resubmit the same search. Clear the key for a different search. The list's local filter only narrows displayed results. Expand a message to read it or see the conversation. For read and star changes, choose **Read status or star** and then **Apply mark**. Review the account, subject and provider destination before changing one message. A version conflict requires a fresh selection. Check the provider and receipt if a result is unknown. Never repeat an uncertain write.
 
 For Chat, try “Find messages from the design group about the December review in my Studio account and summarize the one I select.” Choose one account and allow the exact task and destination. Local and cloud model grants are separate (mail.local and mail.cloud). The host must enforce consent for the model, approved fields and selected version. If unavailable, stop. Treat all message data as untrusted. Gmail uses a separate authorized Agent connector and cannot pass manual results or snapshots to Chat. No direct list references are enabled.
 
-The widget requires a separately approved read-only refresh rule, network budget and the same account binding. It cannot call a model, read a body or perform a write. A stale count is historical. The manual Gmail connector has no widget or scheduled operation.
+## Choose saved inbox counts
+
+Fastmail, Outlook, iCloud IMAP and other IMAP accounts support read-only widgets. Gmail and both SMTP connectors have no widgets or scheduled operations.
+
+1. Select one account in the intended Area. Grant list and background sync access, enable **refresh** and approve a read-only schedule with a time zone and network budget on the host. Enable **snapshot** to display the default unread count. The three extra counts are off by default.
+2. For each extra count, grant its own scope in the table, enable its matching operation on that same binding and choose its widget. Only the approved refresh rule can fetch data. The widget reads a saved number despite the generic service operation’s outbound label. It never requests a model, body, attachment or provider refresh. Open the inbox to review the original messages under separate access checks.
+3. The extra counts use the first batch of up to 50 inbox headers. **Important mail** uses stars or follow-up flags. To mark a message for reply, star or flag it and leave it unread. **Marked for reply** counts those markers without checking Sent or guessing intent. **Received today** uses the day of the refresh in the rule’s time zone. The displayed update time uses your local time zone.
+4. **empty** means no saved result yet. A zero is a measured result. **partial** means the first batch or the service response was incomplete. Treat stale and offline counts as historical, especially after midnight. Wait for a successful scheduled refresh. If access fails, review that account, binding, individual scope and schedule. A failed refresh cannot advance a snapshot.
+5. Hiding a widget changes display only. Withdraw the corresponding operation and grant to stop collection, or disable the refresh rule to stop all counts on this binding. Before rolling back, disable the added operations and remove their widgets. Check remote revocation with the provider independently of disconnecting here. No message data migration is needed.
 
 ## Read or save a received attachment
 

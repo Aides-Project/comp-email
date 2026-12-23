@@ -123,9 +123,57 @@
       ]
     },
     {
+      "id": "fastmail-important",
+      "name": "Fastmail · Important mail",
+      "entry": "widgets/fastmail-important.json",
+      "requires": [
+        "connector:fastmail"
+      ]
+    },
+    {
+      "id": "fastmail-pending",
+      "name": "Fastmail · Marked for reply",
+      "entry": "widgets/fastmail-pending.json",
+      "requires": [
+        "connector:fastmail"
+      ]
+    },
+    {
+      "id": "fastmail-today",
+      "name": "Fastmail · Received today",
+      "entry": "widgets/fastmail-today.json",
+      "requires": [
+        "connector:fastmail"
+      ]
+    },
+    {
       "id": "outlook",
       "name": "Outlook / Microsoft 365 · unread",
       "entry": "widgets/outlook.json",
+      "requires": [
+        "connector:outlook"
+      ]
+    },
+    {
+      "id": "outlook-important",
+      "name": "Outlook / Microsoft 365 · Important mail",
+      "entry": "widgets/outlook-important.json",
+      "requires": [
+        "connector:outlook"
+      ]
+    },
+    {
+      "id": "outlook-pending",
+      "name": "Outlook / Microsoft 365 · Marked for reply",
+      "entry": "widgets/outlook-pending.json",
+      "requires": [
+        "connector:outlook"
+      ]
+    },
+    {
+      "id": "outlook-today",
+      "name": "Outlook / Microsoft 365 · Received today",
+      "entry": "widgets/outlook-today.json",
       "requires": [
         "connector:outlook"
       ]
@@ -139,9 +187,57 @@
       ]
     },
     {
+      "id": "icloud-important",
+      "name": "iCloud · IMAP · Important mail",
+      "entry": "widgets/icloud-important.json",
+      "requires": [
+        "connector:icloud"
+      ]
+    },
+    {
+      "id": "icloud-pending",
+      "name": "iCloud · IMAP · Marked for reply",
+      "entry": "widgets/icloud-pending.json",
+      "requires": [
+        "connector:icloud"
+      ]
+    },
+    {
+      "id": "icloud-today",
+      "name": "iCloud · IMAP · Received today",
+      "entry": "widgets/icloud-today.json",
+      "requires": [
+        "connector:icloud"
+      ]
+    },
+    {
       "id": "imap",
       "name": "Other IMAP · unread",
       "entry": "widgets/imap.json",
+      "requires": [
+        "connector:imap"
+      ]
+    },
+    {
+      "id": "imap-important",
+      "name": "Other IMAP · Important mail",
+      "entry": "widgets/imap-important.json",
+      "requires": [
+        "connector:imap"
+      ]
+    },
+    {
+      "id": "imap-pending",
+      "name": "Other IMAP · Marked for reply",
+      "entry": "widgets/imap-pending.json",
+      "requires": [
+        "connector:imap"
+      ]
+    },
+    {
+      "id": "imap-today",
+      "name": "Other IMAP · Received today",
+      "entry": "widgets/imap-today.json",
       "requires": [
         "connector:imap"
       ]
