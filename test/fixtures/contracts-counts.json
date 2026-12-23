@@ -1,0 +1,3038 @@
+[
+  {
+    "connector": "fastmail",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "empty"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "partial",
+      "count": 7,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "important",
+    "input": {},
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "important",
+    "input": {},
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "important",
+    "input": {},
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "important",
+    "input": {},
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "important",
+    "input": {
+      "account": "other"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "important",
+    "input": {
+      "limit": 100
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "important",
+    "input": {
+      "refresh": true
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "important",
+    "input": {
+      "timeZone": "UTC"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "important",
+    "input": {
+      "id": "message"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "count": 1
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": -1,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 1.5,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": "1",
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": 1
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "",
+      "stale": false
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "unknown",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "unread": 5
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "items": []
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "subject": "private"
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "body": "private"
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "empty"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "partial",
+      "count": 7,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "pending",
+    "input": {},
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "pending",
+    "input": {},
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "pending",
+    "input": {},
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "pending",
+    "input": {},
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "pending",
+    "input": {
+      "account": "other"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "pending",
+    "input": {
+      "limit": 100
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "pending",
+    "input": {
+      "refresh": true
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "pending",
+    "input": {
+      "timeZone": "UTC"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "pending",
+    "input": {
+      "id": "message"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "count": 1
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": -1,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 1.5,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": "1",
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": 1
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "",
+      "stale": false
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "unknown",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "unread": 5
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "items": []
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "subject": "private"
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "body": "private"
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "empty"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "partial",
+      "count": 7,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "today",
+    "input": {},
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "today",
+    "input": {},
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "today",
+    "input": {},
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "today",
+    "input": {},
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "today",
+    "input": {
+      "account": "other"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "today",
+    "input": {
+      "limit": 100
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "today",
+    "input": {
+      "refresh": true
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "today",
+    "input": {
+      "timeZone": "UTC"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "today",
+    "input": {
+      "id": "message"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "fastmail",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "count": 1
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": -1,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 1.5,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": "1",
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": 1
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "",
+      "stale": false
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "unknown",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "unread": 5
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "items": []
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "subject": "private"
+    }
+  },
+  {
+    "connector": "fastmail",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "body": "private"
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "empty"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "partial",
+      "count": 7,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "important",
+    "input": {},
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "important",
+    "input": {},
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "important",
+    "input": {},
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "important",
+    "input": {},
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "important",
+    "input": {
+      "account": "other"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "important",
+    "input": {
+      "limit": 100
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "important",
+    "input": {
+      "refresh": true
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "important",
+    "input": {
+      "timeZone": "UTC"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "important",
+    "input": {
+      "id": "message"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "count": 1
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": -1,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 1.5,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": "1",
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": 1
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "",
+      "stale": false
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "unknown",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "unread": 5
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "items": []
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "subject": "private"
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "body": "private"
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "empty"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "partial",
+      "count": 7,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "pending",
+    "input": {},
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "pending",
+    "input": {},
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "pending",
+    "input": {},
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "pending",
+    "input": {},
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "pending",
+    "input": {
+      "account": "other"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "pending",
+    "input": {
+      "limit": 100
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "pending",
+    "input": {
+      "refresh": true
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "pending",
+    "input": {
+      "timeZone": "UTC"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "pending",
+    "input": {
+      "id": "message"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "count": 1
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": -1,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 1.5,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": "1",
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": 1
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "",
+      "stale": false
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "unknown",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "unread": 5
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "items": []
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "subject": "private"
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "body": "private"
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "empty"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "partial",
+      "count": 7,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "outlook",
+    "operation": "today",
+    "input": {},
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "today",
+    "input": {},
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "today",
+    "input": {},
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "today",
+    "input": {},
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "today",
+    "input": {
+      "account": "other"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "today",
+    "input": {
+      "limit": 100
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "today",
+    "input": {
+      "refresh": true
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "today",
+    "input": {
+      "timeZone": "UTC"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "today",
+    "input": {
+      "id": "message"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "outlook",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "count": 1
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": -1,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 1.5,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": "1",
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": 1
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "",
+      "stale": false
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "unknown",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "unread": 5
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "items": []
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "subject": "private"
+    }
+  },
+  {
+    "connector": "outlook",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "body": "private"
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "empty"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "partial",
+      "count": 7,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "important",
+    "input": {},
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "important",
+    "input": {},
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "important",
+    "input": {},
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "important",
+    "input": {},
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "important",
+    "input": {
+      "account": "other"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "important",
+    "input": {
+      "limit": 100
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "important",
+    "input": {
+      "refresh": true
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "important",
+    "input": {
+      "timeZone": "UTC"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "important",
+    "input": {
+      "id": "message"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "count": 1
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": -1,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 1.5,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": "1",
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": 1
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "",
+      "stale": false
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "unknown",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "unread": 5
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "items": []
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "subject": "private"
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "body": "private"
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "empty"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "partial",
+      "count": 7,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "pending",
+    "input": {},
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "pending",
+    "input": {},
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "pending",
+    "input": {},
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "pending",
+    "input": {},
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "pending",
+    "input": {
+      "account": "other"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "pending",
+    "input": {
+      "limit": 100
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "pending",
+    "input": {
+      "refresh": true
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "pending",
+    "input": {
+      "timeZone": "UTC"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "pending",
+    "input": {
+      "id": "message"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "count": 1
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": -1,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 1.5,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": "1",
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": 1
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "",
+      "stale": false
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "unknown",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "unread": 5
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "items": []
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "subject": "private"
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "body": "private"
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "empty"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "partial",
+      "count": 7,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "icloud",
+    "operation": "today",
+    "input": {},
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "today",
+    "input": {},
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "today",
+    "input": {},
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "today",
+    "input": {},
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "today",
+    "input": {
+      "account": "other"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "today",
+    "input": {
+      "limit": 100
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "today",
+    "input": {
+      "refresh": true
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "today",
+    "input": {
+      "timeZone": "UTC"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "today",
+    "input": {
+      "id": "message"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "icloud",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "count": 1
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": -1,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 1.5,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": "1",
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": 1
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "",
+      "stale": false
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "unknown",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "unread": 5
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "items": []
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "subject": "private"
+    }
+  },
+  {
+    "connector": "icloud",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "body": "private"
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "empty"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "partial",
+      "count": 7,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "important",
+    "input": {},
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "important",
+    "input": {},
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "important",
+    "input": {},
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "important",
+    "input": {},
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "important",
+    "input": {
+      "account": "other"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "important",
+    "input": {
+      "limit": 100
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "important",
+    "input": {
+      "refresh": true
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "important",
+    "input": {
+      "timeZone": "UTC"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "important",
+    "input": {
+      "id": "message"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "count": 1
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": -1,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 1.5,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": "1",
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": 1
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "",
+      "stale": false
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "unknown",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "unread": 5
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "items": []
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "subject": "private"
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "important",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "body": "private"
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "empty"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "partial",
+      "count": 7,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "pending",
+    "input": {},
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "pending",
+    "input": {},
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "pending",
+    "input": {},
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "pending",
+    "input": {},
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "pending",
+    "input": {
+      "account": "other"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "pending",
+    "input": {
+      "limit": 100
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "pending",
+    "input": {
+      "refresh": true
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "pending",
+    "input": {
+      "timeZone": "UTC"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "pending",
+    "input": {
+      "id": "message"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "count": 1
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": -1,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 1.5,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": "1",
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": 1
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "",
+      "stale": false
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "unknown",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "unread": 5
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "items": []
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "subject": "private"
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "pending",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "body": "private"
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "empty"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "output": {
+      "status": "partial",
+      "count": 7,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "imap",
+    "operation": "today",
+    "input": {},
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "today",
+    "input": {},
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "today",
+    "input": {},
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "today",
+    "input": {},
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "today",
+    "input": {
+      "account": "other"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "today",
+    "input": {
+      "limit": 100
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "today",
+    "input": {
+      "refresh": true
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "today",
+    "input": {
+      "timeZone": "UTC"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "today",
+    "input": {
+      "id": "message"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "imap",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "count": 1
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": -1,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 1.5,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": "1",
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": 1
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "",
+      "stale": false
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "unknown",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "unread": 5
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "items": []
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "subject": "private"
+    }
+  },
+  {
+    "connector": "imap",
+    "operation": "today",
+    "input": {},
+    "caller": "widget",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "count": 0,
+      "updated": "2026-12-02T08:00:00Z",
+      "stale": false,
+      "body": "private"
+    }
+  }
+]

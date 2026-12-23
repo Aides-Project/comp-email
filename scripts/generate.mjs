@@ -1,5 +1,5 @@
 // Authoring only. The archive contains no executable code.
-import { operationsFor, fixtures, folderManagers } from './mail.mjs'
+import { operationsFor, fixtures, folderManagers, inboxCounts, countExamples } from './mail.mjs'
 import { writers, imapWriters, smtpWriters, composition, compositionExamples } from './composition.mjs'
 import { addWriter } from './editor.mjs'
 import { gmailControls } from './gmail.mjs'
@@ -24,7 +24,7 @@ const providers = [
   ['icloudsmtp','smtp.mail.me.com','iCloud · SMTP','iCloud · 发信'],
   ['smtp','smtp.invalid','Other SMTP','其他 SMTP']
 ]
-const en = {}, zh = {}, contracts = [], transport = [], received = []
+const en = {}, zh = {}, contracts = [], transport = [], received = [], counts = []
 function label(key, source, translation) {
   en[key] = source
   zh[key] = translation
@@ -76,7 +76,9 @@ for (const [id,domain,name,local] of providers) {
   label('connector.'+id+'.name',name,local)
   const receive = !id.endsWith('smtp')
   const operations = receive ? operationsFor(id) : []
-  contracts.push(...fixtures(id,operations))
+  const countOps = operations.filter(op=>inboxCounts.some(([key])=>op.id===key))
+  counts.push(...countExamples(id,countOps))
+  contracts.push(...fixtures(id,operations.filter(op=>!countOps.includes(op))))
   if (id==='gmailagent') {
     write('component/'+entry,{connections:[{id,origin:'https://'+domain}],operations})
     continue
@@ -133,3 +135,4 @@ write('component/locales/zh-Hans.json',zh)
 write('test/fixtures/contracts.json',contracts)
 write('test/fixtures/contracts-transport.json',transport)
 write('test/fixtures/contracts-received.json',received)
+write('test/fixtures/contracts-counts.json',counts)

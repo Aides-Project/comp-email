@@ -13,8 +13,11 @@ test('Graph uses the selected mailbox and exposes only reviewed scopes and calle
   assert.deepEqual(operations.filter(o=>o.availability.includes('agent')).map(o=>o.id).sort(),
     ['change','extract','find','trash'])
   const expected={
-    'mail.list':['folders','inbox','thread','find','refresh','snapshot'],
-    'mail.sync':['refresh','snapshot'],
+    'mail.list':['folders','inbox','thread','find','refresh','snapshot','important','pending','today'],
+    'mail.sync':['refresh','snapshot','important','pending','today'],
+    'mail.important':['important'],
+    'mail.pending':['pending'],
+    'mail.today':['today'],
     'mail.body':['open','extract','compose'],
     'mail.organize':['change'],
     'mail.trash':['trash'],

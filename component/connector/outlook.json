@@ -1228,6 +1228,228 @@
       }
     },
     {
+      "id": "important",
+      "name": "Important mail",
+      "aliases": [
+        "最近重要邮件"
+      ],
+      "description": "mail.important and mail.list and mail.sync · Read this account’s saved count only. Requires a separately authorized refresh rule.",
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "restricted",
+              "unavailable",
+              "rateLimited",
+              "verified",
+              "unsupported"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1024
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "updated": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "stale": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "outlook",
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "widget"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "outlook"
+        }
+      }
+    },
+    {
+      "id": "pending",
+      "name": "Marked for reply",
+      "aliases": [
+        "标记为待回复"
+      ],
+      "description": "mail.pending and mail.list and mail.sync · Read this account’s saved count only. Requires a separately authorized refresh rule.",
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "restricted",
+              "unavailable",
+              "rateLimited",
+              "verified",
+              "unsupported"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1024
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "updated": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "stale": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "outlook",
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "widget"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "outlook"
+        }
+      }
+    },
+    {
+      "id": "today",
+      "name": "Received today",
+      "aliases": [
+        "今日收件"
+      ],
+      "description": "mail.today and mail.list and mail.sync · Read this account’s saved count only. Requires a separately authorized refresh rule.",
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "restricted",
+              "unavailable",
+              "rateLimited",
+              "verified",
+              "unsupported"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1024
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "updated": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "stale": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "outlook",
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "widget"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "outlook"
+        }
+      }
+    },
+    {
       "id": "identities",
       "name": "List sending identities",
       "aliases": [

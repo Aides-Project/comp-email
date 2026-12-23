@@ -25,6 +25,13 @@ const context = result({items:items(message,50),next:token},['items'])
 const receipt = result({...target,folder:text(4096),unread:flag,starred:flag})
 export const folderManagers = new Set(['fastmail','gmail'])
 export const changes = ['read','unread','star','unstar','archive','restore','move']
+// Each optional metric has its own widget operation, grant and binding.
+// Only a separately authorized refresh may collect the underlying headers.
+export const inboxCounts = [
+  ['important','Important mail','最近重要邮件'],
+  ['pending','Marked for reply','标记为待回复'],
+  ['today','Received today','今日收件']
+]
 export function operationsFor(provider) {
   const manual = provider==='gmail', agent = provider==='gmailagent'
   const operations = []
@@ -76,7 +83,34 @@ export function operationsFor(provider) {
     record({}),result(snapshot,['unread','updated']),['automation'],'refresh')
   operation('snapshot','Show saved unread count','查看未读数快照','mail.sync and mail.list · Show a previously approved snapshot only.',
     record({}),result({...snapshot,stale:flag}),['widget'])
+  if (['fastmail','outlook','icloud','imap'].includes(provider)) {
+    for (const [id,title,translated] of inboxCounts) {
+      operation(id,title,translated,
+        'mail.'+id+' and mail.list and mail.sync · Read this account’s saved count only. Requires a separately authorized refresh rule.',
+        record({}),result({count:number,updated:snapshot.updated,stale:flag}),['widget'])
+    }
+  }
   return operations
+}
+
+export function countExamples(connector,operations) {
+  const updated='2026-12-02T08:00:00Z'
+  const cases=[]
+  for(const {id:operation} of operations) {
+    const sample={connector,operation,input:{},caller:'widget'}
+    const ok={status:'ok',count:0,updated,stale:false}
+    for(const output of [{status:'empty'},ok,{status:'partial',count:7,updated,stale:true}])
+      cases.push({...sample,output,expect:'accept'})
+    const deny={...sample,expect:'deny'}
+    for(const caller of ['agent','automation','script','view']) cases.push({...deny,caller})
+    for(const input of [{account:'other'},{limit:100},{refresh:true},{timeZone:'UTC'},{id:'message'}])
+      cases.push({...deny,input})
+    for(const output of [{count:1},...[
+      {count:-1},{count:1.5},{count:'1'},{stale:1},{updated:''},{status:'unknown'},
+      {unread:5},{items:[]},{subject:'private'},{body:'private'}
+    ].map(extra=>({...ok,...extra}))]) cases.push({...deny,output})
+  }
+  return cases
 }
 
 export function fixtures(connector,operations) {
