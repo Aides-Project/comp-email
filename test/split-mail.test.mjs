@@ -102,6 +102,21 @@ for(const [id,origin] of [['smtp','https://smtp.invalid'],['icloudsmtp','https:/
       for(const route of ['localdraft','send','reconcile']) assert.ok(!(key in op(route).output.properties))
     }
   })
+  test(id+' shows the original title only as read-only bilingual context',()=>{
+    const {nodes,edit,page}=editor(id)
+    const form=nodes.find(n=>n.type==='form'&&n.id===edit.form)
+    const original=form.children.find(n=>n.text==='@l10n:writer.original')
+    assert.deepEqual(original.arguments,{title:'$state.sourceTitle'})
+    assert.equal(original.type,'text')
+    assert.doesNotMatch(JSON.stringify(page.layout),/\$state\.source"/)
+    for(const lang of ['en','zh-Hans']) {
+      const labels=read('locales/'+lang)
+      assert.match(labels[original.text.slice(6)],/\{title\}/)
+      assert.match(labels['writer.smtp.addresses'],/IMAP/)
+      assert.match(labels['writer.imap.addresses'],lang==='en'?/same sign-in address/:/登录邮箱一致/)
+      assert.match(labels['writer.smtp.review'],lang==='en'?/original.*Bcc/:/原邮件.*密送/)
+    }
+  })
   test(id+' shows ordered SMTP codes on submission and read-only lookup without claiming delivery',()=>{
     const {nodes,op,action}=editor(id)
     assert.deepEqual(action('reconcile').input,{operation:'$state.operation'})

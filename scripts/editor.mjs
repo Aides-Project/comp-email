@@ -115,15 +115,16 @@ export function addWriter(page,translate,provider) {
     'accepted 表示服务已受理，verified 表示同时核实了已发送副本。两者均不代表收件人已收到。结果未知时重新打开本页并核对发送记录，请勿重发。')
   const identity={...input('identity','picker'),source:'identities',fields:['identity','from'],required:true}
   const letter={type:'form',id:editor.form,visibleWhen:editor.show,children:[
-    ...smtp?[identity]:[hint('original','Original message (replies and forwards): {title}','原邮件（回复或转发时）：{title}',{title:'$state.sourceTitle'})],
+    hint('original','Original message (replies and forwards): {title}','原邮件（回复或转发时）：{title}',{title:'$state.sourceTitle'}),
+    ...smtp?[identity]:[],
     ...imap||smtp?[]:[toggle('sending'),group('sending',identity,toggle('suggestions'),suggestions)],
     input('from'),
     smtp ? hint('smtp.addresses',
-      'Choose the full address used to sign in to this SMTP account. Separate addresses with commas. Do not reuse an IMAP draft or attachment reference.',
-      '请选择登录此 SMTP 账户的完整发件地址。多个地址用英文逗号分隔。请勿使用 IMAP 草稿或附件引用。')
+      'Choose the full SMTP sign-in address. Separate addresses with commas. For a reply or forward, check the original above. If it has expired, select it again in IMAP. Add files here separately.',
+      '请选择登录此 SMTP 账户的完整邮箱地址，多个地址用英文逗号分隔。回复或转发前请核对上方原邮件。引用过期时，回到 IMAP 重新选择原邮件。请在此单独添加附件。')
     : imap ? hint('imap.addresses',
-      'Enter your full email address. Separate addresses with commas. This IMAP account can save drafts only. To send, compose separately in the SMTP account. Drafts and files cannot carry over.',
-      '请填写完整发件地址，多个地址用英文逗号分隔。IMAP 只能存稿。要发信，请在独立的 SMTP 账户重新写信，草稿与附件不能跨账户使用。')
+      'Enter your full address. Separate addresses with commas. To send a reply or forward, continue to a sending account in this Area with the same sign-in address. Choose files again in SMTP.',
+      '请填写完整邮箱地址，多个地址用英文逗号分隔。发送回复或转发邮件时，点「继续到发件账户」，选择本领域中登录邮箱一致的 SMTP 账户。附件需重新选择。')
     : gmail ? hint('gmail.addresses',
       'Use your verified primary Gmail address. Separate addresses with commas. Submission requires both draft and send access.',
       '请使用此账户已验证的主邮箱地址。多个地址用英文逗号分隔。提交发送须同时授权草稿和发信。')
@@ -139,8 +140,8 @@ export function addWriter(page,translate,provider) {
     row(button('localdraft'),button('draft')),
     result('localdraft','status'),result('draft','status','subject','from'),
     ...imap?[]:[smtp ? hint('smtp.review',
-      'Stage again after any edit. Sending requires separate approval and both draft and send access. Check From, Reply-To, all recipients including Bcc, subject, text and attachments.',
-      '更改后须重新暂存。发送需同时授权草稿与发信，并单独审批。请核对发件人、回复地址、收件人、抄送、密送、主题、正文和附件。')
+      'Stage again after any edit. Sending requires separate approval and both draft and send access. Check the original, From, Reply-To, all recipients including Bcc, subject, text and attachments.',
+      '更改后须重新暂存。发送需同时授权草稿与发信，并单独审批。请核对原邮件、发件人、回复地址、收件人、抄送、密送、主题、正文和附件。')
     : hint('review','Choose your sending identity before saving a remote draft. After any change, save again. Check the account, original, sender, Reply-To, all recipients, subject, body and files before sending.',
       '先选择发件身份，再存为远端草稿。更改后须重新存稿。发送前核对账户、原邮件、发件人、回复地址、所有收件人（含抄送和密送）、主题、正文和附件。'),
     button('send'),outcome('send'),statuses()]
