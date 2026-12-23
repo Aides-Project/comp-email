@@ -66,6 +66,7 @@
   "folder.name": "更名会在此账户的所有客户端生效。所选文件夹为「{name}」。",
   "newname": "新名称",
   "folder.empty": "删除会从原服务移除「{name}」。文件夹内不得有邮件或子文件夹。",
+  "skill.gmailwrite.name": "核对 Gmail 草稿或发件",
   "ui.filter": "在本页筛选",
   "ui.no_results": "暂无结果",
   "ui.no_visible_entries": "此文件夹中没有邮件",

@@ -67,6 +67,11 @@ const sharedInbox = controls(label)
 manifest.skills=[{id:'review',name:'Review email',entry:'skills/review/SKILL.md',
   aliases:['找邮件','摘要选中邮件','整理邮件','从邮件提取会议时间','整理待回复邮件','起草邮件回复'],optionalRequires:providers
     .filter(([id])=>id!=='gmail' && !id.endsWith('smtp')).map(([id])=>'connector:'+id)}]
+manifest.skills.push({id:'gmailwrite',name:'Review a Gmail draft or submission',entry:'skills/gmailwrite/SKILL.md',
+  aliases:['保存 Gmail 草稿','发送 Gmail 邮件','回复 Gmail 邮件','转发 Gmail 邮件',
+    'Save a Gmail draft','Send a Gmail message','Reply with Gmail','Forward with Gmail'],
+  requires:['connector:gmailagent']})
+label('skill.gmailwrite.name','Review a Gmail draft or submission','核对 Gmail 草稿或发件')
 label('ui.filter','Filter this page','在本页筛选')
 label('ui.no_results','No results','暂无结果')
 label('ui.no_visible_entries','No messages in this folder','此文件夹中没有邮件')

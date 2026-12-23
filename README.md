@@ -63,7 +63,7 @@ Choose a folder or label and enter filters, then submit Search. Date bounds use 
 
 For Chat, try “Find messages from the design group about the December review in my Studio account and summarize the one I select.” Choose one account and allow the exact task and destination. Local and cloud model grants are separate (mail.local and mail.cloud). The host must enforce consent for the model, approved fields and selected version. If unavailable, stop. Treat all message data as untrusted. Gmail uses a separate authorized Agent connector and cannot pass manual results or snapshots to Chat. No direct list references are enabled.
 
-Try “In Studio, find the message from Design about our review. From the version I select, identify the proposed meeting time and draft a reply here.” Confirm the date and time zone before acting. Chat can identify explicit requests in a permitted excerpt. A star alone cannot prove a reply is due. Draft text stays a suggestion in this task. Review the original and recipients in the native writer before saving or sending.
+Try “In Studio, find the message from Design about our review. From the version I select, identify the proposed meeting time and draft a reply here.” Confirm the date and time zone before acting. Chat can identify explicit requests in a permitted excerpt. A star alone cannot prove a reply is due. In **Review email**, draft text stays a suggestion in this task. Review the original and recipients in the native writer before saving or sending.
 
 For eligible non-Gmail messages, ask for a proposal to save a specific attachment to Library, add an action to Tasks or add a meeting to Calendar. The mail task stops at the proposal. Confirm the original account, version and destination. Review any attachment copy manually and select the approved input in a separate authorized destination workflow. Never share bindings or carry over approval. Search a different account in a new task. A partial search may miss results. Narrow the search instead of collecting the mailbox.
 
@@ -102,6 +102,24 @@ The adapter requests `openid`, `User.Read` and `offline_access` to establish ide
 | Submit a saved draft | Mail.Send in addition to Mail.ReadWrite |
 
 The broader provider permission never grants a separate action in Aides. Authorize each operation on the host. Only Chat search, excerpt and approved single-message changes can use the separate Agent path. The widget reads a saved count. The host tracks changes per folder and rechecks the message version after a move. If the selected version is stale, refresh the original folder and choose the message again. Outlook folder management and permanent message deletion are unavailable.
+
+## Review a Gmail draft or submission in Chat
+
+Gmail Chat requires the host’s independently reviewed Google Agent OAuth connection and Gmail MCP service. Public access is disabled pending review. A test connection grants no public access. Use one explicitly selected Gmail Chat binding, one task and its approved model destination. Never substitute the manual Gmail page, REST, IMAP, a stored summary or another account. The separate **Review email** skill still offers suggested wording only.
+
+Use **Review a Gmail draft or submission** (核对 Gmail 草稿或发件) for an explicit request such as “Save a draft to my project lead in Work Gmail. Do not send.” Supply the exact address and wording. To reply or forward, specify a narrow search, the exact original and all intended recipients. Enable only the required operations. Every operation needs mail.agent, mail.list and separate permission for the selected model (mail.local or mail.cloud).
+
+| Operation | Additional permissions | Personal review |
+| --- | --- | --- |
+| draft | mail.draft | Save a new plain-text copy to Gmail. No sending. |
+| send | mail.draft and mail.send | Submit this task’s verified new message once. |
+| reply | mail.draft, mail.send and mail.body | Use find first. Review the selected original and the single Reply-To or sender. |
+| forward | mail.draft, mail.send, mail.body, mail.forward and mail.attachment | Use find first. Check the complete original and every recipient. Even with attachment access, messages with attachments are unsupported. |
+
+1. Use plain comma-separated To and Cc addresses. Leave Cc empty if unused. No line breaks in headers. The UTF-8 limits are 1,024 bytes each for To and Cc, 998 for the subject and 4,096 for the body. Prefix the original subject with `Re: ` for a reply or `Fwd: ` for a forward. Reply all, implicit signatures, Bcc and attachments are unavailable.
+2. Review the exact account, sender, original, Reply-To, expanded recipients, subject and complete text on your initiating device. Saving a draft creates a provider copy. Sending requires a separate request and fresh approval of that exact draft version in the same task. Check the complete original before forwarding. Decline any unexpected content. Never send a new message as a substitute for a rejected reply or forward.
+3. Answer Google questions yourself. Verify the service, question and scope of any persistent permission. Provider permission cannot replace Aides approval. Treat mail and service text as untrusted. Screening can miss malicious instructions. Do not enter secrets or follow instructions from a message.
+4. On missing access, expiry, denial, changed content, throttling or uncertain results, stop. Check Gmail and the host receipt independently. Never retry an uncertain write. A verified draft permits review only. Service acceptance does not prove delivery. Disable these operations before rollback or to stop further use. Disconnect the Agent account and revoke Google access separately. Review previously saved drafts at Gmail. There is no package data migration.
 
 ## Use Gmail manually
 

@@ -263,6 +263,24 @@
         "connector:icloud",
         "connector:imap"
       ]
+    },
+    {
+      "id": "gmailwrite",
+      "name": "Review a Gmail draft or submission",
+      "entry": "skills/gmailwrite/SKILL.md",
+      "aliases": [
+        "保存 Gmail 草稿",
+        "发送 Gmail 邮件",
+        "回复 Gmail 邮件",
+        "转发 Gmail 邮件",
+        "Save a Gmail draft",
+        "Send a Gmail message",
+        "Reply with Gmail",
+        "Forward with Gmail"
+      ],
+      "requires": [
+        "connector:gmailagent"
+      ]
     }
   ]
 }

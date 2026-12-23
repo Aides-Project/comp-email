@@ -12,4 +12,5 @@
 - Add separate SMTP accounts with explicit identity selection, host-only staging, fresh submission approval and read-only receipt checks. Show individual recipient codes and the final SMTP response without claiming delivery.
 - Add human-only attachment lists, previews and individually approved copies for five receiving connectors. Keep original names and require a separately granted output folder. Group read status and star options under one picker.
 - Add opt-in important, marked-for-reply and received-today counts to Fastmail, Outlook, iCloud and other IMAP inboxes. Keep the original unread count separate. Show the account, local snapshot time, stale status and first-batch limit in English and Simplified Chinese.
-- Guide Chat through a single approved message selection, meeting time and reply review. Keep draft text and suggested destinations separate from writes, file transfers and provider approvals.
+- Guide Review email through a single approved message selection, meeting time and reply review. Keep draft text and suggested destinations separate from writes, file transfers and provider approvals.
+- Add an independent Gmail Chat writer with a host-reviewed draft, fresh approval for each submission and exact original selection for replies and forwards. Keep manual Gmail separate. Production Agent access remains disabled pending review.

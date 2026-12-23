@@ -66,6 +66,7 @@
   "folder.name": "Rename “{name}” for all clients of this account.",
   "newname": "New name",
   "folder.empty": "Deleting “{name}” removes this folder from the service. It must contain no messages or subfolders.",
+  "skill.gmailwrite.name": "Review a Gmail draft or submission",
   "ui.filter": "Filter this page",
   "ui.no_results": "No results",
   "ui.no_visible_entries": "No messages in this folder",
