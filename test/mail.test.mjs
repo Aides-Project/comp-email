@@ -101,6 +101,12 @@ test('No direct send from inbox, message deletion, credentials, endpoint or scri
   for(const {id} of manifest.connectors) {
     for(const op of routes(id)) {
       assert.ok(!op.availability.includes('script'))
+      if(id==='gmailagent' && ['draft','send','reply','forward'].includes(op.id)) {
+        assert.deepEqual(op.availability,['agent'])
+        assert.deepEqual(op.effects,['create','outbound'])
+        assert.equal(op.execution.profile.id,'gmailagent')
+        continue
+      }
       if(['compose','identities','draft','localdrafts','localdraft','localopen','reopen','filelist','fileinspect','attach','send','reconcile'].includes(op.id)) {
         assert.deepEqual(op.availability,['view'])
         assert.ok([...readers,'icloudsmtp','smtp'].includes(id))
@@ -157,7 +163,7 @@ test('Widget and refresh are independent, scoped to counts, never message lists'
 
 const cli=process.env.AIDES_COMPONENT_CLI || '../tools/cli/index.mts'
 test('Host CLI verifies all declared operations and rejected callers',{skip:!process.env.AIDES_COMPONENT_CLI&&!existsSync(cli)},()=>{
-  const checks=['contracts','contracts-transport','contracts-received','contracts-counts'].flatMap(name=>{
+  const checks=['contracts','contracts-transport','contracts-received','contracts-counts','contracts-gmail-write'].flatMap(name=>{
     const file='test/fixtures/'+name+'.json'
     const suite=read(file)
     const actual=JSON.parse(execFileSync(process.execPath,
@@ -182,9 +188,11 @@ test('Mail review keeps proposals in one task with exact-version operations and 
   assert.ok(review.aliases.includes('从邮件提取会议时间'))
   for (const {id} of manifest.connectors) {
     const agent=routes(id).filter(op=>op.availability.includes('agent'))
-    assert.deepEqual(agent.map(op=>op.id),allowed.includes(id)?['find','extract','change','trash']:[])
+    const expected=allowed.includes(id)?['find','extract','change','trash']:[]
+    if(id==='gmailagent') expected.push('draft','send','reply','forward')
+    assert.deepEqual(agent.map(op=>op.id),expected)
     for (const op of agent.filter(o=>o.id!=='find')) {
-      assert.ok(op.input.required.includes('id') && op.input.required.includes('version'))
+      if(op.id!=='draft') assert.ok(op.input.required.includes('id') && op.input.required.includes('version'))
       assert.equal(op.connection,id)
     }
   }

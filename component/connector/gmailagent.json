@@ -481,6 +481,316 @@
           "id": "gmailagent"
         }
       }
+    },
+    {
+      "id": "draft",
+      "name": "Review saving a Gmail draft",
+      "aliases": [
+        "复核并保存 Gmail 草稿"
+      ],
+      "description": "mail.agent, mail.list, mail.draft and approved model access. Requires personal approval each time. Create one new draft only. Use plain comma-separated addresses, an empty cc if unused and plain text. Never send.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "cc": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1024
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 998
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "to",
+          "cc",
+          "subject",
+          "body"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "accepted",
+              "rateLimited"
+            ]
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "gmailagent",
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "gmailagent"
+        }
+      }
+    },
+    {
+      "id": "send",
+      "name": "Review sending a new Gmail message",
+      "aliases": [
+        "复核并发送 Gmail 新邮件"
+      ],
+      "description": "mail.agent, mail.list, mail.draft, mail.send and approved model access. Requires personal approval each time. Submit only the verified new message draft from this task. Never substitute for a reply or forward.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          }
+        },
+        "required": [
+          "id",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "accepted",
+              "rateLimited"
+            ]
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "gmailagent",
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "send",
+        "profile": {
+          "id": "gmailagent"
+        }
+      }
+    },
+    {
+      "id": "reply",
+      "name": "Review a Gmail reply",
+      "aliases": [
+        "复核并回复 Gmail 邮件"
+      ],
+      "description": "mail.agent, mail.list, mail.draft, mail.send, mail.body and approved model access. Requires personal approval each time. Use this task’s verified draft and selected original. Reply to its Reply-To or sender only. No reply all.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "sourceID": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "sourceVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "sourceID",
+          "sourceVersion"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "accepted",
+              "rateLimited"
+            ]
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "gmailagent",
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "send",
+        "profile": {
+          "id": "gmailagent"
+        }
+      }
+    },
+    {
+      "id": "forward",
+      "name": "Review forwarding a Gmail message",
+      "aliases": [
+        "复核并转发 Gmail 邮件"
+      ],
+      "description": "mail.agent, mail.list, mail.draft, mail.send, mail.body, mail.forward, mail.attachment and approved model access. Requires personal approval each time. Use this task’s verified draft and selected original. Review all recipients and original text. No attachments or Bcc.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "sourceID": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "sourceVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "sourceID",
+          "sourceVersion"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "accepted",
+              "rateLimited"
+            ]
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "gmailagent",
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "send",
+        "profile": {
+          "id": "gmailagent"
+        }
+      }
     }
   ]
 }

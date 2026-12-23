@@ -1,0 +1,2076 @@
+[
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten."
+    },
+    "caller": "agent",
+    "expect": "accept",
+    "output": {
+      "status": "verified",
+      "id": "draft-handle",
+      "version": "draft-version"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten."
+    },
+    "caller": "agent",
+    "expect": "accept",
+    "output": {
+      "status": "rateLimited",
+      "retryAfter": 30
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "copy@example.invalid",
+      "subject": "复核",
+      "body": "请核对时间。"
+    },
+    "caller": "agent",
+    "expect": "accept",
+    "output": {
+      "status": "verified",
+      "id": "draft-handle",
+      "version": "draft-version"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten."
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten."
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten."
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten."
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten."
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": false,
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten."
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten."
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "subject": "Agenda",
+      "body": "The review starts at ten."
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": false,
+      "subject": "Agenda",
+      "body": "The review starts at ten."
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "body": "The review starts at ten."
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": false,
+      "body": "The review starts at ten."
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "",
+      "body": "The review starts at ten."
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": false
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": ""
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten.",
+      "tool": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten.",
+      "endpoint": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten.",
+      "account": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten.",
+      "requestState": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten.",
+      "inputResponses": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten.",
+      "approved": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten.",
+      "bcc": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten.",
+      "from": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten.",
+      "replyTo": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten.",
+      "replyAll": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten.",
+      "attachments": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten.",
+      "includeSignature": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten.",
+      "id": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten.",
+      "version": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten.",
+      "sourceID": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten.",
+      "sourceVersion": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten."
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "delivered",
+      "id": "draft-handle",
+      "version": "draft-version"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten."
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "verified",
+      "id": "draft-handle",
+      "version": "draft-version",
+      "retryAfter": -1
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten."
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "verified",
+      "id": "draft-handle",
+      "version": "draft-version",
+      "body": "private"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten."
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "verified",
+      "id": "draft-handle",
+      "version": "draft-version",
+      "access_token": "private"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten."
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "verified",
+      "id": "draft-handle",
+      "version": "draft-version",
+      "requestState": "private"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten."
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "verified",
+      "id": "draft-handle",
+      "version": "draft-version",
+      "inputResponses": []
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten."
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "verified",
+      "id": "",
+      "version": "draft-version"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten."
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "verified",
+      "id": "draft-handle",
+      "version": ""
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version"
+    },
+    "caller": "agent",
+    "expect": "accept",
+    "output": {
+      "status": "accepted"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version"
+    },
+    "caller": "agent",
+    "expect": "accept",
+    "output": {
+      "status": "rateLimited",
+      "retryAfter": 30
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "version": "draft-version"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": false,
+      "version": "draft-version"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "",
+      "version": "draft-version"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": false
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": ""
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "tool": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "endpoint": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "account": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "requestState": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "inputResponses": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "approved": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "bcc": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "from": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "replyTo": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "replyAll": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "attachments": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "includeSignature": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "to": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "cc": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "subject": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "body": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceVersion": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "delivered"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "accepted",
+      "retryAfter": -1
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "accepted",
+      "body": "private"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "accepted",
+      "access_token": "private"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "accepted",
+      "requestState": "private"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "accepted",
+      "inputResponses": []
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "accepted",
+      "id": "draft-handle",
+      "version": "draft-version"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "accept",
+    "output": {
+      "status": "accepted"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "accept",
+    "output": {
+      "status": "rateLimited",
+      "retryAfter": 30
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": false,
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": false,
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": false,
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": false
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": ""
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "tool": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "endpoint": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "account": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "requestState": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "inputResponses": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "approved": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "bcc": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "from": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "replyTo": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "replyAll": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "attachments": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "includeSignature": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "to": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "cc": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "subject": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "body": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "delivered"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "accepted",
+      "retryAfter": -1
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "accepted",
+      "body": "private"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "accepted",
+      "access_token": "private"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "accepted",
+      "requestState": "private"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "accepted",
+      "inputResponses": []
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "accepted",
+      "id": "draft-handle",
+      "version": "draft-version"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "accept",
+    "output": {
+      "status": "accepted"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "accept",
+    "output": {
+      "status": "rateLimited",
+      "retryAfter": 30
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": false,
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": false,
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": false,
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": false
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": ""
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "tool": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "endpoint": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "account": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "requestState": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "inputResponses": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "approved": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "bcc": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "from": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "replyTo": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "replyAll": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "attachments": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "includeSignature": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "to": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "cc": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "subject": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "body": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "delivered"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "accepted",
+      "retryAfter": -1
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "accepted",
+      "body": "private"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "accepted",
+      "access_token": "private"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "accepted",
+      "requestState": "private"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "accepted",
+      "inputResponses": []
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "accepted",
+      "id": "draft-handle",
+      "version": "draft-version"
+    }
+  }
+]

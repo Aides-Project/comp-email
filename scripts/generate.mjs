@@ -2,6 +2,7 @@
 import { operationsFor, fixtures, folderManagers, inboxCounts, countExamples } from './mail.mjs'
 import { writers, imapWriters, smtpWriters, composition, compositionExamples } from './composition.mjs'
 import { addWriter } from './editor.mjs'
+import { gmailWrites, gmailWriteExamples } from './gmail-writer.mjs'
 import { gmailControls } from './gmail.mjs'
 import { receivedOperations, receivedExamples } from './received.mjs'
 import { controls } from './inbox.mjs'
@@ -80,6 +81,8 @@ for (const [id,domain,name,local] of providers) {
   counts.push(...countExamples(id,countOps))
   contracts.push(...fixtures(id,operations.filter(op=>!countOps.includes(op))))
   if (id==='gmailagent') {
+    operations.push(...gmailWrites())
+    write('test/fixtures/contracts-gmail-write.json',gmailWriteExamples())
     write('component/'+entry,{connections:[{id,origin:'https://'+domain}],operations})
     continue
   }

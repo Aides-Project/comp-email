@@ -15,10 +15,18 @@ const exact=(shape,keys)=>{
   assert.equal(shape.additionalProperties,false)
 }
 
-test('Only registered human clients have composition, file access or outbound create',()=>{
+test('Only human clients get the full writer and files. Gmail Chat can only propose bounded writes',()=>{
   for (const {id,entry} of read('component.json').connectors) {
     const candidate=read(entry)
     for(const operation of candidate.operations) {
+      if(id==='gmailagent') {
+        assert.deepEqual(operation.availability,['agent'])
+        assert.equal(operation.resources,undefined)
+        assert.equal(operation.execution.capability,'service')
+        assert.equal(operation.effects.includes('create'),['draft','send','reply','forward'].includes(operation.id))
+        if(operation.id in routes) assert.ok(['draft','send'].includes(operation.id))
+        continue
+      }
       if(!(operation.id in routes)) {
         assert.equal(operation.effects.includes('create'),operation.id==='attachmentsave')
         continue
