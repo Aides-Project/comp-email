@@ -462,6 +462,23 @@
     "caller": "agent",
     "expect": "deny",
     "output": {
+      "status": "accepted",
+      "id": "draft-handle",
+      "version": "draft-version"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten."
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
       "status": "verified",
       "id": "draft-handle",
       "version": "draft-version",
@@ -920,6 +937,19 @@
     "caller": "agent",
     "expect": "deny",
     "output": {
+      "status": "verified"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
       "status": "accepted",
       "retryAfter": -1
     }
@@ -1449,6 +1479,21 @@
     "caller": "agent",
     "expect": "deny",
     "output": {
+      "status": "verified"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
       "status": "accepted",
       "retryAfter": -1
     }
@@ -1974,6 +2019,21 @@
     "expect": "deny",
     "output": {
       "status": "delivered"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "verified"
     }
   },
   {

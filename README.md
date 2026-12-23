@@ -107,7 +107,7 @@ The broader provider permission never grants a separate action in Aides. Authori
 
 Gmail Chat requires the host’s independently reviewed Google Agent OAuth connection and Gmail MCP service. Public access is disabled pending review. A test connection grants no public access. Use one explicitly selected Gmail Chat binding, one task and its approved model destination. Never substitute the manual Gmail page, REST, IMAP, a stored summary or another account. The separate **Review email** skill still offers suggested wording only.
 
-Use **Review a Gmail draft or submission** (核对 Gmail 草稿或发件) for an explicit request such as “Save a draft to my project lead in Work Gmail. Do not send.” Supply the exact address and wording. To reply or forward, specify a narrow search, the exact original and all intended recipients. Enable only the required operations. Every operation needs mail.agent, mail.list and separate permission for the selected model (mail.local or mail.cloud).
+Use **Review a Gmail draft or submission** (核对 Gmail 草稿或发件) for an explicit request such as “Save a draft to my project lead in Work Gmail. Do not send.” Supply the exact address and wording. To reply or forward, specify a narrow search, the exact original and all intended recipients. Keep message extraction and organization in separate tasks. New mail skips search. Enable only the required operations. Every operation needs mail.agent, mail.list and separate permission for the selected model (mail.local or mail.cloud).
 
 | Operation | Additional permissions | Personal review |
 | --- | --- | --- |

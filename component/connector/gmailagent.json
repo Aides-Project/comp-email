@@ -528,7 +528,6 @@
             "type": "string",
             "enum": [
               "verified",
-              "accepted",
               "rateLimited"
             ]
           },
@@ -603,7 +602,6 @@
           "status": {
             "type": "string",
             "enum": [
-              "verified",
               "accepted",
               "rateLimited"
             ]
@@ -659,12 +657,12 @@
           "sourceID": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 4096
+            "maxLength": 1024
           },
           "sourceVersion": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 4096
+            "maxLength": 512
           }
         },
         "required": [
@@ -681,7 +679,6 @@
           "status": {
             "type": "string",
             "enum": [
-              "verified",
               "accepted",
               "rateLimited"
             ]
@@ -737,12 +734,12 @@
           "sourceID": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 4096
+            "maxLength": 1024
           },
           "sourceVersion": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 4096
+            "maxLength": 512
           }
         },
         "required": [
@@ -759,7 +756,6 @@
           "status": {
             "type": "string",
             "enum": [
-              "verified",
               "accepted",
               "rateLimited"
             ]
