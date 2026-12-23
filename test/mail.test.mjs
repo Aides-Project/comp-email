@@ -173,3 +173,25 @@ test('Host CLI verifies all declared operations and rejected callers',{skip:!pro
     }
   }
 })
+
+test('Mail review keeps proposals in one task with exact-version operations and no onward calls',()=>{
+  const [review]=manifest.skills
+  const allowed=['fastmail','outlook','gmailagent','icloud','imap']
+  assert.deepEqual(review.optionalRequires,allowed.map(id=>'connector:'+id))
+  assert.equal(review.requires,undefined)
+  assert.ok(review.aliases.includes('从邮件提取会议时间'))
+  for (const {id} of manifest.connectors) {
+    const agent=routes(id).filter(op=>op.availability.includes('agent'))
+    assert.deepEqual(agent.map(op=>op.id),allowed.includes(id)?['find','extract','change','trash']:[])
+    for (const op of agent.filter(o=>o.id!=='find')) {
+      assert.ok(op.input.required.includes('id') && op.input.required.includes('version'))
+      assert.equal(op.connection,id)
+    }
+  }
+  const guide=readFileSync('component/'+review.entry,'utf8').replace(/\s+/g,' ')
+  for (const phrase of ['one authorized binding per task','exact message handle and version',
+    'Do not crawl pages, index mail','time and time zone','Draft reply text in Chat only',
+    'Library','Tasks','Calendar','Stop at the proposal','Never invoke another component',
+    'Never substitute REST','Only the user can answer provider prompts','never retry an uncertain operation'])
+    assert.ok(guide.includes(phrase),phrase)
+})

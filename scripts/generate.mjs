@@ -64,7 +64,7 @@ const defaults = {
 
 const sharedInbox = controls(label)
 manifest.skills=[{id:'review',name:'Review email',entry:'skills/review/SKILL.md',
-  aliases:['找邮件','摘要选中邮件','整理邮件'],optionalRequires:providers
+  aliases:['找邮件','摘要选中邮件','整理邮件','从邮件提取会议时间','整理待回复邮件','起草邮件回复'],optionalRequires:providers
     .filter(([id])=>id!=='gmail' && !id.endsWith('smtp')).map(([id])=>'connector:'+id)}]
 label('ui.filter','Filter this page','在本页筛选')
 label('ui.no_results','No results','暂无结果')

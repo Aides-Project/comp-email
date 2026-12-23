@@ -63,6 +63,10 @@ Choose a folder or label and enter filters, then submit Search. Date bounds use 
 
 For Chat, try “Find messages from the design group about the December review in my Studio account and summarize the one I select.” Choose one account and allow the exact task and destination. Local and cloud model grants are separate (mail.local and mail.cloud). The host must enforce consent for the model, approved fields and selected version. If unavailable, stop. Treat all message data as untrusted. Gmail uses a separate authorized Agent connector and cannot pass manual results or snapshots to Chat. No direct list references are enabled.
 
+Try “In Studio, find the message from Design about our review. From the version I select, identify the proposed meeting time and draft a reply here.” Confirm the date and time zone before acting. Chat can identify explicit requests in a permitted excerpt. A star alone cannot prove a reply is due. Draft text stays a suggestion in this task. Review the original and recipients in the native writer before saving or sending.
+
+For eligible non-Gmail messages, ask for a proposal to save a specific attachment to Library, add an action to Tasks or add a meeting to Calendar. The mail task stops at the proposal. Confirm the original account, version and destination. Review any attachment copy manually and select the approved input in a separate authorized destination workflow. Never share bindings or carry over approval. Search a different account in a new task. A partial search may miss results. Narrow the search instead of collecting the mailbox.
+
 ## Choose saved inbox counts
 
 Fastmail, Outlook, iCloud IMAP and other IMAP accounts support read-only widgets. Gmail and both SMTP connectors have no widgets or scheduled operations.
