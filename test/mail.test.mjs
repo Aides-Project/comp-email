@@ -163,7 +163,7 @@ test('Widget and refresh are independent, scoped to counts, never message lists'
 
 const cli=process.env.AIDES_COMPONENT_CLI || '../tools/cli/index.mts'
 test('Host CLI verifies all declared operations and rejected callers',{skip:!process.env.AIDES_COMPONENT_CLI&&!existsSync(cli)},()=>{
-  const checks=['contracts','contracts-transport','contracts-received','contracts-counts','contracts-gmail-write'].flatMap(name=>{
+  const checks=['contracts','contracts-transport','contracts-received','contracts-counts','contracts-gmail-write','contracts-gmail-status'].flatMap(name=>{
     const file='test/fixtures/'+name+'.json'
     const suite=read(file)
     const actual=JSON.parse(execFileSync(process.execPath,

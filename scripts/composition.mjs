@@ -58,7 +58,7 @@ export function composition(provider) {
     : staged?'mail.attachment · Verify a file on this host. Upload copies only with an approved remote draft, up to 2 MiB total.'
       :'mail.attachment · Check the exact file and destination before uploading a copy to the selected account.',
     object({resource,handle:hash,name:file.name,digest:hash}),verified({attachment:token,name:file.name,digest:hash}),'create')
-  if (smtp) add('draft','Review and stage on this host only','核对并暂存发件稿（仅本机）',
+  if (smtp) add('draft','Review and stage on this host only','核对并暂存发件稿（仅工作区主机）',
     'mail.draft · Pin the exact SMTP message on this workspace host only. No remote draft or submission.',
     object(fields),verified({...remote,...fields}),'create')
   else add('draft','Save as new remote draft','另存为远端草稿','mail.draft · Save a copy at the provider. Separate from sending. Requires original and attachment grants when used.',

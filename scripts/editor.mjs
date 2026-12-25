@@ -27,7 +27,7 @@ export function addWriter(page,translate,provider) {
   const smtp=smtpWriters.has(provider)
   const staged=imap||smtp||provider==='outlook'||gmail
   const label=id=>smtp && id==='draft'
-    ? t('smtp.stage','Review and stage on this host only','核对并暂存发件稿（仅本机）')
+    ? t('smtp.stage','Review and stage on this host only','核对并暂存发件稿（仅工作区主机）')
     : staged && id==='attach'
     ? t((imap?'imap':smtp?'smtp':provider)+'.attach','Review file','复核文件') : t('action.'+id,...titles[id])
   const action=(id,input={},operation=id)=>({id,operation,input,name:label(id)})
@@ -128,8 +128,11 @@ export function addWriter(page,translate,provider) {
     : gmail ? hint('gmail.addresses',
       'Use your verified primary Gmail address. Separate addresses with commas. Submission requires both draft and send access.',
       '请使用此账户已验证的主邮箱地址。多个地址用英文逗号分隔。提交发送须同时授权草稿和发信。')
-    : hint('addresses','Use plain addresses separated by commas. A sending identity is required only to send.',
-      '只填邮箱地址，多个地址用英文逗号分隔。仅在发送时必须选择发件身份。'),
+    : provider==='fastmail' ? hint('fastmail.addresses',
+      'Separate addresses with commas. Select a sending identity that matches From exactly. If an alias changes, recheck the address and save a new draft.',
+      '多个地址用英文逗号分隔。请选择与发件地址完全一致的发件身份。若别名有变，请重新核对地址并另存草稿。')
+    : hint('outlook.addresses','Separate addresses with commas. To send, select the mailbox identity and grant both draft and send access.',
+      '多个地址用英文逗号分隔。发信请选择当前邮箱的发件身份，授权草稿和发送。'),
     input('to'),input('cc'),input('bcc'),input('replyTo'),input('subject'),input('body','multiline'),
     toggle('files'),attachments,
     smtp ? hint('smtp.save',

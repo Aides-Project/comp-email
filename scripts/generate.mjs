@@ -6,6 +6,7 @@ import { gmailWrites, gmailWriteExamples } from './gmail-writer.mjs'
 import { gmailControls } from './gmail.mjs'
 import { receivedOperations, receivedExamples } from './received.mjs'
 import { controls } from './inbox.mjs'
+import { guidance } from './access.mjs'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 
@@ -25,7 +26,7 @@ const providers = [
   ['icloudsmtp','smtp.mail.me.com','iCloud · SMTP','iCloud · 发信'],
   ['smtp','smtp.invalid','Other SMTP','其他 SMTP']
 ]
-const en = {}, zh = {}, contracts = [], transport = [], received = [], counts = []
+const en = {}, zh = {}, contracts = [], transport = [], received = [], counts = [], gmailStatuses = []
 function label(key, source, translation) {
   en[key] = source
   zh[key] = translation
@@ -42,8 +43,8 @@ const object = (properties={},required=Object.keys(properties)) =>
   ({type:'object',properties,required,additionalProperties:false})
 const choice = (...values) => ({type:'string',enum:values})
 const status = {
-  id:'status',name:'Check local credentials',aliases:['检查本机凭据'],
-  description:'Check local availability only. The provider is not contacted.',
+  id:'status',name:'Check host credentials',aliases:['检查主机凭据','检查本机凭据'],
+  description:'Check credentials on the workspace host. The provider is not contacted.',
   input:object(),output:object({status:choice('connected','expired','unavailable')}),
   effects:['read'],availability:['view'],
   execution:{adapter:'host',version:1,capability:'account',action:'status'}
@@ -53,8 +54,8 @@ const accountControls = [
   {type:'binding',title:label('binding','Selected account','所选账户')},
   {type:'button',action:'status',title:actionName},
   {type:'result',action:'status',fields:['status'],columns:{status:{label:label('field.status','Status','状态')}}},
-  {type:'text',text:label('credential.hint','Connected means credentials are present on the host. If expired or unavailable, reconnect there and review the binding.',
-    'connected 仅表示主机上有凭据。若显示 expired 或 unavailable，请在主机重新连接并检查绑定。')}
+  {type:'text',text:label('credential.hint','Connected only confirms credentials on the workspace host. For expired or unavailable access, check Accounts and review this binding.',
+    'connected 仅表示工作区主机上有凭据。若显示 expired 或 unavailable，请检查「账户」设置及当前绑定。')}
 ]
 const defaults = {
   presentationVersion:4,
@@ -78,13 +79,15 @@ label('ui.no_visible_entries','No messages in this folder','此文件夹中没�
 label('skill.review.name','Review email','查阅邮件')
 for (const [id,domain,name,local] of providers) {
   const entry = 'connector/'+id+'.json'
-  manifest.connectors.push({id,name,entry})
+  const [description,translation]=guidance[id]
+  manifest.connectors.push({id,name,entry,description})
+  label('connector.'+id+'.description',description,translation)
   label('connector.'+id+'.name',name,local)
   const receive = !id.endsWith('smtp')
   const operations = receive ? operationsFor(id) : []
   const countOps = operations.filter(op=>inboxCounts.some(([key])=>op.id===key))
   counts.push(...countExamples(id,countOps))
-  contracts.push(...fixtures(id,operations.filter(op=>!countOps.includes(op))))
+  contracts.push(...fixtures(id,operations.filter(op=>!countOps.includes(op)),gmailStatuses))
   if (id==='gmailagent') {
     operations.push(...gmailWrites())
     write('test/fixtures/contracts-gmail-write.json',gmailWriteExamples())
@@ -103,7 +106,8 @@ for (const [id,domain,name,local] of providers) {
     received.push(...receivedExamples(id))
   }
   operations.unshift({...status,connection:id})
-  const page = {id,name,entry:'views/'+id+'.json',requires:['connector:'+id]}
+  const page = {id,name,entry:'views/'+id+'.json',requires:['connector:'+id],description}
+  const note={type:'text',text:label('view.'+id+'.description',description,translation)}
   manifest.views.push(page)
   const title = label('view.'+id+'.name',name,local)
   const manual = id==='gmail'
@@ -123,7 +127,9 @@ for (const [id,domain,name,local] of providers) {
   if (receive) actions.push(...inbox.actions,...maintenance.actions)
   const sources = receive ? {state:{...inbox.state,...maintenance.state,...access.state},dataSources:inbox.dataSources} : {state:{},dataSources:[]}
   const definition={...defaults,title,accessibility:title,layout,actions,...sources}
-  write('component/'+page.entry,writing ? addWriter(structuredClone(definition),label,id) : definition)
+  const view=writing ? addWriter(structuredClone(definition),label,id) : definition
+  view.layout.splice(1,0,note)
+  write('component/'+page.entry,view)
   if (operations.some(op=>op.id==='snapshot')) {
     const widget={id,name:name+' · unread',entry:'widgets/'+id+'.json',requires:page.requires}
     manifest.widgets.push(widget)
@@ -154,3 +160,4 @@ write('test/fixtures/contracts.json',contracts)
 write('test/fixtures/contracts-transport.json',transport)
 write('test/fixtures/contracts-received.json',received)
 write('test/fixtures/contracts-counts.json',counts)
+write('test/fixtures/contracts-gmail-status.json',gmailStatuses)

@@ -10,6 +10,10 @@
       "title": "@l10n:binding"
     },
     {
+      "type": "text",
+      "text": "@l10n:view.icloud.description"
+    },
+    {
       "type": "row",
       "children": [
         {

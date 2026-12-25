@@ -13,8 +13,8 @@ export function gmailControls(label) {
     actions:[{id:'history',operation:'history',name,input:{cursor:'$state.checkpoint'}}],
     layout:[
       {type:'text',text:t('manual',
-        'Manual Gmail access only. For Chat, authorize the separate Gmail Chat connection and search again. Never share results or checkpoints.',
-        '此页仅供人工使用。对话查询请单独授权 Gmail 对话连接并重新检索。请勿共享本页结果或检查点。')},
+        'Check this mailbox manually. No background sync. If access is restricted, check Accounts. For rateLimited, wait the indicated number of seconds before a new search.',
+        '仅手动检查此邮箱，不进行后台同步。访问受限时请检查「账户」设置。若显示 rateLimited，请按提示等待后再检索。')},
       {type:'toggle',id:'tracking',title:t('tracking','Mailbox changes','邮箱变更')},
       {type:'group',visibleWhen:'tracking',children:[
         {type:'text',text:t('start',

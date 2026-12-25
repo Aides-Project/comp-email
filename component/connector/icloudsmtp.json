@@ -14,11 +14,12 @@
   "operations": [
     {
       "id": "status",
-      "name": "Check local credentials",
+      "name": "Check host credentials",
       "aliases": [
+        "检查主机凭据",
         "检查本机凭据"
       ],
-      "description": "Check local availability only. The provider is not contacted.",
+      "description": "Check credentials on the workspace host. The provider is not contacted.",
       "input": {
         "type": "object",
         "properties": {},
@@ -778,7 +779,7 @@
       "id": "draft",
       "name": "Review and stage on this host only",
       "aliases": [
-        "核对并暂存发件稿（仅本机）"
+        "核对并暂存发件稿（仅工作区主机）"
       ],
       "description": "mail.draft · Pin the exact SMTP message on this workspace host only. No remote draft or submission.",
       "input": {

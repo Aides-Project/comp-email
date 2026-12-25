@@ -10,6 +10,10 @@
       "title": "@l10n:binding"
     },
     {
+      "type": "text",
+      "text": "@l10n:view.fastmail.description"
+    },
+    {
       "type": "row",
       "children": [
         {
@@ -188,7 +192,7 @@
         },
         {
           "type": "text",
-          "text": "@l10n:writer.addresses"
+          "text": "@l10n:writer.fastmail.addresses"
         },
         {
           "type": "input",

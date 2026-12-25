@@ -1,0 +1,450 @@
+[
+  {
+    "connector": "gmail",
+    "operation": "folders",
+    "input": {},
+    "caller": "view",
+    "output": {
+      "status": "restricted",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "folders",
+    "input": {},
+    "caller": "view",
+    "output": {
+      "status": "rateLimited",
+      "retryAfter": 60,
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "folders",
+    "input": {},
+    "caller": "view",
+    "output": {
+      "status": "unavailable",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "folders",
+    "input": {},
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "items": [],
+      "status": "restricted",
+      "raw": "provider response"
+    }
+  },
+  {
+    "connector": "gmail",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "view",
+    "output": {
+      "status": "restricted",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "view",
+    "output": {
+      "status": "rateLimited",
+      "retryAfter": 60,
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "view",
+    "output": {
+      "status": "unavailable",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "inbox",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "items": [],
+      "status": "restricted",
+      "raw": "provider response"
+    }
+  },
+  {
+    "connector": "gmail",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "restricted",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "rateLimited",
+      "retryAfter": 60,
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "unavailable",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "thread",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "items": [],
+      "status": "restricted",
+      "raw": "provider response"
+    }
+  },
+  {
+    "connector": "gmail",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "restricted"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "rateLimited",
+      "retryAfter": 60
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "unavailable"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "open",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "restricted",
+      "raw": "provider response"
+    }
+  },
+  {
+    "connector": "gmail",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "view",
+    "output": {
+      "status": "restricted"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "view",
+    "output": {
+      "status": "rateLimited",
+      "retryAfter": 60
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "view",
+    "output": {
+      "status": "unavailable"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move",
+      "destination": "archive"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "restricted",
+      "raw": "provider response"
+    }
+  },
+  {
+    "connector": "gmail",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "restricted"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "rateLimited",
+      "retryAfter": 60
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "unavailable"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "restricted",
+      "raw": "provider response"
+    }
+  },
+  {
+    "connector": "gmail",
+    "operation": "folderrename",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "name": "Reports"
+    },
+    "caller": "view",
+    "output": {
+      "status": "restricted"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "folderrename",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "name": "Reports"
+    },
+    "caller": "view",
+    "output": {
+      "status": "rateLimited",
+      "retryAfter": 60
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "folderrename",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "name": "Reports"
+    },
+    "caller": "view",
+    "output": {
+      "status": "unavailable"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "folderrename",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "name": "Reports"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "restricted",
+      "raw": "provider response"
+    }
+  },
+  {
+    "connector": "gmail",
+    "operation": "folderdelete",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "restricted"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "folderdelete",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "rateLimited",
+      "retryAfter": 60
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "folderdelete",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "output": {
+      "status": "unavailable"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmail",
+    "operation": "folderdelete",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "status": "restricted",
+      "raw": "provider response"
+    }
+  }
+]

@@ -137,7 +137,7 @@ export function countExamples(connector,operations) {
   return cases
 }
 
-export function fixtures(connector,operations) {
+export function fixtures(connector,operations,gmailStatuses) {
   const cases=[]
   const pin={id:'selected',version:'v1'}
   const row={...pin,account:'Work',sender:'Example',subject:'Agenda',date:'2026-01-01T12:00:00Z',
@@ -183,6 +183,12 @@ export function fixtures(connector,operations) {
         {...deny,output:page},{...deny,output:{...output,items:Array(6).fill(row)}})
       if(op.id==='change') cases.push({...deny,input:{...input,change:'move'}},
         {...deny,input:{...input,destination:'custom'}})
+    }
+    if (connector==='gmail' && ['folders','inbox','thread','open','change','trash','folderrename','folderdelete'].includes(op.id)) {
+      const empty=['folders','inbox','thread'].includes(op.id) ? {items:[]} : {}
+      for(const issue of [{status:'restricted'},{status:'rateLimited',retryAfter:60},{status:'unavailable'}])
+        gmailStatuses.push({...sample,caller:'view',output:{...issue,...empty},expect:'accept'})
+      gmailStatuses.push({...deny,output:{...empty,status:'restricted',raw:'provider response'}})
     }
     if (op.id==='history') {
       const initial={...output,changed:0,status:'empty',rebuilt:true}

@@ -14,11 +14,12 @@
   "operations": [
     {
       "id": "status",
-      "name": "Check local credentials",
+      "name": "Check host credentials",
       "aliases": [
+        "检查主机凭据",
         "检查本机凭据"
       ],
-      "description": "Check local availability only. The provider is not contacted.",
+      "description": "Check credentials on the workspace host. The provider is not contacted.",
       "input": {
         "type": "object",
         "properties": {},

@@ -12,7 +12,7 @@ test('Generated entries are current and no obsolete generated files remain', t=>
   const dir = mkdtempSync(join(tmpdir(),'email-'))
   t.after(()=>rmSync(dir,{force:true,recursive:true}))
   execFileSync(process.execPath,['scripts/generate.mjs',dir])
-  for (const path of ['component/component.json','test/fixtures/contracts.json','test/fixtures/contracts-transport.json','test/fixtures/contracts-received.json','test/fixtures/contracts-counts.json','test/fixtures/contracts-gmail-write.json',
+  for (const path of ['component/component.json','test/fixtures/contracts.json','test/fixtures/contracts-transport.json','test/fixtures/contracts-received.json','test/fixtures/contracts-counts.json','test/fixtures/contracts-gmail-write.json','test/fixtures/contracts-gmail-status.json',
     ...['connector','views','widgets','locales'].flatMap(group=>readdirSync('component/'+group).map(name=>'component/'+group+'/'+name))]) {
     assert.deepEqual(readFileSync(path),readFileSync(join(dir,path)),path)
   }
@@ -51,5 +51,38 @@ test('Both languages cover every shared label and placeholder',()=>{
   for (const key of Object.keys(en)) {
     assert.ok(zh[key].trim() && en[key].trim())
     assert.deepEqual(zh[key].match(/\{\w+\}/g)?.sort(),en[key].match(/\{\w+\}/g)?.sort())
+  }
+})
+
+test('Each account presents bilingual, provider-specific guidance before composing',()=>{
+  const clues={
+    fastmail:[/primary.*Aliases.*sending/,/主邮箱.*别名.*发送/],
+    outlook:[/headers.*drafts.*sending.*administrator/,/标题.*草稿.*发送.*管理员/],
+    gmail:[/Manual.*separate.*local model.*private task/,/人工.*单独.*本地模型.*私密任务/],
+    gmailagent:[/private task.*local model.*draft.*Cloud models.*unavailable/,/本地模型.*私密任务.*草稿.*不支持云端模型/],
+    icloud:[/IMAP.*TLS.*two-factor.*iCloud SMTP/,/IMAP.*双重认证.*iCloud SMTP/],
+    icloudsmtp:[/STARTTLS.*full.*separate app-specific password/,/STARTTLS.*完整.*单独的 App 专用密码/],
+    imap:[/IMAP.*TLS.*app password.*SMTP/,/IMAP.*应用专用密码.*TLS.*SMTP/],
+    smtp:[/TLS.*mandatory STARTTLS.*separate app password/,/应用专用密码.*TLS.*强制 STARTTLS/]
+  }
+  assert.deepEqual(manifest.connectors.map(item=>item.id).sort(),Object.keys(clues).sort())
+  for (const [index,locale] of ['en','zh-Hans'].entries()) {
+    const strings=read('locales/'+locale+'.json')
+    for(const {id,description} of manifest.connectors) {
+      const help=strings['connector.'+id+'.description']
+      if(locale==='en') assert.equal(help,description)
+      assert.match(help,clues[id][index])
+      if(id==='gmailagent') continue
+      const view=manifest.views.find(item=>item.id===id)
+      const [binding,note]=read(view.entry).layout
+      assert.equal(binding.type,'binding')
+      assert.deepEqual(note,{type:'text',text:'@l10n:view.'+id+'.description'})
+      assert.equal(strings[note.text.slice(6)],help)
+      assert.equal(view.description,description)
+    }
+    assert.match(strings['writer.fastmail.addresses'],index?/发件身份.*别名/:/identity.*From.*alias/)
+    assert.match(strings['writer.outlook.addresses'],index?/发件身份.*草稿.*发送/:/identity.*draft.*send/)
+    assert.match(strings['writer.gmail.addresses'],index?/主邮箱.*草稿.*发信/:/verified primary.*draft.*send/)
+    assert.match(strings['credential.hint'],index?/工作区主机.*账户/:/workspace host.*Accounts/)
   }
 })

@@ -132,7 +132,7 @@ for(const [id,origin] of [['smtp','https://smtp.invalid'],['icloudsmtp','https:/
       assert.deepEqual(receipt.fields,['status','operation','filed','recipients','code'])
       for(const lang of ['en','zh-Hans']) {
         const strings=read('locales/'+lang)
-        assert.match(strings['writer.smtp.stage'],lang==='en'?/host only/:/仅本机/)
+        assert.match(strings['writer.smtp.stage'],lang==='en'?/host only/:/仅工作区主机/)
         assert.match(strings['writer.smtp.statuses'],/250.*251.*4xx.*5xx.*0.*DATA|250.*251.*4xx.*5xx.*DATA.*250/)
         for(const key of ['recipients','code']) assert.ok(strings[receipt.columns[key].label.slice(6)])
       }
