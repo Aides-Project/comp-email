@@ -2,11 +2,21 @@
 
 ## Unreleased
 
+### Improved
+
 - Explain all eight account connections in English and Simplified Chinese, including Fastmail aliases, delegated Outlook permissions, independent Gmail consent and separate IMAP and SMTP access.
+
+### Security
+
 - Match Gmail Chat to private, local-model tasks through Gmail MCP. Limit search results to five and remove unsupported pagination and arbitrary folder moves from this connector. Preserve manual Gmail and other providers’ operations.
+
+### Fixed
+
 - Validate manual Gmail restrictions, service outages, throttling and rejected provider details. Clarify credential checks and draft staging on paired devices.
 
 ## 1.0.0
+
+### Added
 
 - Add independent account connectors for five mail provider families, separate sending endpoints and native bilingual credential checks.
 - Share account-scoped inbox, conversation and organization controls. Separate the human Gmail contract from Agent requests. Expose read-only count widgets only for services that support independent background authorization.

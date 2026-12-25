@@ -1,12 +1,63 @@
 # Email
 
-A native multi-account mail component for Aides 0.8.0 and later. This development package requires a compatible, trusted mail adapter on the workspace host. Check provider availability before enabling mail access. Installation alone grants no access.
+## Overview
 
-## Add an account
+Use Email in Aides to search a mailbox, read a conversation and prepare a reply.
+You can connect several accounts. Every search, draft and approval belongs to
+one account in one Area. Check the account name before making a change.
 
-1. Install Email from the official catalog. On an authorized device open **Settings → Accounts → Add account…** or choose **Connect account…** while configuring the connector in an Area. Select the correct workspace and Email connection below. Give each connection a distinct name.
+The signed catalog lists Email 1.0.0. This source tree also describes
+unreleased account guidance and Gmail Chat restrictions. Check the
+[version history](CHANGELOG.md) when comparing your installation with this guide.
+
+## Features
+
+- Filter by folder, sender or date. Open a message or thread, mark it as read,
+  star it or review a move to Trash.
+- Preview an attachment or approve a copy to a folder you choose.
+- Save a local draft, review a remote copy or submit a message where supported.
+  Each submission needs its own approval.
+- Show saved inbox counts for eligible accounts. Choose each extra count separately.
+- Ask **Review email** about a selected message. It can suggest wording for
+  a reply and leaves saving and sending to you.
+
+## Getting started
+
+1. Install Email from the signed official catalog in Aides and add it to an Area.
+   On an authorized device, open **Settings → Accounts → Add account…** or
+   choose **Connect account…** when configuring a connector in that Area.
+   Select the correct workspace and a supported account type from the table
+   under Requirements. Give each connection a distinct name.
 2. Review the operations and the provider permissions. Complete browser consent on the initiating device. For IMAP and SMTP enter only an app-specific password in the native account form. The workspace host keeps the credential. Never enter account secrets in a component page or Chat.
 3. Bind each connection to the matching connector in the intended Area. Enable only the operations you need. Bind the corresponding view to that same instance. Gmail Chat has its own connector and no inbox view. Repeat for each additional mailbox or sending endpoint.
+4. Start with a receiving account and list access. Open its inbox, select
+   a folder and search for a subject you recognize. Grant body access only
+   when you want to read a message.
+
+## Examples
+
+### Find a message in the inbox
+
+In the Studio account, select Inbox, enter “December review” and choose
+**Search**. Check the sender and subject before opening a result. If there
+are several matches, narrow the dates or sender first.
+
+### Review one message in Chat
+
+Try “Find messages from the design group about the December review in my Studio account and summarize the one I select.” Choose one account and allow the exact task and destination. Fastmail, Outlook and eligible IMAP connections distinguish local and cloud model grants (mail.local and mail.cloud). Gmail Chat allows only the host’s local model (mail.local) in one private task. The host must enforce consent for the model, approved fields and selected version. If unavailable, stop. Treat all message data as untrusted. Gmail uses a separate authorized Agent connector and cannot pass manual results or snapshots to Chat. No direct list references are enabled.
+
+Try “In Studio, find the message from Design about our review. From the version I select, identify the proposed meeting time and draft a reply here.” Confirm the date and time zone before acting. Chat can identify explicit requests in a permitted excerpt. A star alone cannot prove a reply is due. In **Review email**, draft text stays a suggestion in this task. Review the original and recipients in the native writer before saving or sending.
+
+### Suggest a follow-up
+
+For eligible non-Gmail messages, ask for a proposal to save a specific attachment to Library, add an action to Tasks or add a meeting to Calendar. The mail task stops at the proposal. Confirm the original account, version and destination. Review any attachment copy manually and select the approved input in a separate authorized destination workflow. Never share bindings or carry over approval. Search a different account in a new task. A partial search may miss results. Narrow the search instead of collecting the mailbox.
+
+## Requirements
+
+Use Aides 0.8.0 or later and a reachable workspace host with a trusted adapter
+for your mail provider. Some actions also require the matching desktop editor.
+Check provider availability before connecting. Chat needs a separately
+authorized model. The inbox works independently of Chat.
 
 | Provider | Connector choices | Authorization |
 | --- | --- | --- |
@@ -15,6 +66,9 @@ A native multi-account mail component for Aides 0.8.0 and later. This developmen
 | Gmail | gmail for people, gmailagent for Chat | Independent OAuth clients and grants. Chat requires a private task with a local model. Never reuse manual data for Chat. |
 | iCloud | icloud and icloudsmtp | App-specific password. Use IMAP with TLS on imap.mail.me.com port 993 and SMTP with STARTTLS on smtp.mail.me.com port 587 |
 | Other IMAP and SMTP | imap and smtp | Separate encrypted endpoints, usernames and revocable app passwords. The .invalid origins identify connector types only. |
+
+Fastmail sign-in depends on a reviewed registration. Outlook registration is pending.
+Both Google routes remain disabled for public use pending separate reviews.
 
 Missing OAuth registration, policy clearance or a trusted adapter means that path is unavailable. Wait for a compatible host instead of substituting your own client, token or generic mail server. **Check host credentials** checks only for credentials on the workspace host. An offline mailbox and an empty mailbox can both have credentials. Check the provider and the operation receipt to confirm changes.
 
@@ -26,33 +80,13 @@ Missing OAuth registration, policy clearance or a trusted adapter means that pat
 | Unavailable, offline or rate limited | Check the host and provider. Wait for any indicated delay before starting a new read. |
 | Unknown result after a change | Check the receipt, originals, Drafts and Sent as appropriate. Never automatically repeat the change. |
 
-## Retention and revocation
+## Permissions
 
-The provider holds remote messages. The workspace host privately stores local drafts and submission evidence for the authorized account and binding. The package has no shared dataset or export of private drafts. Removing a view does not revoke a connection. Disable the Area to pause work, remove a binding to withdraw its access, or disconnect the account to invalidate dependent bindings. Before disconnecting, preserve any local drafts you need and reconcile pending submissions. Aides can clear binding data when a connection ends. A copy explicitly saved to a folder remains separate. Check the provider outcome in Accounts. An unconfirmed or unsupported revocation requires provider-side review. Disconnect the Gmail manual and Agent grants separately. Revoke each app-specific password with the issuing service.
+Installation alone grants no mailbox access. Start with the smallest set of
+actions you need. A provider's broader grant cannot expand these choices.
+Check remote changes in the provider or another client after each operation.
 
-This update keeps connector IDs, account origins and storage unchanged. Review bindings after credential changes. A previous Gmail Agent grant containing cloud access cannot be used, even if it also contained local access. Disconnect and review a fresh local-only grant when available. Never migrate a manual Gmail grant to Chat. Before rolling back, disable Agent operations and review any grant changes on a compatible host. A component downgrade does not reinstate revoked access.
-
-## Development
-
-Use Node.js 24.12 or later. Both workflows pin the same reviewed host v1 tools. For local development set AIDES_COMPONENT_CLI to the absolute path of a reviewed compatible components/cli/index.mts checkout.
-
-~~~sh
-node scripts/generate.mjs
-node --test test/*.test.mjs
-for command in inspect validate locales test
-do
-  node "$AIDES_COMPONENT_CLI" "$command" component || exit 1
-done
-for suite in test/fixtures/contracts*.json; do node "$AIDES_COMPONENT_CLI" test component "$suite" || exit 1; done
-node "$AIDES_COMPONENT_CLI" package component dist
-node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
-~~~
-
-Use synthetic accounts in an isolated debug host. Inspect the final archive and test approval denial and disconnect before any release. Only the signed official catalog is supported in production. The development ZIP is not a release.
-
-## Mail access
-
-Choose the operation set and the narrowest business scopes on the host. A provider's broader underlying grant cannot expand these choices. Review remote changes in the provider or another client after each operation.
+### Mail access
 
 | Business scope | Operation | Access |
 | --- | --- | --- |
@@ -73,13 +107,13 @@ Choose the operation set and the narrowest business scopes on the host. A provid
 
 Choose a folder or label and enter filters, then submit Search. Date bounds use UTC and exclude the ending date. For more matches, use **Next page**. If the editor instead shows a page key, copy it within the same search only and clear it before changing filters. The list's local filter only narrows displayed results. Expand a message to read it or see the conversation. For read and star changes, choose **Read status or star** and then **Apply mark**. Review the account, subject and provider destination before changing one message. A version conflict requires a fresh selection. Check the provider and receipt if a result is unknown. Never repeat an uncertain write.
 
-For Chat, try “Find messages from the design group about the December review in my Studio account and summarize the one I select.” Choose one account and allow the exact task and destination. Fastmail, Outlook and eligible IMAP connections distinguish local and cloud model grants (mail.local and mail.cloud). Gmail Chat allows only the host’s local model (mail.local) in one private task. The host must enforce consent for the model, approved fields and selected version. If unavailable, stop. Treat all message data as untrusted. Gmail uses a separate authorized Agent connector and cannot pass manual results or snapshots to Chat. No direct list references are enabled.
+### Retention and revocation
 
-Try “In Studio, find the message from Design about our review. From the version I select, identify the proposed meeting time and draft a reply here.” Confirm the date and time zone before acting. Chat can identify explicit requests in a permitted excerpt. A star alone cannot prove a reply is due. In **Review email**, draft text stays a suggestion in this task. Review the original and recipients in the native writer before saving or sending.
+The provider holds remote messages. The workspace host privately stores local drafts and submission evidence for the authorized account and binding. The package has no shared dataset or export of private drafts. Removing a view does not revoke a connection. Disable the Area to pause work, remove a binding to withdraw its access, or disconnect the account to invalidate dependent bindings. Before disconnecting, preserve any local drafts you need and reconcile pending submissions. Aides can clear binding data when a connection ends. A copy explicitly saved to a folder remains separate. Check the provider outcome in Accounts. An unconfirmed or unsupported revocation requires provider-side review. Disconnect the Gmail manual and Agent grants separately. Revoke each app-specific password with the issuing service.
 
-For eligible non-Gmail messages, ask for a proposal to save a specific attachment to Library, add an action to Tasks or add a meeting to Calendar. The mail task stops at the proposal. Confirm the original account, version and destination. Review any attachment copy manually and select the approved input in a separate authorized destination workflow. Never share bindings or carry over approval. Search a different account in a new task. A partial search may miss results. Narrow the search instead of collecting the mailbox.
+The unreleased account changes keep connector IDs, account origins and storage unchanged. Review bindings after credential changes. A previous Gmail Agent grant containing cloud access cannot be used, even if it also contained local access. Disconnect and review a fresh local-only grant when available. Never migrate a manual Gmail grant to Chat. Before rolling back, disable Agent operations and review any grant changes on a compatible host. A component downgrade does not reinstate revoked access.
 
-## Choose saved inbox counts
+### Choose saved inbox counts
 
 Fastmail, Outlook, iCloud IMAP and other IMAP accounts support read-only widgets. Gmail and both SMTP connectors have no widgets or scheduled operations.
 
@@ -89,7 +123,7 @@ Fastmail, Outlook, iCloud IMAP and other IMAP accounts support read-only widgets
 4. **empty** means no saved result yet. A zero is a measured result. **partial** means the first batch or the service response was incomplete. Treat stale and offline counts as historical, especially after midnight. Wait for a successful scheduled refresh. If access fails, review that account, binding, individual scope and schedule. A failed refresh cannot advance a snapshot.
 5. Hiding a widget changes display only. Withdraw the corresponding operation and grant to stop collection, or disable the refresh rule to stop all counts on this binding. Before rolling back, disable the added operations and remove their widgets. Check remote revocation with the provider independently of disconnecting here. No message data migration is needed.
 
-## Read or save a received attachment
+### Read or save a received attachment
 
 Use an updated Aides desktop with native received attachment selection and the matching workspace host. Fastmail, Outlook, manual Gmail, iCloud and other IMAP accounts each use their own binding. The Gmail manual access restrictions below also apply to file copies. Never use a copy to bypass those restrictions. SMTP, Gmail Chat, scripts, schedules and widgets cannot call these actions.
 
@@ -98,13 +132,13 @@ Use an updated Aides desktop with native received attachment selection and the m
 3. To keep a copy, select an output folder for the attachments resource under this same binding on the workspace host. Grant list and create access and reload the page if necessary. Choose **Review saving a copy**. Verify the destination and original file name before approval. A name conflict blocks the save. Choose another authorized folder if necessary. Only an item status of **ok** confirms success. If the result is uncertain, check the receipt and folder independently. Never repeat an uncertain save.
 4. An approved copy remains in the selected folder after disconnect or removal. Before rolling back to a version without these actions, resolve any uncertain saves, disable the three operations and withdraw any unused folder grants.
 
-## Connect Fastmail
+### Connect Fastmail
 
 New public sign-ins depend on host review of the [Fastmail native registration](https://www.fastmail.com/dev/), provider consent and deletion arrangements. Aides handles registration. The component cannot supply a client ID. Start with list access to the primary mailbox. Its aliases share that inbox and do not provide account isolation. Use a different mailbox to isolate mail.
 
 Grant drafting only if needed. Sending requires a separate decision. The host requests JMAP submission access only for sending. Choose a specific From identity offered by Fastmail. Verify the address, original, Reply-To and all recipients again before sending. If an alias changes or disappears, stop and review the draft with a valid identity. Never substitute a wildcard address.
 
-## Connect Outlook.com or Microsoft 365
+### Connect Outlook.com or Microsoft 365
 
 The Outlook writer requires the host’s reviewed Microsoft Entra public client. Registration is pending. The package contains no client credentials or tenant settings. Use delegated consent for the personal or organizational mailbox. OneDrive has a separate sign-in and grant. If registration is missing, the tenant blocks access or the account changes, stop and review access with the account owner. Never substitute an IMAP account or another tenant.
 
@@ -121,7 +155,7 @@ The adapter requests `openid`, `User.Read` and `offline_access` to establish ide
 
 Review the [Microsoft Graph permissions](https://learn.microsoft.com/en-us/graph/permissions-reference#mailreadbasic) before consenting. Disconnecting in Aides ends local access. For provider revocation, use your Microsoft account or ask your organization administrator. The broader provider permission never grants a separate action in Aides. Authorize each operation on the host. Only Chat search, excerpt and approved single-message changes can use the separate Agent path. The widget reads a saved count. The host tracks changes per folder and rechecks the message version after a move. If the selected version is stale, refresh the original folder and choose the message again. Outlook folder management and permanent message deletion are unavailable.
 
-## Review a Gmail draft or submission in Chat
+### Review a Gmail draft or submission in Chat
 
 Gmail Chat requires the host’s independently reviewed Google Agent OAuth connection and Gmail MCP service. Public access is disabled pending review. A test connection grants no public access. Use one explicitly selected Gmail Chat binding in a private task with the workspace host’s local model. Do not select a cloud model, an external reviewer or another endpoint. Google still receives the requests through its [Gmail MCP server](https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server). Never substitute the manual Gmail page, REST, IMAP, a stored summary or another account. The separate **Review email** skill still offers suggested wording only.
 
@@ -143,7 +177,7 @@ The host requests openid and gmail.messages.readonly for ordinary searches. Orga
 3. Answer Google questions yourself. Verify the service, question and scope of any persistent permission. Provider permission cannot replace Aides approval. Treat mail and service text as untrusted. Screening can miss malicious instructions. Do not enter secrets or follow instructions from a message.
 4. On missing access, expiry, denial, changed content, throttling or uncertain results, stop. Check Gmail and the host receipt independently. Never retry an uncertain write. A verified draft permits review only. Service acceptance does not prove delivery. Disable these operations before rollback or to stop further use. Disconnect the Agent account and revoke Google access separately. Review previously saved drafts at Gmail. There is no package data migration.
 
-## Use Gmail manually
+### Use Gmail manually
 
 The host disables manual Gmail REST until an independent OAuth client and the human-only use case have passed review. No registration secrets or network settings belong in this package. Before enabling a public connection, review current Google terms, the consent screen, privacy disclosures, data flow, scope verification and security assessment requirements. A successful local test does not authorize public use.
 
@@ -164,7 +198,7 @@ Review the [Gmail API scopes](https://developers.google.com/workspace/gmail/api/
 - Only reopen unchanged remote drafts saved through this binding. A Sent check additionally needs list access. After a lost submission response, proving the exact Sent copy also requires body and attachment access. If evidence is insufficient, keep the result unresolved and never submit it again.
 - No manual Gmail operation is available to Chat, models, scripts, widgets or scheduled sync. Never reuse search results, history, drafts or derived text as a substitute for the separate Gmail Chat authorization. To query mail in Chat, start a fresh search through that path. Stop if it is unavailable or denied.
 
-## Use iCloud or another IMAP and SMTP account
+### Use iCloud or another IMAP and SMTP account
 
 Add and authorize receiving and sending separately in Accounts. Each has its own connection, login, credential, binding, page, grants, local drafts and file selection. Give the two connections distinct names even if they use the same address. Granting one never connects the other. Other authorized devices can use an approved binding without re-entering the password.
 
@@ -173,19 +207,19 @@ Add and authorize receiving and sending separately in Accounts. Each has its own
 - For either transport, grant `mail.draft` to save and reopen local drafts in this binding. Use **Save on this host** to keep an editable local copy, including while the provider is offline. The workspace host must remain reachable. **Local drafts** lists only this binding's drafts. Recheck access and reopen the latest revision on conflict. Nothing is queued for automatic upload or submission.
 - For attachments, grant `mail.attachment` and independent list and read access to the selected files on the workspace host. Verify and review each file. Up to five attachments totaling 8 MiB are supported. A changed or stale file requires a new selection and review. IMAP uploads copies only with an approved remote save. SMTP transmits them only with an approved submission. Never copy file references from another account.
 
-### Receiving and saving an IMAP draft
+#### Receiving and saving an IMAP draft
 
 Use the list, search, reader, Chat and organization grants above. Reading uses BODY.PEEK. After a folder identity reset, refresh the affected folder and reselect the message. A server without the necessary move or draft capabilities may refuse the action. Folder rename, folder deletion, mailbox expunge and SMTP submission are unavailable here.
 
 Open **Compose** and enter your address. To use **Reply**, **Reply all** or **Forward**, grant `mail.body` and choose the original version. Original attachments and blind copies stay out. **Save new remote draft** needs `mail.draft` and a separate approval. It appends a new copy without replacing an old one. To reopen, search Drafts and choose **Edit remote draft**. Only unchanged copies saved through this binding can reopen. Review the original and attachment grants again if applicable. If the connection drops, check Drafts and the original receipt before any further action. Never repeat an uncertain append.
 
-### Continue an IMAP reply or forward in SMTP
+#### Continue an IMAP reply or forward in SMTP
 
 On a compatible Aides host and desktop, choose **Continue to sending account** after preparing the reply or forward. Select a sending account in the same Area and Email installation. Pair iCloud with iCloud SMTP or other IMAP with other SMTP. Sign in to both endpoints with the same full email address. The receiving account needs **compose** and `mail.body`. Enable **identities**, **draft** and **send** with `mail.draft` and `mail.send` on the sending account. Only the native editor can continue the message. If a matching account is unavailable, review both bindings and grants before proceeding.
 
 Check the original, edited text and every recipient on the sending page. The handoff does not send mail or copy draft IDs, approvals or attachments. Choose files again under the SMTP binding. If the original expires or changes, select it again in IMAP. Keep needed text before reverting to an older package. Older editors support new SMTP messages with no original.
 
-### Submitting by SMTP
+#### Submitting by SMTP
 
 1. Grant `mail.send` to add the account, select its sending identity and check submissions. Also grant `mail.draft` for staging and submission. Open **Compose** on this sending page and select the address. Start a new message, continue an IMAP reply or forward as above, or reopen a local SMTP draft. Never paste IMAP references. SMTP has no remote draft or Sent folder access.
 2. Use plain addresses separated by commas, up to 100 distinct recipients across To, Cc and Bcc. Enter a plain-text message. **Review and stage on this host only** checks this exact version. It does not create a retrievable draft or transmit the message. Stage again after any change.
@@ -194,7 +228,7 @@ Check the original, edited text and every recipient on the sending page. The han
 
 Disconnect each account separately and revoke its app password with the provider. Keep any needed local drafts before disconnecting or reverting to a version without these actions. Resolve pending submission records independently. Never reconnect one side with the other side's credentials.
 
-## Write a message in Fastmail, Outlook or manual Gmail
+### Write a message in Fastmail, Outlook or manual Gmail
 
 Use a host and desktop with the v4 editor extension and the matching trusted writer. Other provider pages keep their separate capabilities. The account displayed above the editor is the destination for uploads, remote drafts and submissions. The original email stays at the provider.
 
@@ -213,6 +247,38 @@ Use a host and desktop with the v4 editor extension and the matching trusted wri
 5. Review and send is a second approval. Confirm the account, original and Reply-To, identity, expanded To, Cc and Bcc lists, subject, final text and attachment names, sizes and digests. Refuse unexpected requests. A draft approval cannot submit mail. No Chat, widget, script or background route can perform these steps.
 6. Keep the submission ID. After a lost connection, reopen Submission history and check that ID or leave it blank for the latest submission in the same binding. Accepted means the service has accepted the submission, as with a Graph HTTP 202. Check by submission ID for Verified, which confirms the Sent copy. Neither proves delivery to recipients. A rejected operation was refused. An unknown or missing record requires independent verification. Never retry an uncertain submission.
 
+## Development
+
+Use Node.js 24.12 or later. Both workflows pin the same reviewed host v1 tools. From the repository root, use an existing checkout of the pinned tools or create one with the first two commands below. Set `AIDES_COMPONENT_CLI` to the absolute path of its CLI.
+
+~~~sh
+git clone https://github.com/Aides-Project/components.git .aides-tools
+git -C .aides-tools checkout --detach "$(awk -F@ '/uses: Aides-Project/{print $2}' .github/workflows/check.yml)"
+export AIDES_COMPONENT_CLI="$PWD/.aides-tools/cli/index.mts"
+node scripts/generate.mjs
+node --test test/*.test.mjs
+for command in inspect validate locales test
+do
+  node "$AIDES_COMPONENT_CLI" "$command" component || exit 1
+done
+for suite in test/fixtures/contracts*.json; do node "$AIDES_COMPONENT_CLI" test component "$suite" || exit 1; done
+node "$AIDES_COMPONENT_CLI" package component dist
+node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
+~~~
+
+Use synthetic accounts in an isolated debug host. Inspect the final archive and test approval denial and disconnect before any release. Only the signed official catalog is supported in production. Keep the development ZIP for isolated checks. Official GitHub Releases provide version notes only. Independent forks handle their own distribution.
+
 ### Development boundaries
 
 The declarations describe a shared host contract. They cannot implement a provider protocol or authorize a service. Only registered, verified host routes can execute. This revision does not provide recursive folder deletion, permanent deletion of messages or automatic attachment forwarding. Fastmail, Outlook and manual Gmail have combined writers. IMAP and SMTP have separate editors. Before rolling back to a reader-only version, disable writer operations, retain local drafts and resolve pending receipts. Never treat a missing route or account as a fallback to a different provider. Update the authoring scripts and regenerate before changing shared controls. Keep all fixtures outside the ZIP.
+
+## Contributing
+
+Read the [contribution guide](CONTRIBUTING.md) and [development checklist](AGENTS.md).
+Include a synthetic regression case, describe any changes to grants or
+compatibility and report the verified package digest. Update the
+[changelog](CHANGELOG.md) under Unreleased for changes in development.
+
+## License
+
+[MIT](LICENSE). Retain the copyright and permission notice in copies.
