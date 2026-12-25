@@ -23,7 +23,7 @@ test('Only Gmail Chat offers reviewed draft, send and two version-bound source o
     assert.deepEqual(op.execution,{adapter:'host',capability:'service',version:1,
       action:save?'create':'send',profile:{id:'gmailagent'}})
     assert.equal(op.resources,undefined)
-    const scopes=['mail.agent','mail.list','mail.draft']
+    const scopes=['mail.agent','mail.list','mail.local','mail.draft']
     if(!save) scopes.push('mail.send')
     if(op.id==='reply'||op.id==='forward') scopes.push('mail.body')
     if(op.id==='forward') scopes.push('mail.forward','mail.attachment')
@@ -78,4 +78,32 @@ test('Gmail writing requires its dedicated binding and bilingual selection, leav
     assert.ok(guide.includes(phrase),phrase)
   const review=skills.find(skill=>skill.id==='review')
   assert.match(readFileSync('component/'+review.entry,'utf8'),/Never save or send a draft/)
+})
+
+test('Every Gmail Agent operation requires local approval and matches its private MCP route',()=>{
+  const base=['mail.agent','mail.list','mail.local']
+  const extra={find:[],extract:['mail.body'],change:['mail.organize'],trash:['mail.trash']}
+  assert.equal(operations.length,8)
+  for(const op of operations) {
+    const scopes=op.description.match(/mail\.[a-z]+/g)
+    assert.deepEqual(scopes.slice(0,3),base)
+    if(op.id in extra) assert.deepEqual(scopes,[...base,...extra[op.id]])
+    assert.match(op.description,/Private task with a local model only/)
+    assert.ok(!scopes.includes('mail.cloud'))
+    assert.deepEqual(op.availability,['agent'])
+    assert.equal(op.execution.profile.id,'gmailagent')
+    for(const override of ['account','scopes','approved','model','tool','endpoint','requestState'])
+      assert.ok(!Object.hasOwn(op.input.properties,override))
+  }
+  const find=operations.find(op=>op.id==='find')
+  assert.ok(!find.input.properties.cursor && !find.output.properties.next)
+  assert.equal(find.output.properties.items.maxItems,5)
+  const change=operations.find(op=>op.id==='change')
+  assert.deepEqual(Object.keys(change.input.properties),['id','version','change'])
+  assert.deepEqual(change.input.properties.change.enum,['read','unread','star','unstar','archive','restore'])
+  for(const skill of ['review','gmailwrite']) {
+    const source=readFileSync('component/skills/'+skill+'/SKILL.md','utf8').replace(/\s+/g,' ')
+    for(const phrase of ['local model','one private task','Never use a cloud model','Stop if local access is unavailable'])
+      assert.ok(source.includes(phrase),skill+' requires '+phrase)
+  }
 })

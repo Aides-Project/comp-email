@@ -3,8 +3,10 @@ name: gmailwrite
 description: Propose a Gmail draft, new message, reply or forward through Gmail Chat with separate personal approvals for saving and sending.
 ---
 
-Use only on explicit request with one selected gmailagent binding, the authorized
-model and the current task. A request for suggested wording stays in Chat. Ask
+Use only on explicit request with one selected gmailagent binding, the approved
+local model and one private task. Never use a cloud model, external reviewer
+or a previous cloud grant. Stop if local access is unavailable. Require a
+verified sending identity and draft access before requesting a submission. A request for suggested wording stays in Chat. Ask
 about any missing recipients, intent or source before proposing a write. Never
 substitute manual Gmail, REST, IMAP, a cached draft, another component or a
 different account. Never store mail or use it for another task.

@@ -5,7 +5,7 @@ const draft={id:text(1024),version:text(1024)}
 const withOriginal={...draft,sourceID:text(1024),sourceVersion:text(512)}
 const message={to:text(1024),cc:text(1024,0),subject:text(998),body:text(4096)}
 const receipt=status=>({status:{type:'string',enum:[status,'rateLimited']},retryAfter:{type:'integer',minimum:0}})
-const saving='mail.agent, mail.list, mail.draft'
+const saving='mail.agent, mail.list, mail.local, mail.draft'
 const sending=saving+', mail.send'
 const original=sending+', mail.body'
 const connector='gmailagent'
@@ -15,7 +15,7 @@ export function gmailWrites() {
     const save=id==='draft'
     return {
       id,name,aliases:[alias],
-      description:scope+' and approved model access. Requires personal approval each time. '+instructions,
+      description:scope+' · Private task with a local model only. Requires personal approval each time. '+instructions,
       input:object(input),output:object(save?{...receipt('verified'),...draft}:receipt('accepted'),['status']),
       connection:connector,effects:['create','outbound'],availability:['agent'],
       execution:{adapter:'host',version:1,capability:'service',action:save?'create':'send',profile:{id:connector}}
@@ -53,7 +53,7 @@ export function gmailWriteExamples() {
       cases.push({...deny,input:missing},{...deny,input:{...input,[key]:false}})
       if(key!=='cc') cases.push({...deny,input:{...input,[key]:''}})
     }
-    for(const key of ['tool','endpoint','account','requestState','inputResponses','approved','bcc',
+    for(const key of ['tool','model','scopes','endpoint','account','requestState','inputResponses','approved','bcc',
       'from','replyTo','replyAll','attachments','includeSignature',...(op.id==='draft'?['id','version']:['to','cc','subject','body']),
       ...(input.sourceID?[]:['sourceID','sourceVersion'])])
       cases.push({...deny,input:{...input,[key]:'override'}})

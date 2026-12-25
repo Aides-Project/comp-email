@@ -34,7 +34,11 @@ or copy mail data into another task. A person must select and review the origina
 and separately authorize any copy and destination in a new workflow. An approved
 mail read cannot authorize a write or transfer.
 
-Gmail requires its independently authorized Agent path. Never substitute REST,
+Gmail requires its independently authorized Agent path. Use a local model
+only, in one private task. Never use a cloud model, an external reviewer or
+an old cloud grant. Stop if local access is unavailable. Search by subject
+keyword, sender or UTC date range in Inbox, Sent, Starred or Trash. Report
+partial results without requesting a next page. Never substitute REST,
 a manual connection, IMAP, another component, cached results or a prior summary.
 Keep Gmail data in this approved task. Only the user can answer provider prompts.
 Stop on missing access, denial, expiry, revocation or unavailable service.

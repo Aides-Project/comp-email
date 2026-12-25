@@ -246,6 +246,32 @@
       "cc": "",
       "subject": "Agenda",
       "body": "The review starts at ten.",
+      "model": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten.",
+      "scopes": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "draft",
+    "input": {
+      "to": "recipient@example.invalid",
+      "cc": "",
+      "subject": "Agenda",
+      "body": "The review starts at ten.",
       "endpoint": "override"
     },
     "caller": "agent",
@@ -733,6 +759,28 @@
     "input": {
       "id": "draft-handle",
       "version": "draft-version",
+      "model": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "scopes": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "send",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
       "endpoint": "override"
     },
     "caller": "agent",
@@ -1265,6 +1313,32 @@
       "version": "draft-version",
       "sourceID": "message-handle",
       "sourceVersion": "message-version",
+      "model": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "scopes": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "reply",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
       "endpoint": "override"
     },
     "caller": "agent",
@@ -1807,6 +1881,32 @@
       "sourceID": "message-handle",
       "sourceVersion": "message-version",
       "tool": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "model": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "forward",
+    "input": {
+      "id": "draft-handle",
+      "version": "draft-version",
+      "sourceID": "message-handle",
+      "sourceVersion": "message-version",
+      "scopes": "override"
     },
     "caller": "agent",
     "expect": "deny"

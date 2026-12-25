@@ -10661,8 +10661,7 @@
           "starred": false,
           "folder": "inbox"
         }
-      ],
-      "next": "more"
+      ]
     },
     "expect": "accept"
   },
@@ -10736,8 +10735,233 @@
           "folder": "inbox"
         }
       ],
-      "next": "more",
       "body": "unexpected"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "agent",
+    "output": {
+      "status": "rateLimited",
+      "retryAfter": 25,
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "rateLimited",
+      "retryAfter": -1,
+      "items": []
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true,
+      "model": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true,
+      "account": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true,
+      "approved": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true,
+      "scopes": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true,
+      "tool": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true,
+      "requestState": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true,
+      "cursor": "next"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        }
+      ],
+      "next": "more"
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "find",
+    "input": {
+      "after": "2026-01-01",
+      "keyword": "Agenda",
+      "unread": true
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "ok",
+      "items": [
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        },
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        },
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        },
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        },
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        },
+        {
+          "id": "selected",
+          "version": "v1",
+          "account": "Work",
+          "sender": "Example",
+          "subject": "Agenda",
+          "date": "2026-01-01T12:00:00Z",
+          "unread": true,
+          "starred": false,
+          "folder": "inbox"
+        }
+      ]
     }
   },
   {
@@ -10759,9 +10983,7 @@
     },
     "caller": "agent",
     "output": {
-      "status": "ok",
-      "id": "selected",
-      "version": "v1",
+      "status": "partial",
       "text": "Schedule"
     },
     "expect": "accept"
@@ -10817,12 +11039,104 @@
     "caller": "agent",
     "expect": "deny",
     "output": {
-      "status": "ok",
-      "id": "selected",
-      "version": "v1",
+      "status": "partial",
       "text": "Schedule",
       "body": "unexpected"
     }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "output": {
+      "status": "rateLimited",
+      "retryAfter": 25
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "rateLimited",
+      "retryAfter": -1
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "model": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "account": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "approved": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "scopes": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "tool": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "extract",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "requestState": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
   },
   {
     "connector": "gmailagent",
@@ -10840,8 +11154,7 @@
     "input": {
       "id": "selected",
       "version": "v1",
-      "change": "move",
-      "destination": "archive"
+      "change": "archive"
     },
     "caller": "view",
     "expect": "deny"
@@ -10852,14 +11165,11 @@
     "input": {
       "id": "selected",
       "version": "v1",
-      "change": "move",
-      "destination": "archive"
+      "change": "archive"
     },
     "caller": "agent",
     "output": {
-      "status": "verified",
-      "id": "selected",
-      "version": "v2"
+      "status": "verified"
     },
     "expect": "accept"
   },
@@ -10869,8 +11179,7 @@
     "input": {
       "id": "selected",
       "version": "v1",
-      "change": "move",
-      "destination": "archive"
+      "change": "archive"
     },
     "caller": "script",
     "expect": "deny"
@@ -10881,8 +11190,7 @@
     "input": {
       "id": "selected",
       "version": "v1",
-      "change": "move",
-      "destination": "archive"
+      "change": "archive"
     },
     "caller": "widget",
     "expect": "deny"
@@ -10893,8 +11201,7 @@
     "input": {
       "id": "selected",
       "version": "v1",
-      "change": "move",
-      "destination": "archive"
+      "change": "archive"
     },
     "caller": "automation",
     "expect": "deny"
@@ -10905,8 +11212,7 @@
     "input": {
       "id": "selected",
       "version": "v1",
-      "change": "move",
-      "destination": "archive",
+      "change": "archive",
       "endpoint": "https://example.invalid"
     },
     "caller": "agent",
@@ -10918,15 +11224,12 @@
     "input": {
       "id": "selected",
       "version": "v1",
-      "change": "move",
-      "destination": "archive"
+      "change": "archive"
     },
     "caller": "agent",
     "expect": "deny",
     "output": {
       "status": "verified",
-      "id": "selected",
-      "version": "v2",
       "body": "unexpected"
     }
   },
@@ -10935,9 +11238,133 @@
     "operation": "change",
     "input": {
       "id": "selected",
+      "version": "v1",
+      "change": "archive"
+    },
+    "caller": "agent",
+    "output": {
+      "status": "rateLimited",
+      "retryAfter": 25
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "archive"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "rateLimited",
+      "retryAfter": -1
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "archive",
+      "model": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "archive",
+      "account": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "archive",
+      "approved": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "archive",
+      "scopes": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "archive",
+      "tool": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "archive",
+      "requestState": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "move"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "change",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "change": "archive",
+      "destination": "custom"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "change",
+    "input": {
+      "id": "selected",
       "version": "",
-      "change": "move",
-      "destination": "archive"
+      "change": "archive"
     },
     "caller": "agent",
     "expect": "deny"
@@ -10972,9 +11399,7 @@
     },
     "caller": "agent",
     "output": {
-      "status": "verified",
-      "id": "selected",
-      "version": "v2"
+      "status": "verified"
     },
     "expect": "accept"
   },
@@ -11030,10 +11455,102 @@
     "expect": "deny",
     "output": {
       "status": "verified",
-      "id": "selected",
-      "version": "v2",
       "body": "unexpected"
     }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "output": {
+      "status": "rateLimited",
+      "retryAfter": 25
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1"
+    },
+    "caller": "agent",
+    "expect": "deny",
+    "output": {
+      "status": "rateLimited",
+      "retryAfter": -1
+    }
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "model": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "account": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "approved": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "scopes": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "tool": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "gmailagent",
+    "operation": "trash",
+    "input": {
+      "id": "selected",
+      "version": "v1",
+      "requestState": "override"
+    },
+    "caller": "agent",
+    "expect": "deny"
   },
   {
     "connector": "gmailagent",
