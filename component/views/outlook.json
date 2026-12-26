@@ -1,6 +1,6 @@
 {
   "presentationVersion": 4,
-  "emptyState": "@l10n:empty",
+  "emptyState": "@l10n:inbox.empty",
   "errorState": "@l10n:error",
   "title": "@l10n:view.outlook.name",
   "accessibility": "@l10n:view.outlook.name",
@@ -1417,5 +1417,18 @@
       ],
       "show": "writing"
     }
-  }
+  },
+  "chat": [
+    {
+      "mode": "temporary",
+      "connector": "outlook",
+      "operation": "find",
+      "layout": "list",
+      "fields": [
+        "items.subject",
+        "items.sender",
+        "items.date"
+      ]
+    }
+  ]
 }

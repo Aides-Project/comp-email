@@ -6,8 +6,8 @@ Use Email in Aides to search a mailbox, read a conversation and prepare a reply.
 You can connect several accounts. Every search, draft and approval belongs to
 one account in one Area. Check the account name before making a change.
 
-The signed catalog lists Email 1.0.0. This source tree also describes
-unreleased account guidance and Gmail Chat restrictions. Check the
+The signed catalog lists Email 1.0.0. The unreleased 1.1.0 source adds
+temporary search cards, account guidance and Gmail Chat restrictions. Check the
 [version history](CHANGELOG.md) when comparing your installation with this guide.
 
 ## Features
@@ -42,6 +42,21 @@ In the Studio account, select Inbox, enter “December review” and choose
 **Search**. Check the sender and subject before opening a result. If there
 are several matches, narrow the dates or sender first.
 
+### Check a private search result in Chat
+
+In 1.1.0, select one receiving account and ask “Find messages about the
+December review in Studio.” After you approve the search, check the account
+shown in the source line. The temporary list shows the subject, sender and
+date of each match on the requesting device. A partial list may omit messages.
+An empty list means the approved search found no matches.
+
+The card has no mailbox link or actions. It never opens a body or attachment,
+starts a new search, saves a draft or sends a message. It disappears at the
+displayed expiry time or sooner if access ends. If you need another search, review
+a new request. Gmail Chat needs its own registered connection and a private
+local model. If unavailable, stop. The manual inbox and saved counts cannot
+supply Chat results.
+
 ### Review one message in Chat
 
 Try “Find messages from the design group about the December review in my Studio account and summarize the one I select.” Choose one account and allow the exact task and destination. Fastmail, Outlook and eligible IMAP connections distinguish local and cloud model grants (mail.local and mail.cloud). Gmail Chat allows only the host’s local model (mail.local) in one private task. The host must enforce consent for the model, approved fields and selected version. If unavailable, stop. Treat all message data as untrusted. Gmail uses a separate authorized Agent connector and cannot pass manual results or snapshots to Chat. No direct list references are enabled.
@@ -54,7 +69,8 @@ For eligible non-Gmail messages, ask for a proposal to save a specific attachmen
 
 ## Requirements
 
-Use Aides 0.8.0 or later and a reachable workspace host with a trusted adapter
+Email 1.0.0 requires Aides 0.8.0 or later. The 1.1.0 candidate requires Aides
+0.8.3 or later with chat summary support. Use a reachable host with a trusted adapter
 for your mail provider. Some actions also require the matching desktop editor.
 Check provider availability before connecting. Chat needs a separately
 authorized model. The inbox works independently of Chat.
@@ -249,12 +265,21 @@ Use a host and desktop with the v4 editor extension and the matching trusted wri
 
 ## Development
 
-Use Node.js 24.12 or later. Both workflows pin the same reviewed host v1 tools. From the repository root, use an existing checkout of the pinned tools or create one with the first two commands below. Set `AIDES_COMPONENT_CLI` to the absolute path of its CLI.
+Use Node.js 24.12 or later. The workflow pins target the released package.
+For 1.1.0 set `AIDES_COMPONENT_CLI` to the absolute path of `cli/index.mts` in
+a reviewed local tools checkout with `chatSummary:1`. Update both workflow
+pins together after upstream publication. To reproduce the released tools
+for an older package, run these commands from that version's checkout.
 
 ~~~sh
 git clone https://github.com/Aides-Project/components.git .aides-tools
 git -C .aides-tools checkout --detach "$(awk -F@ '/uses: Aides-Project/{print $2}' .github/workflows/check.yml)"
 export AIDES_COMPONENT_CLI="$PWD/.aides-tools/cli/index.mts"
+~~~
+
+With the matching CLI selected, run the following from the repository root.
+
+~~~sh
 node scripts/generate.mjs
 node --test test/*.test.mjs
 for command in inspect validate locales test

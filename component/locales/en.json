@@ -124,6 +124,7 @@
   "writer.locations": "These drafts stay on the host. For remote drafts, select the provider’s Drafts folder in Filters, search and choose Edit remote draft on the message.",
   "writer.field.modified": "Last saved",
   "writer.lookup": "Leave the ID blank for the latest submission in this binding. Rejected means the service declined it. Empty means no record. This check never sends.",
+  "inbox.empty": "No matching messages in this account.",
   "widget.fastmail.name": "Fastmail · unread",
   "operation.snapshot": "Saved count",
   "counts.empty": "No saved count yet. Check the account’s refresh schedule.",

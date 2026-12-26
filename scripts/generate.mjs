@@ -33,7 +33,7 @@ function label(key, source, translation) {
   return '@l10n:'+key
 }
 const manifest = {
-  schemaVersion:1, id:'email', name:'Email', version:'1.0.0', minAidesVersion:'0.8.0',
+  schemaVersion:1, id:'email', name:'Email', version:'1.1.0', minAidesVersion:'0.8.3',
   description:'Search email, read a conversation and review changes in one account at a time.', license:'MIT',
   keywords:['mail','inbox','邮箱','邮件','收件箱'], connectors:[], views:[], widgets:[]
 }
@@ -128,6 +128,16 @@ for (const [id,domain,name,local] of providers) {
   const sources = receive ? {state:{...inbox.state,...maintenance.state,...access.state},dataSources:inbox.dataSources} : {state:{},dataSources:[]}
   const definition={...defaults,title,accessibility:title,layout,actions,...sources}
   const view=writing ? addWriter(structuredClone(definition),label,id) : definition
+  // Gmail Chat has no View. Its declaration lives on the manual page, but
+  // borrows neither the inbox binding nor navigation. Mail is always private.
+  // The host labels the source with the selected account outside row data.
+  if (receive) {
+    view.emptyState = label('inbox.empty','No matching messages in this account.','此账户没有匹配的邮件。')
+    view.chat = [{
+      mode:'temporary',connector:manual?'gmailagent':id,operation:'find',layout:'list',
+      fields:['items.subject','items.sender','items.date']
+    }]
+  }
   view.layout.splice(1,0,note)
   write('component/'+page.entry,view)
   if (operations.some(op=>op.id==='snapshot')) {

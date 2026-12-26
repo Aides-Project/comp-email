@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.1.0
+
+### Added
+
+- Show subject, sender and date in a temporary, read-only Chat list for the selected Fastmail, Outlook, iCloud, IMAP or separately authorized Gmail Chat account. Requires Aides 0.8.3. Cards cannot open messages, use a widget or submit mail.
 
 ### Improved
 

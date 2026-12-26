@@ -124,6 +124,7 @@
   "writer.locations": "这里是工作区主机上的草稿。远端草稿请在筛选中选择服务商的草稿文件夹，搜索后展开邮件，点「编辑远端草稿」。",
   "writer.field.modified": "最近保存",
   "writer.lookup": "编号留空时核对当前绑定最近一次提交。rejected 表示拒绝，empty 表示没有记录。核对操作不会发信。",
+  "inbox.empty": "此账户没有匹配的邮件。",
   "widget.fastmail.name": "Fastmail · 未读",
   "operation.snapshot": "已保存的未读数",
   "counts.empty": "暂无快照，请检查此账户的刷新计划。",

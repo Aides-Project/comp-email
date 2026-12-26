@@ -1,6 +1,6 @@
 {
   "presentationVersion": 4,
-  "emptyState": "@l10n:empty",
+  "emptyState": "@l10n:inbox.empty",
   "errorState": "@l10n:error",
   "title": "@l10n:view.imap.name",
   "accessibility": "@l10n:view.imap.name",
@@ -1227,5 +1227,18 @@
       ],
       "show": "writing"
     }
-  }
+  },
+  "chat": [
+    {
+      "mode": "temporary",
+      "connector": "imap",
+      "operation": "find",
+      "layout": "list",
+      "fields": [
+        "items.subject",
+        "items.sender",
+        "items.date"
+      ]
+    }
+  ]
 }
