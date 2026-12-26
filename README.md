@@ -265,11 +265,7 @@ Use a host and desktop with the v4 editor extension and the matching trusted wri
 
 ## Development
 
-Use Node.js 24.12 or later. The workflow pins target the released package.
-For 1.1.0 set `AIDES_COMPONENT_CLI` to the absolute path of `cli/index.mts` in
-a reviewed local tools checkout with `chatSummary:1`. Update both workflow
-pins together after upstream publication. To reproduce the released tools
-for an older package, run these commands from that version's checkout.
+Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 support. Set `AIDES_COMPONENT_CLI` to the absolute path of `cli/index.mts` in that checkout. For an older release, use the workflow revision in its tagged checkout.
 
 ~~~sh
 git clone https://github.com/Aides-Project/components.git .aides-tools
