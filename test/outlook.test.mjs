@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 
 const read=path=>JSON.parse(readFileSync('component/'+path+'.json'))
-const {connections,operations}=read('connector/outlook')
+const {connections,operations}=read('connectors/outlook')
 const page=read('views/outlook')
 const op=id=>operations.find(item=>item.id===id)
 const collect=nodes=>nodes.flatMap(node=>[node,...collect(node.children??[])])

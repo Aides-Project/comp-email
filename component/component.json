@@ -3,7 +3,7 @@
   "id": "email",
   "name": "Email",
   "version": "1.1.0",
-  "minAidesVersion": "0.8.3",
+  "minAidesVersion": "0.8.6",
   "description": "Search email, read a conversation and review changes in one account at a time.",
   "license": "MIT",
   "keywords": [
@@ -17,49 +17,49 @@
     {
       "id": "fastmail",
       "name": "Fastmail",
-      "entry": "connector/fastmail.json",
+      "entry": "connectors/fastmail.json",
       "description": "Sign in to the primary Fastmail mailbox. Aliases share its inbox. Grant sending separately and select a verified From address."
     },
     {
       "id": "outlook",
       "name": "Outlook / Microsoft 365",
-      "entry": "connector/outlook.json",
+      "entry": "connectors/outlook.json",
       "description": "Start with headers. Grant access to message bodies, drafts and sending as needed. If your organization blocks sign-in, contact its administrator."
     },
     {
       "id": "gmail",
       "name": "Gmail · manual",
-      "entry": "connector/gmail.json",
+      "entry": "connectors/gmail.json",
       "description": "Manual use only. Keep results and checkpoints out of Chat. Gmail Chat needs a separate sign-in, a local model and a new search in a private task."
     },
     {
       "id": "gmailagent",
       "name": "Gmail · Chat",
-      "entry": "connector/gmailagent.json",
+      "entry": "connectors/gmailagent.json",
       "description": "Sign in separately for one private task with a local model. Review each draft and send separately. Cloud models and manual Gmail data are unavailable."
     },
     {
       "id": "icloud",
       "name": "iCloud · IMAP",
-      "entry": "connector/icloud.json",
+      "entry": "connectors/icloud.json",
       "description": "Receive via IMAP with TLS. Enable two-factor authentication and use a dedicated app-specific password. Connect iCloud SMTP separately to send."
     },
     {
       "id": "imap",
       "name": "Other IMAP",
-      "entry": "connector/imap.json",
+      "entry": "connectors/imap.json",
       "description": "Use your provider’s IMAP server over TLS with a dedicated app password. Connect SMTP separately to send. Choose a provider preset when available."
     },
     {
       "id": "icloudsmtp",
       "name": "iCloud · SMTP",
-      "entry": "connector/icloudsmtp.json",
+      "entry": "connectors/icloudsmtp.json",
       "description": "Send via SMTP with STARTTLS. Use the full iCloud address and a separate app-specific password. Grant staging and sending for this account."
     },
     {
       "id": "smtp",
       "name": "Other SMTP",
-      "entry": "connector/smtp.json",
+      "entry": "connectors/smtp.json",
       "description": "Use SMTP over TLS or mandatory STARTTLS with the full sender address and a separate app password. Review staging and sending independently."
     }
   ],

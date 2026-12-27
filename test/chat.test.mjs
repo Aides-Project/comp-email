@@ -12,7 +12,7 @@ const fields = ['items.subject','items.sender','items.date']
 const cli = process.env.AIDES_COMPONENT_CLI
 
 test('Only private Agent searches supply mail cards, with no View or Widget grants',()=>{
-  assert.equal(manifest.minAidesVersion,'0.8.3')
+  assert.equal(manifest.minAidesVersion,'0.8.6')
   assert.deepEqual(manifest.views.filter(v=>read(v.entry).chat).map(v=>v.id).sort(),Object.keys(sources).sort())
   for(const view of manifest.views) {
     const connector = sources[view.id]
@@ -20,7 +20,7 @@ test('Only private Agent searches supply mail cards, with no View or Widget gran
     const page = read(view.entry)
     assert.deepEqual(view.requires,['connector:'+view.id])
     assert.deepEqual(page.chat,[{mode:'temporary',connector,operation:'find',layout:'list',fields}])
-    const find = read('connector/'+connector+'.json').operations.find(op=>op.id==='find')
+    const find = read('connectors/'+connector+'.json').operations.find(op=>op.id==='find')
     assert.equal(find.execution.profile.id,connector)
     assert.deepEqual(find.availability,['agent'])
     assert.deepEqual(find.effects,['read','outbound'])

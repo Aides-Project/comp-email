@@ -10,7 +10,7 @@ const selected=[...message,'attachment']
 
 test('Incoming parts require independent, manual access on precisely the five receiving profiles',()=>{
   for(const {id} of read('component').connectors) {
-    const connector=read('connector/'+id)
+    const connector=read('connectors/'+id)
     const routes=connector.operations.filter(op=>received.includes(op.id))
     assert.deepEqual(routes.map(o=>o.id),readers.includes(id)?received:[])
     for(const op of routes) {

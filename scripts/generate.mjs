@@ -33,7 +33,7 @@ function label(key, source, translation) {
   return '@l10n:'+key
 }
 const manifest = {
-  schemaVersion:1, id:'email', name:'Email', version:'1.1.0', minAidesVersion:'0.8.3',
+  schemaVersion:1, id:'email', name:'Email', version:'1.1.0', minAidesVersion:'0.8.6',
   description:'Search email, read a conversation and review changes in one account at a time.', license:'MIT',
   keywords:['mail','inbox','邮箱','邮件','收件箱'], connectors:[], views:[], widgets:[]
 }
@@ -78,7 +78,7 @@ label('ui.no_results','No results','暂无结果')
 label('ui.no_visible_entries','No messages in this folder','此文件夹中没有邮件')
 label('skill.review.name','Review email','查阅邮件')
 for (const [id,domain,name,local] of providers) {
-  const entry = 'connector/'+id+'.json'
+  const entry = 'connectors/'+id+'.json'
   const [description,translation]=guidance[id]
   manifest.connectors.push({id,name,entry,description})
   label('connector.'+id+'.description',description,translation)

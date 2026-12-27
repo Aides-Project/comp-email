@@ -46,7 +46,7 @@ test('Only human clients get the full writer and files. Gmail Chat can only prop
 })
 
 for(const provider of composing) describe(provider,()=>{
-  const connector=read('connector/'+provider+'.json')
+  const connector=read('connectors/'+provider+'.json')
   const op=id=>connector.operations.find(operation=>operation.id===id)
   test('Writer has all routes and only one independently scoped directory',()=>{
     assert.deepEqual(connector.resources,[{id:'attachments',type:'directory'}])

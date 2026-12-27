@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process'
 
 const read = path=>JSON.parse(readFileSync(path))
 const manifest=read('component/component.json')
-const routes=id=>read('component/connector/'+id+'.json').operations
+const routes=id=>read('component/connectors/'+id+'.json').operations
 const view=id=>read('component/views/'+id+'.json')
 const all=nodes=>nodes.flatMap(n=>[n,...all(n.children??[])])
 const readers=['fastmail','outlook','gmail','icloud','imap']

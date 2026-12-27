@@ -10,7 +10,7 @@ const data=Object.fromEntries(letter.map(key=>[key,'$state.'+key]))
 const common=['localdrafts','localopen','localdraft','filelist','fileinspect','attach','draft']
 
 function editor(id) {
-  const connector=read('connector/'+id)
+  const connector=read('connectors/'+id)
   const page=read('views/'+id)
   const nodes=flatten(page.layout)
   const op=id=>connector.operations.find(o=>o.id===id)
@@ -84,7 +84,7 @@ for(const [id,origin] of [['smtp','https://smtp.invalid'],['icloudsmtp','https:/
   })
   test(id+' keeps the IMAP original and display title together from local drafts through staging and submission',()=>{
     const {page,nodes,op,action}=editor(id)
-    const receiving=read('connector/'+(id==='smtp'?'imap':'icloud'))
+    const receiving=read('connectors/'+(id==='smtp'?'imap':'icloud'))
     const original=receiving.operations.find(o=>o.id==='compose').output
     for(const key of ['source','sourceTitle']) {
       assert.equal(page.state[key],'')

@@ -6,7 +6,7 @@ import {join} from 'node:path'
 import {execFileSync} from 'node:child_process'
 
 const read=path=>JSON.parse(readFileSync(path))
-const {connections,operations}=read('component/connector/gmailagent.json')
+const {connections,operations}=read('component/connectors/gmailagent.json')
 const writes=operations.filter(op=>op.effects.includes('create'))
 const draft={id:1024,version:1024}
 const selected={...draft,sourceID:1024,sourceVersion:512}
