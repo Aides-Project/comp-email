@@ -71,8 +71,8 @@ For eligible non-Gmail messages, ask for a proposal to save a specific attachmen
 
 ## Requirements
 
-Email 1.1.0 requires Aides
-0.8.3 or later with chat summary support. Use a reachable host with a trusted adapter
+This development version requires Aides 0.8.6 or later for the new connector paths and widget previews.
+The published Email 1.1.0 requires Aides 0.8.3 or later with chat summary support. Use a reachable host with a trusted adapter
 for your mail provider. Some actions also require the matching desktop editor.
 Check provider availability before connecting. Chat needs a separately
 authorized model. The inbox works independently of Chat.
@@ -134,6 +134,8 @@ The 1.1.0 account changes keep connector IDs, account origins and storage unchan
 ### Choose saved inbox counts
 
 Fastmail, Outlook, iCloud IMAP and other IMAP accounts support read-only widgets. Gmail and both SMTP connectors have no widgets or scheduled operations.
+
+In the development version, open **Edit widgets** in the target Area to preview each count in small (1×1), medium (2×1) or large (2×2). New widgets default to medium. The examples use fictional account names, counts and refresh times. Browsing them never reads your mailbox. To show a real count on the dashboard, follow these steps.
 
 1. Select one account in the intended Area. Grant list and background sync access, enable **refresh** and approve a read-only schedule with a time zone and network budget on the host. Enable **snapshot** to display the default unread count. The three extra counts are off by default.
 2. For each extra count, grant its own scope in the table, enable its matching operation on that same binding and choose its widget. Only the approved refresh rule can fetch data. The widget reads a saved number despite the generic service operation’s outbound label. It never requests a model, body, attachment or provider refresh. Open the inbox to review the original messages under separate access checks.
@@ -267,7 +269,7 @@ Use a host and desktop with the v4 editor extension and the matching trusted wri
 
 ## Development
 
-Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 support. Set `AIDES_COMPONENT_CLI` to the absolute path of `cli/index.mts` in that checkout. For an older release, use the workflow revision in its tagged checkout.
+Use Node.js 24.12 or later. This development version needs a local checkout of the component tools with `connectors/`, `widgetPresentation` v1 and `chatSummary` v1 support. The [pinned component tools](.github/workflows/check.yml) below apply to the published version until those changes are available upstream. Set `AIDES_COMPONENT_CLI` to the absolute path of `cli/index.mts` in that checkout. For an older release, use the workflow revision in its tagged checkout.
 
 ~~~sh
 git clone https://github.com/Aides-Project/components.git .aides-tools

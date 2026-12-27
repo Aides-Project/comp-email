@@ -120,5 +120,36 @@
       "type": "text",
       "text": "@l10n:counts.scope"
     }
-  ]
+  ],
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": {
+        "maxRows": 1
+      },
+      "medium": {
+        "maxRows": 3
+      },
+      "large": {
+        "maxRows": 6
+      }
+    },
+    "sample": {
+      "rows": [
+        {
+          "title": "@l10n:operation.important",
+          "value": "@l10n:widget.imap.sample.important"
+        },
+        {
+          "title": "@l10n:field.updated",
+          "value": "@l10n:widget.imap.sample.updated"
+        },
+        {
+          "title": "@l10n:binding",
+          "value": "@l10n:widget.imap.sample.account"
+        }
+      ]
+    }
+  }
 }

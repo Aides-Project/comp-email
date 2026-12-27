@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Preview all 16 inbox count widgets in three sizes with fictional accounts, counts and refresh times. The gallery needs no mailbox access. The new connector paths and widget previews require Aides 0.8.6 or later.
+
 ## 1.1.0
 
 ### Added

@@ -64,6 +64,32 @@ const defaults = {
     '请检查授权和网络。版本冲突时刷新，结果未知时请先核对回执和原件，避免重复操作。')
 }
 
+// These are fictional snapshots for the gallery. Each widget shows only
+// the one aggregate that its own operation can return.
+const sampleInboxes = {
+  fastmail: {account:['Studio','工作室'],updated:'09:15',snapshot:12,important:5,pending:2,today:9},
+  outlook:  {account:['Office','办公室'],updated:'10:30',snapshot:18,important:8,pending:4,today:15},
+  icloud:   {account:['Personal','个人'],updated:'11:05',snapshot:7,important:3,pending:1,today:6},
+  imap:     {account:['Book club','读书会'],updated:'14:20',snapshot:10,important:6,pending:3,today:8}
+}
+function countPreview(provider,source,title) {
+  const sample=sampleInboxes[provider]
+  const prefix='widget.'+provider+'.sample.'
+  const count=sample[source]
+  return {
+    size:'medium',
+    widgetPresentation:{
+      version:1,
+      variants:{small:{maxRows:1},medium:{maxRows:3},large:{maxRows:6}},
+      sample:{rows:[
+        {title,value:label(prefix+source,String(count),count+' 封')},
+        {title:'@l10n:field.updated',value:label(prefix+'updated',sample.updated,sample.updated)},
+        {title:'@l10n:binding',value:label(prefix+'account',...sample.account)}
+      ]}
+    }
+  }
+}
+
 const sharedInbox = controls(label)
 manifest.skills=[{id:'review',name:'Review email',entry:'skills/review/SKILL.md',
   aliases:['找邮件','摘要选中邮件','整理邮件','从邮件提取会议时间','整理待回复邮件','起草邮件回复'],optionalRequires:providers
@@ -144,7 +170,8 @@ for (const [id,domain,name,local] of providers) {
     const widget={id,name:name+' · unread',entry:'widgets/'+id+'.json',requires:page.requires}
     manifest.widgets.push(widget)
     const caption=label('widget.'+id+'.name',widget.name,local+' · 未读')
-    write('component/'+widget.entry,{...defaults,title:caption,accessibility:caption,target:id,...inbox.widget('snapshot')})
+    write('component/'+widget.entry,{...defaults,title:caption,accessibility:caption,target:id,...inbox.widget('snapshot'),
+      ...countPreview(id,'snapshot','@l10n:field.unread')})
     for (const op of countOps) {
       const key=id+'-'+op.id
       const nameEN=name+' · '+op.name
@@ -153,7 +180,8 @@ for (const [id,domain,name,local] of providers) {
       manifest.widgets.push(metric)
       const title=label('widget.'+key+'.name',nameEN,nameZH)
       const stat=label('operation.'+op.id,op.name,op.aliases[0])
-      write('component/'+metric.entry,{...defaults,title,accessibility:title,target:id,...inbox.widget(op.id,stat)})
+      write('component/'+metric.entry,{...defaults,title,accessibility:title,target:id,...inbox.widget(op.id,stat),
+        ...countPreview(id,op.id,stat)})
     }
   }
   write('component/'+entry,{connections:[{id,origin:'https://'+domain}],...(writing?{resources:writing.resources}:{}),operations})

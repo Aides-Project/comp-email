@@ -83,3 +83,31 @@ test('Both languages disclose the batch limit, reply marker and refresh day boun
     assert.match(dict['counts.today'],/time zone.*midnight|时区.*跨日/)
   }
 })
+
+test('All inbox previews keep the selected count first and show a fictional account and refresh time',()=>{
+  const en=read('locales/en.json'),zh=read('locales/zh-Hans.json')
+  const samples=new Set()
+  for(const {id,entry} of manifest.widgets) {
+    const widget=read(entry)
+    const [provider,source='snapshot']=id.split('-')
+    const prefix='@l10n:widget.'+provider+'.sample.'
+    assert.equal(widget.size,'medium')
+    const {version,variants,sample}=widget.widgetPresentation
+    assert.equal(version,1)
+    assert.deepEqual(variants,{small:{maxRows:1},medium:{maxRows:3},large:{maxRows:6}})
+    assert.deepEqual(sample.rows,[
+      {title:widget.layout.find(n=>n.type==='stat').title,value:prefix+source},
+      {title:'@l10n:field.updated',value:prefix+'updated'},
+      {title:'@l10n:binding',value:prefix+'account'}
+    ])
+    const [count,updated,account]=sample.rows.map(row=>row.value.slice(6))
+    assert.match(en[count],/^\d+$/)
+    assert.equal(zh[count],en[count]+' 封')
+    assert.match(en[updated],/^([01]\d|2[0-3]):[0-5]\d$/)
+    assert.equal(zh[updated],en[updated])
+    assert.match(en[account],/^[A-Za-z ]+$/)
+    assert.match(zh[account],/\p{Script=Han}/u)
+    samples.add(en[account]+' '+en[count])
+  }
+  assert.equal(samples.size,providers.length*(metrics.length+1))
+})
