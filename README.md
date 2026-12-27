@@ -6,9 +6,11 @@ Use Email in Aides to search a mailbox, read a conversation and prepare a reply.
 You can connect several accounts. Every search, draft and approval belongs to
 one account in one Area. Check the account name before making a change.
 
-The signed catalog lists Email 1.0.0. The unreleased 1.1.0 source adds
-temporary search cards, account guidance and Gmail Chat restrictions. Check the
-[version history](CHANGELOG.md) when comparing your installation with this guide.
+Email 1.1.0 adds temporary search cards and account guidance. On Aides 0.8.5,
+use iCloud Mail or an eligible IMAP account for reading. Connect SMTP separately
+to send. Gmail, Gmail Chat, Outlook and Fastmail sign-in require host approval
+and remain unavailable in that build. Installing Email does not enable them.
+See the [version history](CHANGELOG.md) for upgrade details.
 
 ## Features
 
@@ -69,7 +71,7 @@ For eligible non-Gmail messages, ask for a proposal to save a specific attachmen
 
 ## Requirements
 
-Email 1.0.0 requires Aides 0.8.0 or later. The 1.1.0 candidate requires Aides
+Email 1.1.0 requires Aides
 0.8.3 or later with chat summary support. Use a reachable host with a trusted adapter
 for your mail provider. Some actions also require the matching desktop editor.
 Check provider availability before connecting. Chat needs a separately
@@ -83,7 +85,7 @@ authorized model. The inbox works independently of Chat.
 | iCloud | icloud and icloudsmtp | App-specific password. Use IMAP with TLS on imap.mail.me.com port 993 and SMTP with STARTTLS on smtp.mail.me.com port 587 |
 | Other IMAP and SMTP | imap and smtp | Separate encrypted endpoints, usernames and revocable app passwords. The .invalid origins identify connector types only. |
 
-Fastmail sign-in depends on a reviewed registration. Outlook registration is pending.
+Fastmail sign-in depends on a reviewed registration. Outlook production registration is pending.
 Both Google routes remain disabled for public use pending separate reviews.
 
 Missing OAuth registration, policy clearance or a trusted adapter means that path is unavailable. Wait for a compatible host instead of substituting your own client, token or generic mail server. **Check host credentials** checks only for credentials on the workspace host. An offline mailbox and an empty mailbox can both have credentials. Check the provider and the operation receipt to confirm changes.
@@ -127,7 +129,7 @@ Choose a folder or label and enter filters, then submit Search. Date bounds use 
 
 The provider holds remote messages. The workspace host privately stores local drafts and submission evidence for the authorized account and binding. The package has no shared dataset or export of private drafts. Removing a view does not revoke a connection. Disable the Area to pause work, remove a binding to withdraw its access, or disconnect the account to invalidate dependent bindings. Before disconnecting, preserve any local drafts you need and reconcile pending submissions. Aides can clear binding data when a connection ends. A copy explicitly saved to a folder remains separate. Check the provider outcome in Accounts. An unconfirmed or unsupported revocation requires provider-side review. Disconnect the Gmail manual and Agent grants separately. Revoke each app-specific password with the issuing service.
 
-The unreleased account changes keep connector IDs, account origins and storage unchanged. Review bindings after credential changes. A previous Gmail Agent grant containing cloud access cannot be used, even if it also contained local access. Disconnect and review a fresh local-only grant when available. Never migrate a manual Gmail grant to Chat. Before rolling back, disable Agent operations and review any grant changes on a compatible host. A component downgrade does not reinstate revoked access.
+The 1.1.0 account changes keep connector IDs, account origins and storage unchanged. Review bindings after credential changes. A previous Gmail Agent grant containing cloud access cannot be used, even if it also contained local access. Disconnect and review a fresh local-only grant when available. Never migrate a manual Gmail grant to Chat. Before rolling back, disable Agent operations and review any grant changes on a compatible host. A component downgrade does not reinstate revoked access.
 
 ### Choose saved inbox counts
 
@@ -156,7 +158,7 @@ Grant drafting only if needed. Sending requires a separate decision. The host re
 
 ### Connect Outlook.com or Microsoft 365
 
-The Outlook writer requires the host’s reviewed Microsoft Entra public client. Registration is pending. The package contains no client credentials or tenant settings. Use delegated consent for the personal or organizational mailbox. OneDrive has a separate sign-in and grant. If registration is missing, the tenant blocks access or the account changes, stop and review access with the account owner. Never substitute an IMAP account or another tenant.
+The Outlook writer requires the host’s reviewed Microsoft Entra public client. Production registration is pending. The package contains no client credentials or tenant settings. Use delegated consent for the personal or organizational mailbox. OneDrive has a separate sign-in and grant. If registration is missing, the tenant blocks access or the account changes, stop and review access with the account owner. Never substitute an IMAP account or another tenant.
 
 The host checks the tenant and the stable Graph user identity. An email address alone cannot link accounts. Give each account a separate binding and inspect the selected account before working in a combined inbox.
 
